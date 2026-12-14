@@ -935,6 +935,10 @@ msgid "failed: {error}"
 msgstr "nie udało się: {error}"
 
 #: gpxfilm/osm.py
+msgid "the server sent an error page instead of data"
+msgstr "serwer przysłał stronę z opisem błędu zamiast danych"
+
+#: gpxfilm/osm.py
 msgid "No OpenStreetMap data – the film will have no trails, lakes or place labels."
 msgstr "Brak danych OpenStreetMap – film powstanie bez szlaków, jezior i podpisów miejsc."
 
