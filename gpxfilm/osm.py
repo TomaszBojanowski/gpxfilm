@@ -36,8 +36,10 @@ def fetch_osm(tr: Track, lay: Layout) -> dict:
     return d or {"elements": []}
 
 
-SERVERS = ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
-           "https://overpass.private.coffee/api/interpreter")
+# Public Overpass servers that ask for no key, tried in this order. The program sends one query at a time, well within the
+# limit of ovp.dresel.systems (its server for Europe; 4 queries at once from one address).
+SERVERS = ("https://overpass-api.de/api/interpreter", "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+           "https://ovp.dresel.systems/api/interpreter")
 
 
 def overpass(q: str, message: str) -> dict | None:
@@ -49,7 +51,14 @@ def overpass(q: str, message: str) -> dict | None:
         try:
             log(message.format(server=srv.split("/")[2]))
             progress("osm")
-            d = json.loads(http_get(srv, data=urllib.parse.urlencode({"data": q}).encode(), timeout=90, tries=2))
+            raw = http_get(srv, data=urllib.parse.urlencode({"data": q}).encode(), timeout=90, tries=2)
+            try:
+                d = json.loads(raw)
+                d["elements"]
+            except (ValueError, KeyError, TypeError):   # a broken server answers 200 with a page that describes its error
+                raise ValueError(_("the server sent an error page instead of data")) from None
+            if not d["elements"] and d.get("remark"):   # it gave up (out of time or memory): nothing was found, and nothing is kept
+                raise ValueError(d["remark"])
             store(p, json.dumps(d).encode())
             return d
         except Exception as e:  # noqa: BLE001
@@ -60,7 +69,9 @@ def overpass(q: str, message: str) -> dict | None:
 def fetch_peaks(tr: Track, radius: float) -> list:
     """Named peaks with an elevation within radius meters of the start, highest first: (elevation, x, y, tags)."""
     lat, lon = (float(v) for v in tr.proj.inv(tr.cx[0], tr.cy[0]))
-    q = f'[out:json][timeout:60];node["natural"="peak"]["name"]["ele"](around:{int(radius)},{lat:.5f},{lon:.5f});out;'
+    # in two steps: the peaks around, then those with a name and an elevation. Asked for in one filter, the same peaks take
+    # some servers close to a minute
+    q = f'[out:json][timeout:60];node["natural"="peak"](around:{int(radius)},{lat:.5f},{lon:.5f});node._["name"]["ele"];out;'
     d = overpass(q, _("OpenStreetMap: downloading the peaks nearby ({server})"))
     out = []
     for e in (d or {}).get("elements", []):
