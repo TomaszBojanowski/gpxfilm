@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* The website of Gpxfilm, in the manner of those of Harvest and Beam: one
-   column, GNOME colors, light and dark from the setting of the system, no
-   web fonts and no scripts. The band at the top is a tint of the green of
-   the icon and holds a film. */
+/* The website of Gpxfilm, in the layout and the style of those of Baseboard
+   and Harvest: one column, GNOME colours, light and dark from the system
+   setting, no web fonts and no scripts. The band at the top is a tint of
+   the green of the icon. */
 
 :root {
     color-scheme: light dark;
@@ -11,17 +11,23 @@
     --border: rgb(0 0 6 / 0.1);
     --text: #222226;
     --muted: #5e5c64;
-    /* GNOME Green 5, darker so that it carries white text. */
-    --accent: #1a6e46;
-    --accent-bg: #1c7a4e;
-    --accent-bg-hover: #166440;
+    --accent: #18794e;
+    --accent-bg: #18794e;
+    --accent-bg-hover: #146b45;
     --button: rgb(0 0 6 / 0.08);
-    --button-border: rgb(0 0 6 / 0.18);
-    --badge-bg: #c01c28;
-    --badge-fg: #ffffff;
+    --badge-bg: #c2ecd3;
+    --badge-fg: #105c3a;
     --code: #f0f0f3;
-    --hero-bg: #def5e4;
-    --shadow: rgb(43 47 54 / 0.22);
+    /* Cards and boxed lists, as in libadwaita. */
+    --shadow: 0 1px 3px rgb(0 0 6 / 0.07), 0 2px 8px rgb(0 0 6 / 0.04);
+    /* The band at the top of the page, lit from behind the icon; its
+       commands; the shadow under the screenshots. */
+    --hero-bg: #e3f4ea;
+    --hero-glow: radial-gradient(ellipse 560px 380px at 50% 50%,
+        rgb(51 209 122 / 0.45), rgb(51 209 122 / 0.15) 55%, rgb(51 209 122 / 0) 80%);
+    --command-bg: rgb(255 255 255 / 0.7);
+    --command-border: rgb(0 0 6 / 0.18);
+    --shot-shadow: rgb(43 47 54 / 0.22);
     font-family: "Adwaita Sans", Cantarell, system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 106.25%;
     line-height: 1.6;
@@ -34,14 +40,31 @@
         --border: rgb(255 255 255 / 0.12);
         --text: #ffffff;
         --muted: #c0bfbc;
-        /* GNOME Green 1. */
-        --accent: #8ff0a4;
-        --accent-bg-hover: #26905f;
+        --accent: #57e389;
+        --accent-bg: #18794e;
+        --accent-bg-hover: #1b8253;
         --button: rgb(255 255 255 / 0.1);
-        --button-border: rgb(255 255 255 / 0.2);
+        --badge-bg: #24472f;
+        --badge-fg: #8ff0a4;
         --code: #2a2a2f;
-        --hero-bg: #15301f;
-        --shadow: rgb(0 0 0 / 0.55);
+        --shadow: 0 1px 3px rgb(0 0 6 / 0.35);
+        /* The icon's green in the middle, its dark grey around it. */
+        --hero-bg: #1b2520;
+        --hero-glow: radial-gradient(ellipse 560px 400px at 50% 50%,
+            rgb(51 209 122 / 0.28), rgb(61 56 70 / 0.35) 45%, rgb(61 56 70 / 0) 80%);
+        --command-bg: rgb(0 0 0 / 0.3);
+        --command-border: rgb(255 255 255 / 0.16);
+            --shot-shadow: rgb(0 0 0 / 0.55);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .button {
+        transition: background-color 150ms ease-out;
     }
 }
 
@@ -60,6 +83,10 @@ a {
     text-underline-offset: 0.15em;
 }
 
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
 :focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 2px;
@@ -70,6 +97,7 @@ a {
     position: absolute;
     left: 1rem;
     top: -4rem;
+    z-index: 1;
     padding: 0.5rem 1rem;
     background: var(--card);
     border-radius: 8px;
@@ -80,25 +108,42 @@ a {
 }
 
 .wrap {
-    max-width: 48.5rem;
+    max-width: 46rem;
     margin: 0 auto;
     padding: 0 1.25rem;
 }
 
-.hero {
-    background: var(--hero-bg);
-    padding-bottom: 3rem;
+/* Top of the page: a band of colour that the large screenshot reaches up
+   into by --overlap. */
+
+:root {
+    --overlap: clamp(64px, 14vw, 160px);
 }
 
+.hero {
+    /* The glow may reach past the sides of the screen; clip it there
+       without making the page scroll sideways. The glow sits below all
+       content of this stacking context, including the badge and buttons. */
+    overflow-x: clip;
+    isolation: isolate;
+    background: var(--hero-bg);
+    padding-bottom: calc(var(--overlap) + 40px);
+}
+
+/* As wide as the screenshots, so that the commands fit on one line. */
 .hero .wrap {
-    max-width: 62.5rem;
+    max-width: calc(56.5rem + 2.5rem);
+}
+
+.top {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 1rem;
 }
 
 .lang {
     display: flex;
-    justify-content: flex-end;
     gap: 0.25rem;
-    padding-top: 1rem;
 }
 
 .lang a {
@@ -108,29 +153,47 @@ a {
     color: var(--text);
 }
 
-.lang a:hover,
+.lang a:hover {
+    background: var(--button);
+}
+
 .lang a[aria-current="page"] {
     background: var(--button);
+    font-weight: 600;
 }
 
 .intro {
     text-align: center;
+    padding-top: 0.5rem;
 }
 
-.intro img {
-    display: block;
+.icon {
+    position: relative;
+    width: 128px;
     margin: 0 auto;
 }
 
-h1 {
-    font-size: 3rem;
-    line-height: 1.1;
-    margin: 0.5rem 0;
+.icon img {
+    display: block;
+    width: 128px;
+    height: 128px;
+    filter: drop-shadow(0 4px 12px rgb(0 0 0 / 0.28));
+}
+
+/* The light behind the icon: an ellipse of
+   560 × 380 px (400 px in the dark) around the icon, over the band. */
+.icon::before {
+    content: "";
+    position: absolute;
+    inset: -400px -560px;
+    z-index: -1;
+    background: var(--hero-glow);
+    pointer-events: none;
 }
 
 .badge {
     display: inline-block;
-    margin: 0;
+    margin: 1rem 0 0;
     padding: 0.2rem 0.9rem;
     border-radius: 999px;
     background: var(--badge-bg);
@@ -139,11 +202,24 @@ h1 {
     font-weight: 700;
 }
 
+h1 {
+    font-size: 2.75rem;
+    line-height: 1.15;
+    margin: 0.5rem 0 0.4rem;
+}
+
 .lead {
-    font-size: 1.35rem;
-    line-height: 1.5;
-    margin: 1rem auto 0;
-    max-width: 38rem;
+    font-size: 1.25rem;
+    color: var(--muted);
+    margin: 0 auto;
+    max-width: 44rem;
+    text-wrap: balance;
+}
+
+.lead-note {
+    color: var(--muted);
+    margin: 0.6rem auto 0;
+    max-width: 40rem;
     text-wrap: balance;
 }
 
@@ -152,133 +228,468 @@ h1 {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem;
-    margin: 1.5rem 0 2rem;
+    margin-top: 1.75rem;
 }
 
+/* Pill buttons: Install larger and in the accent colour, the source with
+   an outline. */
 .button {
-    padding: 0.6rem 1.9rem;
-    border: 2px solid var(--button-border);
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 28px;
     border-radius: 999px;
-    color: var(--text);
     font-weight: 700;
     text-decoration: none;
 }
 
-.button:hover {
-    background: var(--button);
-}
-
 .install {
-    border-color: transparent;
+    padding: 10px 40px;
     background: var(--accent-bg);
     color: #ffffff;
+    font-size: 1.05rem;
 }
 
 .install:hover {
     background: var(--accent-bg-hover);
 }
 
-video,
+.source {
+    border: 2px solid var(--command-border);
+    color: var(--text);
+}
+
+.source:hover {
+    background: var(--button);
+}
+
+.button:focus-visible {
+    border-radius: 999px;
+}
+
+.hint {
+    margin: 22px 0 8px;
+    color: var(--muted);
+    font-size: 0.865rem;
+}
+
+/* A command on one line: it scrolls sideways where it does not fit, and
+   one click selects all of it, ready to copy. */
+.command {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 12px 16px;
+    border: 1px solid var(--command-border);
+    border-radius: 12px;
+    background: var(--command-bg);
+    text-align: left;
+    font-size: 0.81rem;
+    white-space: pre;
+    user-select: all;
+}
+
+/* The three commands of the repository, folded. */
+.repository {
+    max-width: 100%;
+    margin: 14px auto 0;
+}
+
+.repository summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 0.865rem;
+}
+
+.repository .command {
+    margin-top: 10px;
+}
+
+/* Screenshots under the header: one large
+   and a row of three smaller, each the window with rounded corners and a
+   soft shadow, wider than the text column. */
+.shots {
+    max-width: calc(56.5rem + 2.5rem);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.shot {
+    margin: 0;
+    text-align: center;
+}
+
+/* The large one reaches up over the lower edge of the band. */
+.main-shot {
+    position: relative;
+    margin-top: calc(-1 * var(--overlap));
+}
+
+/* Each picture is the window alone, with transparent rounded corners and
+   without a shadow (screenshots/<version>/*.webp); the shadow is drawn
+   here. */
 .shot img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 14px;
-    box-shadow: 0 0 0 1px var(--border), 0 10px 32px var(--shadow);
+    border-radius: 12px;
+    filter: drop-shadow(0 8px 18px var(--shot-shadow));
 }
 
-figure {
-    margin: 0;
+.main-shot img {
+    filter: drop-shadow(0 14px 30px var(--shot-shadow));
 }
 
-figcaption {
-    margin-top: 0.75rem;
-    color: var(--muted);
-    text-align: center;
+.shot-row {
+    display: flex;
+    gap: 18px;
+    margin-top: 26px;
 }
 
-section {
-    margin-top: 3.5rem;
+.shot-row > .shot {
+    flex: 1 1 0;
+    min-width: 0;
 }
+
+/* On a phone the smaller ones go one under the other. */
+@media (max-width: 40rem) {
+    .shot-row {
+        flex-direction: column;
+    }
+}
+
+.toc ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem 1.1rem;
+    padding: 0;
+    margin: 1.75rem 0 0;
+    font-size: 0.95rem;
+}
+
+.toc a {
+    text-decoration: none;
+}
+
+.toc a:hover {
+    text-decoration: underline;
+}
+
+/* Sections */
 
 h2 {
-    font-size: 1.75rem;
+    font-size: 1.6rem;
     line-height: 1.25;
-    margin: 0 0 1rem;
+    margin: 3.5rem 0 1rem;
 }
 
 h3 {
     font-size: 1.15rem;
-    margin: 1.75rem 0 0.25rem;
+    margin: 2rem 0 0.5rem;
 }
 
-.shot {
-    margin: 1.5rem 0 2.5rem;
+/* A screenshot opened large, without a script: with the popovers of HTML
+   its button opens it over the page, as large as the window lets it be,
+   on a dimmed background; a click beside it, Escape or the close button
+   closes it and the focus goes back to the screenshot. Without them its
+   link opens the picture itself. */
+.zoomable {
+    position: relative;
 }
 
-section li + li {
-    margin-top: 0.5rem;
+.zoom-file,
+.zoom {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    cursor: zoom-in;
 }
 
-.scroll {
+.zoom,
+.zoom-view {
+    display: none;
+}
+
+@supports selector(:popover-open) {
+    .zoom-file {
+        display: none;
+    }
+
+    .zoom {
+        display: block;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+
+    /* The page under it stays where it is, its scroll bar too. */
+    html:has(.zoom-view:popover-open) {
+        overflow: hidden;
+        scrollbar-gutter: stable;
+    }
+
+    .zoom-view:popover-open {
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 12px;
+        position: fixed;
+        inset: 0;
+        width: auto;
+        height: auto;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 68px 16px 16px;
+        border: 0;
+        background: rgb(0 0 0 / 0.72);
+        color: #ffffff;
+        overflow: hidden;
+        overscroll-behavior: contain;
+    }
+
+    .zoom-view::backdrop {
+        background: none;
+    }
+
+    /* Beside the picture: a click there closes it. */
+    .zoom-shade {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: zoom-out;
+    }
+
+    .zoom-view picture,
+    .zoom-view p {
+        position: relative;
+    }
+
+    .zoom-view img {
+        display: block;
+        width: min(100vw - 32px, (100dvh - 160px) * 1400 / 929);
+        height: auto;
+        border-radius: 12px;
+        filter: drop-shadow(0 14px 30px var(--shot-shadow));
+    }
+
+    .zoom-view p {
+        max-width: 60ch;
+        margin: 0;
+        text-align: center;
+    }
+
+    .zoom-close {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 1;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 0.16);
+        color: #ffffff;
+        font: inherit;
+        font-size: 1.75rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .zoom-close:hover {
+        background: rgb(255 255 255 / 0.28);
+    }
+
+    /* On a phone the picture takes the width of the screen. */
+    @media (max-width: 40rem) {
+        .zoom-view:popover-open {
+            padding-inline: 0;
+        }
+
+        .zoom-view img {
+            width: min(100vw, (100dvh - 160px) * 1400 / 929);
+        }
+    }
+}
+
+/* The film, as wide as the screenshots. */
+.film {
+    margin: 1.25rem 0 0;
+    text-align: center;
+}
+
+.film video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px var(--shot-shadow);
+}
+
+@media (min-width: 62rem) {
+    .film {
+        margin-inline: -6.5rem;
+    }
+}
+
+figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.table {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--shadow);
     overflow-x: auto;
 }
 
 table {
     border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
 }
 
 th,
 td {
-    padding: 0.5rem 1rem 0.5rem 0;
-    border-bottom: 1px solid var(--border);
     text-align: left;
     vertical-align: top;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--border);
 }
 
-code {
-    padding: 0.1em 0.35em;
-    border-radius: 6px;
-    background: var(--code);
-    font-family: "Adwaita Mono", ui-monospace, monospace;
+tbody tr:last-child > * {
+    border-bottom: none;
+}
+
+thead th {
+    font-weight: 600;
+}
+
+tbody th {
+    font-weight: 600;
+}
+
+/* On narrow screens each row becomes a card; the column names come from
+   the data-label attribute of each cell. */
+@media (max-width: 40rem) {
+    .table {
+        overflow: visible;
+        border: none;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    table,
+    tbody,
+    tr,
+    th,
+    td {
+        display: block;
+        min-width: 0;
+    }
+
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    tbody tr {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        margin-bottom: 0.75rem;
+        padding: 0.4rem 0;
+    }
+
+    tbody th,
+    td {
+        border-bottom: none;
+        padding: 0.3rem 1rem;
+    }
+
+    tbody th {
+        font-size: 1.05rem;
+    }
+
+    td::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+}
+
+.table,
+pre {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) transparent;
+}
+
+code,
+pre {
+    font-family: "Adwaita Mono", ui-monospace, "DejaVu Sans Mono", monospace;
     font-size: 0.9em;
 }
 
-pre {
-    padding: 1rem 1.25rem;
-    border-radius: 12px;
+code {
     background: var(--code);
+    border-radius: 4px;
+    padding: 0.05em 0.3em;
+    white-space: nowrap;
+}
+
+pre {
+    background: var(--code);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
     overflow-x: auto;
+    line-height: 1.5;
 }
 
 pre code {
-    padding: 0;
     background: none;
+    padding: 0;
+    font-size: 1em;
+    white-space: inherit;
+}
+
+main li + li {
+    margin-top: 0.3rem;
 }
 
 footer {
     margin-top: 4rem;
-    padding: 1.5rem 0 2.5rem;
+    padding: 2rem 0 3rem;
     border-top: 1px solid var(--border);
     color: var(--muted);
     font-size: 0.95rem;
 }
 
 footer ul {
+    list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    margin: 0 0 1rem;
+    gap: 0.25rem 1.5rem;
     padding: 0;
-    list-style: none;
+    margin: 0 0 1rem;
 }
 
-@media (max-width: 40rem) {
-    h1 {
-        font-size: 2.4rem;
-    }
-
-    .lead {
-        font-size: 1.15rem;
-    }
+footer p {
+    margin: 0.5rem 0;
 }

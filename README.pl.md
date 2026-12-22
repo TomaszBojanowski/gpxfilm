@@ -1,15 +1,23 @@
-# Gpxfilm
-
 <p align="center">
-  <a href="https://gpxfilm.bojanowski.me/pl/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="website/screenshots/film-dark-pl.webp">
-      <img src="website/screenshots/film-pl.webp" width="800" alt="Okno Gpxfilm: klatka filmu z trasą na mapie gór, suwak czasu, a obok opcje. Prowadzi na stronę projektu.">
-    </picture>
-  </a>
+  <img src="data/icons/hicolor/scalable/apps/me.bojanowski.Gpxfilm.svg" width="128" height="128" alt="">
 </p>
 
-*English: [README.md](README.md)*
+<h1 align="center">Gpxfilm</h1>
+
+<p align="center">Gpxfilm zamienia trasę GPX z wycieczki, przejażdżki albo biegu w film.</p>
+
+<p align="center">
+  <a href="https://gpxfilm.bojanowski.me/pl/">Strona</a> ·
+  <a href="#instalacja">Instalacja</a> ·
+  <a href="README.md">English</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="website/screenshots/film-dark-pl.webp">
+    <img src="website/screenshots/film-pl.webp" width="800" alt="Okno Gpxfilm: klatka filmu z trasą na mapie gór, suwak czasu, a obok opcje.">
+  </picture>
+</p>
 
 ## Co robi
 
@@ -34,8 +42,6 @@ i czasem.
 
 Programy są dwa: aplikacja `gpxfilm` dla GNOME i polecenie `gpxfilm-cli` z tym
 samym silnikiem i większą liczbą opcji.
-
-Strona: <https://gpxfilm.bojanowski.me/pl/>
 
 ## Instalacja
 

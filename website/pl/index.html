@@ -17,8 +17,8 @@
 <meta property="og:locale" content="pl_PL">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#def5e4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15301f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e3f4ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b2520" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://gpxfilm.bojanowski.me/pl/">
 <link rel="alternate" hreflang="en" href="https://gpxfilm.bojanowski.me/">
 <link rel="alternate" hreflang="pl" href="https://gpxfilm.bojanowski.me/pl/">
@@ -31,59 +31,143 @@
 
 <header class="hero">
 <div class="wrap">
+<div class="top">
 <nav class="lang" aria-label="Język">
 <a href="../" hreflang="en" lang="en">English</a>
 <a href="./" hreflang="pl" lang="pl" aria-current="page">Polski</a>
 </nav>
+</div>
 <div class="intro">
-<img src="../icon.svg" alt="" width="112" height="112">
-<h1>Gpxfilm</h1>
+<div class="icon"><img src="../icon.svg" alt="" width="128" height="128"></div>
 <p class="badge">Wersja 1.0.0</p>
+<h1>Gpxfilm</h1>
 <p class="lead">Gpxfilm zamienia trasę GPX z&nbsp;wycieczki, przejażdżki albo biegu w&nbsp;film: trasa rysuje się na mapie, z&nbsp;mijanymi miejscami i&nbsp;Twoimi zdjęciami.</p>
+<p class="lead-note">Dla GNOME na Linuksie, po&nbsp;polsku i&nbsp;po&nbsp;angielsku. Filmy do 4K i&nbsp;60 klatek na sekundę.</p>
 <div class="actions">
 <a class="button install" href="https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref">Zainstaluj</a>
-<a class="button" href="https://github.com/TomaszBojanowski/gpxfilm">Kod na GitHubie</a>
+<a class="button source" href="https://github.com/TomaszBojanowski/gpxfilm">Kod na GitHubie</a>
 </div>
+<p class="hint">Przycisk pobiera plik, który otwiera się w&nbsp;Oprogramowaniu GNOME. Albo w&nbsp;terminalu:</p>
+<pre class="command" tabindex="0"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
+<details class="repository">
+<summary>Albo dodaj repozytorium</summary>
+<pre class="command" tabindex="0"><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
+flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
+</details>
 </div>
-<figure>
-<video src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem."></video>
-<figcaption>Film zrobiony w&nbsp;Gpxfilm, z&nbsp;intrem i&nbsp;outrem. Trasa jest zmyślona.</figcaption>
-</figure>
 </div>
 </header>
 
-<div class="wrap">
-<main id="main">
-<section aria-labelledby="how">
-<h2 id="how">Od trasy do filmu</h2>
-<p>Otwórz plik GPX z&nbsp;zegarka, telefonu albo serwisu. Gpxfilm czyta trasę, pobiera mapę okolicy i&nbsp;od razu pokazuje gotowy film: suwakiem obejrzysz dowolną chwilę, możesz też go odtworzyć.</p>
-<figure class="shot">
+<section class="shots" aria-label="Zrzuty ekranu">
+<figure class="shot main-shot">
+<div class="zoomable">
 <picture>
 <source srcset="../screenshots/film-dark-pl.webp" media="(prefers-color-scheme: dark)">
-<img src="../screenshots/film-pl.webp" width="1190" height="890" loading="lazy" alt="Okno: klatka filmu z&nbsp;trasą na mapie, suwak czasu, lista tego, co zrobiono z&nbsp;plikiem, a&nbsp;obok opcje.">
+<img src="../screenshots/film-pl.webp" width="1400" height="929" alt="Okno: klatka filmu z&nbsp;trasą na mapie, suwak czasu, lista tego, co zrobiono z&nbsp;plikiem, a&nbsp;obok opcje.">
 </picture>
-<figcaption>Podgląd to sam film, a&nbsp;nie jego szkic</figcaption>
+<a class="zoom-file" href="../screenshots/film-pl.webp" aria-labelledby="caption-film"></a>
+<button class="zoom" type="button" popovertarget="zoom-film" aria-labelledby="caption-film"></button>
+</div>
+<figcaption id="caption-film">Podgląd to sam film, a&nbsp;nie jego szkic</figcaption>
+<dialog class="zoom-view" id="zoom-film" popover aria-labelledby="zoom-caption-film">
+<button class="zoom-close" type="button" popovertarget="zoom-film" popovertargetaction="hide" aria-label="Zamknij">×</button>
+<button class="zoom-shade" type="button" popovertarget="zoom-film" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
+<picture>
+<source srcset="../screenshots/film-dark-pl.webp" media="(prefers-color-scheme: dark)">
+<img src="../screenshots/film-pl.webp" width="1400" height="929" loading="lazy" alt="Okno: klatka filmu z&nbsp;trasą na mapie, suwak czasu, lista tego, co zrobiono z&nbsp;plikiem, a&nbsp;obok opcje.">
+</picture>
+<p id="zoom-caption-film">Podgląd to sam film, a&nbsp;nie jego szkic</p>
+</dialog>
 </figure>
-<p>Opcje są obok filmu, a&nbsp;każdą zmianę widać w&nbsp;podglądzie. Intro to dolot od mapy całego kraju do trasy, z&nbsp;nazwami miejscowości i&nbsp;najwyższych szczytów w&nbsp;okolicy.</p>
+<div class="shot-row">
 <figure class="shot">
+<div class="zoomable">
 <picture>
 <source srcset="../screenshots/intro-dark-pl.webp" media="(prefers-color-scheme: dark)">
-<img src="../screenshots/intro-pl.webp" width="1190" height="890" loading="lazy" alt="Opcje intra: czas dolotu, liczba podpisanych szczytów i&nbsp;miejscowości oraz odległość od startu.">
+<img src="../screenshots/intro-pl.webp" width="1400" height="929" loading="lazy" alt="Opcje intra: czas dolotu, liczba podpisanych szczytów i&nbsp;miejscowości oraz odległość od startu.">
 </picture>
-<figcaption>Intro podpisuje szczyty i&nbsp;miejscowości wokół trasy</figcaption>
+<a class="zoom-file" href="../screenshots/intro-pl.webp" aria-labelledby="caption-intro"></a>
+<button class="zoom" type="button" popovertarget="zoom-intro" aria-labelledby="caption-intro"></button>
+</div>
+<figcaption id="caption-intro">Intro podpisuje szczyty i&nbsp;miejscowości wokół trasy</figcaption>
+<dialog class="zoom-view" id="zoom-intro" popover aria-labelledby="zoom-caption-intro">
+<button class="zoom-close" type="button" popovertarget="zoom-intro" popovertargetaction="hide" aria-label="Zamknij">×</button>
+<button class="zoom-shade" type="button" popovertarget="zoom-intro" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
+<picture>
+<source srcset="../screenshots/intro-dark-pl.webp" media="(prefers-color-scheme: dark)">
+<img src="../screenshots/intro-pl.webp" width="1400" height="929" loading="lazy" alt="Opcje intra: czas dolotu, liczba podpisanych szczytów i&nbsp;miejscowości oraz odległość od startu.">
+</picture>
+<p id="zoom-caption-intro">Intro podpisuje szczyty i&nbsp;miejscowości wokół trasy</p>
+</dialog>
 </figure>
-<p>Potem wybierz rozmiar i&nbsp;format. Podczas eksportu okno pokazuje, ile czasu jeszcze zostało.</p>
 <figure class="shot">
+<div class="zoomable">
+<picture>
+<source srcset="../screenshots/labels-dark-pl.webp" media="(prefers-color-scheme: dark)">
+<img src="../screenshots/labels-pl.webp" width="1400" height="929" loading="lazy" alt="Opcje podpisów: liczba miejsc i&nbsp;szczytów, styl i&nbsp;rozmiar oraz podpisy tego filmu, które można zmienić albo pominąć.">
+</picture>
+<a class="zoom-file" href="../screenshots/labels-pl.webp" aria-labelledby="caption-labels"></a>
+<button class="zoom" type="button" popovertarget="zoom-labels" aria-labelledby="caption-labels"></button>
+</div>
+<figcaption id="caption-labels">Każdy podpis można zmienić albo pominąć</figcaption>
+<dialog class="zoom-view" id="zoom-labels" popover aria-labelledby="zoom-caption-labels">
+<button class="zoom-close" type="button" popovertarget="zoom-labels" popovertargetaction="hide" aria-label="Zamknij">×</button>
+<button class="zoom-shade" type="button" popovertarget="zoom-labels" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
+<picture>
+<source srcset="../screenshots/labels-dark-pl.webp" media="(prefers-color-scheme: dark)">
+<img src="../screenshots/labels-pl.webp" width="1400" height="929" loading="lazy" alt="Opcje podpisów: liczba miejsc i&nbsp;szczytów, styl i&nbsp;rozmiar oraz podpisy tego filmu, które można zmienić albo pominąć.">
+</picture>
+<p id="zoom-caption-labels">Każdy podpis można zmienić albo pominąć</p>
+</dialog>
+</figure>
+<figure class="shot">
+<div class="zoomable">
 <picture>
 <source srcset="../screenshots/export-dark-pl.webp" media="(prefers-color-scheme: dark)">
-<img src="../screenshots/export-pl.webp" width="1190" height="890" loading="lazy" alt="Okno eksportu: plik, rozmiar do 4K, liczba klatek na sekundę, format, jakość i&nbsp;muzyka.">
+<img src="../screenshots/export-pl.webp" width="1400" height="929" loading="lazy" alt="Okno eksportu: plik, rozmiar do 4K, liczba klatek na sekundę, format, jakość i&nbsp;muzyka.">
 </picture>
-<figcaption>Do 4K i&nbsp;60 klatek na sekundę, H.264 albo HEVC</figcaption>
+<a class="zoom-file" href="../screenshots/export-pl.webp" aria-labelledby="caption-export"></a>
+<button class="zoom" type="button" popovertarget="zoom-export" aria-labelledby="caption-export"></button>
+</div>
+<figcaption id="caption-export">Do 4K i&nbsp;60 klatek na sekundę, H.264 albo HEVC</figcaption>
+<dialog class="zoom-view" id="zoom-export" popover aria-labelledby="zoom-caption-export">
+<button class="zoom-close" type="button" popovertarget="zoom-export" popovertargetaction="hide" aria-label="Zamknij">×</button>
+<button class="zoom-shade" type="button" popovertarget="zoom-export" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
+<picture>
+<source srcset="../screenshots/export-dark-pl.webp" media="(prefers-color-scheme: dark)">
+<img src="../screenshots/export-pl.webp" width="1400" height="929" loading="lazy" alt="Okno eksportu: plik, rozmiar do 4K, liczba klatek na sekundę, format, jakość i&nbsp;muzyka.">
+</picture>
+<p id="zoom-caption-export">Do 4K i&nbsp;60 klatek na sekundę, H.264 albo HEVC</p>
+</dialog>
+</figure>
+</div>
+</section>
+
+<div class="wrap">
+<nav class="toc" aria-label="Spis treści">
+<ul>
+<li><a href="#how">Od trasy do filmu</a></li>
+<li><a href="#what">Co może być na filmie</a></li>
+<li><a href="#maps">Mapy</a></li>
+<li><a href="#install">Instalacja</a></li>
+<li><a href="#terminal">W&nbsp;terminalu</a></li>
+</ul>
+</nav>
+<main id="main">
+<section id="how" aria-labelledby="how-title">
+<h2 id="how-title">Od trasy do filmu</h2>
+<p>Otwórz plik GPX z&nbsp;zegarka, telefonu albo serwisu. Gpxfilm czyta trasę, pobiera mapę okolicy i&nbsp;od razu pokazuje gotowy film: suwakiem obejrzysz dowolną chwilę, możesz też go odtworzyć.</p>
+<p>Opcje są obok filmu, a&nbsp;każdą zmianę widać w&nbsp;podglądzie. Intro to dolot od mapy całego kraju do trasy, z&nbsp;nazwami miejscowości i&nbsp;najwyższych szczytów w&nbsp;okolicy.</p>
+<p>Potem wybierz rozmiar i&nbsp;format. Podczas eksportu okno pokazuje, ile czasu jeszcze zostało.</p>
+<figure class="film">
+<video src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem."></video>
+<figcaption>Film zrobiony w&nbsp;Gpxfilm, z&nbsp;intrem i&nbsp;outrem. Trasa jest zmyślona.</figcaption>
 </figure>
 </section>
 
-<section aria-labelledby="what">
-<h2 id="what">Co może być na filmie</h2>
+<section id="what" aria-labelledby="what-title">
+<h2 id="what-title">Co może być na filmie</h2>
 <ul>
 <li>Schroniska, przełęcze, szczyty i&nbsp;wsie przy trasie, z&nbsp;wysokością i&nbsp;godziną. Możesz zmienić ich nazwy, pominąć niektóre albo dodać własne.</li>
 <li>Zdjęcia pokazane tam, gdzie je zrobiono, według godziny albo pozycji GPS.</li>
@@ -95,33 +179,33 @@
 </ul>
 </section>
 
-<section aria-labelledby="maps">
-<h2 id="maps">Mapy i&nbsp;to, co o&nbsp;Tobie wiedzą</h2>
+<section id="maps" aria-labelledby="maps-title">
+<h2 id="maps-title">Mapy i&nbsp;to, co o&nbsp;Tobie wiedzą</h2>
 <p>Plik GPX i&nbsp;Twoje zdjęcia nie są nigdzie wysyłane. Gpxfilm pobiera mapy z&nbsp;publicznych serwerów, więc widzą one, o&nbsp;jaki obszar chodzi, a&nbsp;przy intrze także początek trasy. Pobrane dane zostają dla następnych filmów. W&nbsp;Preferencjach możesz podać własne serwery Nominatim i&nbsp;Overpass.</p>
-<div class="scroll">
+<div class="table">
 <table>
 <thead><tr><th scope="col">Podkład</th><th scope="col">Źródło</th></tr></thead>
 <tbody>
-<tr><td>Rzeźba terenu</td><td><a href="https://mapterhorn.com/attribution/">Mapterhorn</a>, z&nbsp;drogami, wodą i&nbsp;nazwami © autorzy <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL)</td></tr>
-<tr><td>Mapa turystyczna</td><td><a href="https://opentopomap.org/about">OpenTopoMap</a> (CC BY-SA)</td></tr>
-<tr><td>Zdjęcia satelitarne</td><td><a href="https://cloudless.eox.at/">EOxCloudless</a> 2016, EOX (CC BY 4.0), ze zmodyfikowanymi danymi Copernicus Sentinel</td></tr>
-<tr><td>Zdjęcia lotnicze</td><td>instytucje publiczne 19 krajów, podpisane na filmie</td></tr>
-<tr><td>Własna mapa</td><td>adres kafli albo WMS</td></tr>
+<tr><th scope="row">Rzeźba terenu</th><td data-label="Źródło"><a href="https://mapterhorn.com/attribution/">Mapterhorn</a>, z&nbsp;drogami, wodą i&nbsp;nazwami © autorzy <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL)</td></tr>
+<tr><th scope="row">Mapa turystyczna</th><td data-label="Źródło"><a href="https://opentopomap.org/about">OpenTopoMap</a> (CC BY-SA)</td></tr>
+<tr><th scope="row">Zdjęcia satelitarne</th><td data-label="Źródło"><a href="https://cloudless.eox.at/">EOxCloudless</a> 2016, EOX (CC BY 4.0), ze zmodyfikowanymi danymi Copernicus Sentinel</td></tr>
+<tr><th scope="row">Zdjęcia lotnicze</th><td data-label="Źródło">instytucje publiczne 19 krajów, podpisane na filmie</td></tr>
+<tr><th scope="row">Własna mapa</th><td data-label="Źródło">adres kafli albo WMS</td></tr>
 </tbody>
 </table>
 </div>
 <p>Podpis mapy jest w&nbsp;rogu filmu. Zostaw go widoczny, gdy publikujesz film: wymagają tego licencje map.</p>
 </section>
 
-<section aria-labelledby="install">
-<h2 id="install">Instalacja</h2>
+<section id="install" aria-labelledby="install-title">
+<h2 id="install-title">Instalacja</h2>
 <p>Gpxfilm to Flatpak z&nbsp;repozytorium bojanowski.me, podpisanego i&nbsp;wspólnego z&nbsp;innymi aplikacjami autora. Przycisk „Zainstaluj” na górze pobiera plik, który otwiera się w&nbsp;Oprogramowaniu GNOME. Możesz też użyć terminala:</p>
 <pre><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
 <p>Albo raz dodać repozytorium i&nbsp;instalować z&nbsp;niego. Aktualizacje przychodzą z&nbsp;<code>flatpak update</code>; środowisko GNOME i&nbsp;ffmpeg pochodzą z&nbsp;Flathuba.</p>
 <pre><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
 flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
-<h3>W&nbsp;terminalu</h3>
+<h3 id="terminal">W&nbsp;terminalu</h3>
 <p>We Flatpaku jest też polecenie <code>gpxfilm-cli</code>, z&nbsp;tym samym silnikiem i&nbsp;większą liczbą opcji. Pozwól mu widzieć katalog z&nbsp;plikami:</p>
 <pre><code>flatpak run --command=gpxfilm-cli --filesystem="$PWD" me.bojanowski.Gpxfilm trasa.gpx -o&nbsp;film.mp4</code></pre>
 <h3>Na Macu</h3>
@@ -137,8 +221,8 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <li><a href="https://flatpak.bojanowski.me/">Repozytorium Flatpak</a></li>
 <li><a href="https://buymeacoffee.com/sojer2005">Postaw mi kawę</a></li>
 </ul>
-<p>Gpxfilm powstał z&nbsp;pomocą AI.</p>
 <p>Ta strona jest częścią Gpxfilm i&nbsp;ma licencję GPL-3.0-or-later. Nie używa ciasteczek, śledzenia ani skryptów. Mapy na zrzutach i&nbsp;w&nbsp;filmie: © autorzy OpenStreetMap (ODbL), Mapterhorn.</p>
+<p>Gpxfilm powstał z&nbsp;pomocą AI.</p>
 </footer>
 </div>
 </body>

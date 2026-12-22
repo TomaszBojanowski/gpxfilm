@@ -1,15 +1,23 @@
-# Gpxfilm
-
 <p align="center">
-  <a href="https://gpxfilm.bojanowski.me">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="website/screenshots/film-dark.webp">
-      <img src="website/screenshots/film.webp" width="800" alt="The window of Gpxfilm: a frame of the film with the route on a map of the mountains, the slider of its time, and the options beside it. It leads to the website.">
-    </picture>
-  </a>
+  <img src="data/icons/hicolor/scalable/apps/me.bojanowski.Gpxfilm.svg" width="128" height="128" alt="">
 </p>
 
-*Polski opis: [README.pl.md](README.pl.md)*
+<h1 align="center">Gpxfilm</h1>
+
+<p align="center">Gpxfilm turns the GPX track of a hike, a ride or a run into a film.</p>
+
+<p align="center">
+  <a href="https://gpxfilm.bojanowski.me">Website</a> ·
+  <a href="#install">Install</a> ·
+  <a href="README.pl.md">Polski</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="website/screenshots/film-dark.webp">
+    <img src="website/screenshots/film.webp" width="800" alt="The window of Gpxfilm: a frame of the film with the route on a map of the mountains, the slider of its time, and the options beside it.">
+  </picture>
+</p>
 
 ## What it does
 
@@ -33,8 +41,6 @@ along it, an elevation profile, and the distance, ascent and time counting up.
 
 There are two programs: the app `gpxfilm` for GNOME, and the command
 `gpxfilm-cli` with the same engine and more options.
-
-Website: <https://gpxfilm.bojanowski.me>
 
 ## Install
 

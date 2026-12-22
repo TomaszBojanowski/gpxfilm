@@ -20,6 +20,9 @@ use gtk::glib;
 
 use crate::window::GpxfilmWindow;
 
+// Around a window on a screen without transparency, where GTK draws a frame
+// in place of the shadow; build-aux/zrzuty.sh cuts it off.
+const EDGE: i32 = 5;
 const LOOK: Duration = Duration::from_millis(20);
 // A slow computer with two cores exports the film in half a minute.
 const LONGEST_WAIT: Duration = Duration::from_secs(60);
@@ -240,16 +243,21 @@ impl Tour {
     }
 
     // A picture of the window as it is now, at 1200 and at 360 pixels, in
-    // light and in dark; the narrow one with its options when the picture is
+    // light and in dark, with the edge it has on such a screen; the narrow one with its options when the picture is
     // about them.
     async fn picture(&self, name: &str, about: About) {
         if !self.takes_pictures() {
             return;
         }
         let style = adw::StyleManager::default();
-        for (width, height) in [(1200, 900), (360, 720)] {
-            self.window.set_default_size(width, height);
+        for (width, height) in [(1200, 800), (360, 720)] {
+            self.window
+                .set_default_size(width + 2 * EDGE, height + 2 * EDGE);
             self.settle().await;
+            // The preview is made anew in the size of its new place.
+            let page = self.window.film_page();
+            self.expect("the preview fits the window", || !page.is_busy())
+                .await;
             let with_sheet = width < 600 && about == About::Options;
             if with_sheet {
                 self.toggle_options();
