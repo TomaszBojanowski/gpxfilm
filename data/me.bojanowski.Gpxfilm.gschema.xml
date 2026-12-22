@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<schemalist gettext-domain="gpxfilm">
+  <schema id="me.bojanowski.Gpxfilm" path="/me/bojanowski/Gpxfilm/">
+    <key name="recent-files" type="a(ssdx)">
+      <default>[]</default>
+      <summary>Files opened last</summary>
+      <description>The path of each GPX file, the title of its track, its length in metres and when it starts, in seconds since 1970.</description>
+    </key>
+    <key name="film-language" type="s">
+      <choices>
+        <choice value="app"/>
+        <choice value="en"/>
+        <choice value="pl"/>
+      </choices>
+      <default>'app'</default>
+      <summary>Language of the texts on a new film</summary>
+      <description>The language of the app, or the code of another one.</description>
+    </key>
+    <key name="label-style" type="s">
+      <choices>
+        <choice value="strong"/>
+        <choice value="plain"/>
+        <choice value="badges"/>
+      </choices>
+      <default>'strong'</default>
+      <summary>Style of the labels of a new film</summary>
+    </key>
+    <key name="map" type="s">
+      <choices>
+        <choice value="terrain"/>
+        <choice value="topo"/>
+        <choice value="satellite"/>
+        <choice value="aerial"/>
+        <choice value="own"/>
+      </choices>
+      <default>'terrain'</default>
+      <summary>Background of a new film</summary>
+    </key>
+    <key name="route-color" type="s">
+      <default>'#E5202E'</default>
+      <summary>Color of the route of a new film</summary>
+    </key>
+    <key name="title-font" type="s">
+      <default>''</default>
+      <summary>File with the typeface of the title</summary>
+      <description>Empty for the built-in one.</description>
+    </key>
+    <key name="logo" type="s">
+      <default>''</default>
+      <summary>File with the logo of new films</summary>
+      <description>Empty for none.</description>
+    </key>
+    <key name="tile-address" type="s">
+      <default>''</default>
+      <summary>Address of the own map</summary>
+      <description>Tiles with {z}, {x} and {y}, or a WMS with {bbox}, {width} and {height}. Empty for none.</description>
+    </key>
+    <key name="nominatim-address" type="s">
+      <default>''</default>
+      <summary>Address of the server of Nominatim</summary>
+      <description>It gives the names of places. Empty for the public one.</description>
+    </key>
+    <key name="overpass-address" type="s">
+      <default>''</default>
+      <summary>Address of the server of Overpass</summary>
+      <description>It gives the roads, lakes and peaks of OpenStreetMap. Empty for the public ones.</description>
+    </key>
+    <key name="film-size" type="s">
+      <choices>
+        <choice value="4k"/>
+        <choice value="1440p"/>
+        <choice value="1080p"/>
+        <choice value="720p"/>
+      </choices>
+      <default>'4k'</default>
+      <summary>Size of an exported film</summary>
+    </key>
+    <key name="film-codec" type="s">
+      <choices>
+        <choice value="h264"/>
+        <choice value="hevc"/>
+      </choices>
+      <default>'h264'</default>
+      <summary>Format of an exported film</summary>
+    </key>
+    <key name="window-width" type="i">
+      <default>1200</default>
+      <summary>Window width</summary>
+    </key>
+    <key name="window-height" type="i">
+      <default>900</default>
+      <summary>Window height</summary>
+    </key>
+    <key name="window-maximized" type="b">
+      <default>false</default>
+      <summary>Window maximized</summary>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<interface domain="gpxfilm">
+  <requires lib="gtk" version="4.24"/>
+  <requires lib="libadwaita" version="1.10"/>
+  <template class="GpxfilmExportDialog" parent="AdwDialog">
+    <property name="title" translatable="yes">Export Film</property>
+    <property name="content-width">480</property>
+    <property name="content-height">700</property>
+    <property name="default-widget">do_export_button</property>
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <property name="show-start-title-buttons">False</property>
+            <property name="show-end-title-buttons">False</property>
+            <child type="start">
+              <object class="GtkButton" id="cancel_button">
+                <property name="label" translatable="yes">_Cancel</property>
+                <property name="use-underline">True</property>
+                <property name="action-name">window.close</property>
+              </object>
+            </child>
+            <child type="end">
+              <object class="GtkButton" id="do_export_button">
+                <property name="label" translatable="yes">_Export</property>
+                <property name="use-underline">True</property>
+                <signal name="clicked" handler="on_export" swapped="yes"/>
+                <style>
+                  <class name="suggested-action"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </child>
+        <property name="content">
+          <object class="AdwPreferencesPage">
+            <child>
+              <object class="AdwPreferencesGroup">
+                <child>
+                  <object class="AdwActionRow" id="file_row">
+                    <property name="title" translatable="yes">File</property>
+                    <property name="subtitle" translatable="yes">Asked for on export</property>
+                    <child type="suffix">
+                      <object class="GtkButton" id="file_button">
+                        <property name="label" translatable="yes">Choose…</property>
+                        <property name="valign">center</property>
+                        <signal name="clicked" handler="on_file" swapped="yes"/>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <property name="title" translatable="yes">Picture</property>
+                <child>
+                  <object class="AdwActionRow">
+                    <property name="title" translatable="yes">Size</property>
+                    <child type="suffix">
+                      <object class="AdwToggleGroup" id="size_group">
+                        <property name="valign">center</property>
+                        <signal name="notify::active" handler="on_changed" swapped="yes"/>
+                        <child>
+                          <object class="AdwToggle">
+                            <property name="label">4K</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwToggle">
+                            <property name="label">1440p</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwToggle">
+                            <property name="label">1080p</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwToggle">
+                            <property name="label">720p</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwActionRow">
+                    <property name="title" translatable="yes">Frames per Second</property>
+                    <child type="suffix">
+                      <object class="AdwToggleGroup" id="fps_group">
+                        <property name="valign">center</property>
+                        <signal name="notify::active" handler="on_changed" swapped="yes"/>
+                        <child>
+                          <object class="AdwToggle">
+                            <property name="label">60</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwToggle">
+                            <property name="label">30</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwComboRow" id="codec_row">
+                    <property name="title" translatable="yes">Format</property>
+                    <property name="model">
+                      <object class="GtkStringList">
+                        <items>
+                          <item translatable="yes">Compatible (H.264)</item>
+                          <item translatable="yes">Smaller File (HEVC)</item>
+                        </items>
+                      </object>
+                    </property>
+                    <signal name="notify::selected" handler="on_changed" swapped="yes"/>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwActionRow">
+                    <property name="title" translatable="yes">Quality</property>
+                    <child type="suffix">
+                      <object class="GtkScale" id="quality_scale">
+                        <property name="width-request">120</property>
+                        <property name="round-digits">0</property>
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="upper">4</property>
+                            <property name="value">3</property>
+                            <property name="step-increment">1</property>
+                            <property name="page-increment">1</property>
+                          </object>
+                        </property>
+                        <signal name="value-changed" handler="on_changed" swapped="yes"/>
+                        <accessibility>
+                          <property name="label" translatable="yes">Quality</property>
+                        </accessibility>
+                      </object>
+                    </child>
+                    <child type="suffix">
+                      <object class="GtkLabel" id="quality_label">
+                        <property name="width-chars">8</property>
+                        <property name="xalign">1</property>
+                        <style>
+                          <class name="dimmed"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwSwitchRow" id="hardware_row">
+                    <property name="title" translatable="yes">Encode on the Graphics Card</property>
+                    <property name="subtitle" translatable="yes">Faster, but the file is about twice as large</property>
+                    <property name="visible">False</property>
+                    <signal name="notify::active" handler="on_changed" swapped="yes"/>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <property name="title" translatable="yes">Sound</property>
+                <child>
+                  <object class="AdwActionRow" id="music_row">
+                    <property name="title" translatable="yes">Music</property>
+                    <child type="suffix">
+                      <object class="GtkButton" id="music_clear">
+                        <property name="icon-name">edit-clear-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Remove</property>
+                        <property name="valign">center</property>
+                        <property name="visible">False</property>
+                        <signal name="clicked" handler="on_no_music" swapped="yes"/>
+                        <style>
+                          <class name="flat"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child type="suffix">
+                      <object class="GtkButton" id="music_button">
+                        <property name="label" translatable="yes">Choose…</property>
+                        <property name="valign">center</property>
+                        <signal name="clicked" handler="on_music" swapped="yes"/>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <child>
+                  <object class="AdwExpanderRow" id="more_row">
+                    <property name="title" translatable="yes">More Options</property>
+                    <child>
+                      <object class="AdwEntryRow" id="encoder_row">
+                        <property name="title" translatable="yes">Encoder of ffmpeg, such as libsvtav1</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwActionRow" id="slides_row">
+                        <property name="title" translatable="yes">Pictures for Slides</property>
+                        <child type="suffix">
+                          <object class="GtkButton" id="slides_clear">
+                            <property name="icon-name">edit-clear-symbolic</property>
+                            <property name="tooltip-text" translatable="yes">Remove</property>
+                            <property name="valign">center</property>
+                            <property name="visible">False</property>
+                            <signal name="clicked" handler="on_no_slides" swapped="yes"/>
+                            <style>
+                              <class name="flat"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child type="suffix">
+                          <object class="GtkButton" id="slides_button">
+                            <property name="label" translatable="yes">Choose…</property>
+                            <property name="valign">center</property>
+                            <signal name="clicked" handler="on_slides" swapped="yes"/>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup">
+                <child>
+                  <object class="GtkLabel" id="estimate_label">
+                    <property name="xalign">0</property>
+                    <property name="wrap">True</property>
+                    <style>
+                      <class name="caption"/>
+                      <class name="dimmed"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

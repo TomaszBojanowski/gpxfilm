@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+crates/app/src/application.rs
+crates/app/src/export-dialog.ui
+crates/app/src/export-page.ui
+crates/app/src/export_dialog.rs
+crates/app/src/export_page.rs
+crates/app/src/film-page.ui
+crates/app/src/film_page.rs
+crates/app/src/new_film.rs
+crates/app/src/notice_text.rs
+crates/app/src/options-panel.ui
+crates/app/src/options_panel.rs
+crates/app/src/preferences.rs
+crates/app/src/preferences.ui
+crates/app/src/sentences.rs
+crates/app/src/shortcuts-dialog.ui
+crates/app/src/window.rs
+crates/app/src/window.ui
+crates/app/src/work-area.ui
+crates/app/src/work_area.rs
+data/me.bojanowski.Gpxfilm.desktop.in
+data/me.bojanowski.Gpxfilm.gschema.xml
+data/me.bojanowski.Gpxfilm.metainfo.xml.in

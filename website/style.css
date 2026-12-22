@@ -1,0 +1,284 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* The website of Gpxfilm, in the manner of those of Harvest and Beam: one
+   column, GNOME colors, light and dark from the setting of the system, no
+   web fonts and no scripts. The band at the top is a tint of the green of
+   the icon and holds a film. */
+
+:root {
+    color-scheme: light dark;
+    --bg: #fafafb;
+    --card: #ffffff;
+    --border: rgb(0 0 6 / 0.1);
+    --text: #222226;
+    --muted: #5e5c64;
+    /* GNOME Green 5, darker so that it carries white text. */
+    --accent: #1a6e46;
+    --accent-bg: #1c7a4e;
+    --accent-bg-hover: #166440;
+    --button: rgb(0 0 6 / 0.08);
+    --button-border: rgb(0 0 6 / 0.18);
+    --badge-bg: #c01c28;
+    --badge-fg: #ffffff;
+    --code: #f0f0f3;
+    --hero-bg: #def5e4;
+    --shadow: rgb(43 47 54 / 0.22);
+    font-family: "Adwaita Sans", Cantarell, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 106.25%;
+    line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #222226;
+        --card: #2e2e33;
+        --border: rgb(255 255 255 / 0.12);
+        --text: #ffffff;
+        --muted: #c0bfbc;
+        /* GNOME Green 1. */
+        --accent: #8ff0a4;
+        --accent-bg-hover: #26905f;
+        --button: rgb(255 255 255 / 0.1);
+        --button-border: rgb(255 255 255 / 0.2);
+        --code: #2a2a2f;
+        --hero-bg: #15301f;
+        --shadow: rgb(0 0 0 / 0.55);
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+}
+
+a {
+    color: var(--accent);
+    text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    padding: 0.5rem 1rem;
+    background: var(--card);
+    border-radius: 8px;
+}
+
+.skip:focus {
+    top: 1rem;
+}
+
+.wrap {
+    max-width: 48.5rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.hero {
+    background: var(--hero-bg);
+    padding-bottom: 3rem;
+}
+
+.hero .wrap {
+    max-width: 62.5rem;
+}
+
+.lang {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    padding-top: 1rem;
+}
+
+.lang a {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.lang a:hover,
+.lang a[aria-current="page"] {
+    background: var(--button);
+}
+
+.intro {
+    text-align: center;
+}
+
+.intro img {
+    display: block;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin: 0.5rem 0;
+}
+
+.badge {
+    display: inline-block;
+    margin: 0;
+    padding: 0.2rem 0.9rem;
+    border-radius: 999px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.lead {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    margin: 1rem auto 0;
+    max-width: 38rem;
+    text-wrap: balance;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0 2rem;
+}
+
+.button {
+    padding: 0.6rem 1.9rem;
+    border: 2px solid var(--button-border);
+    border-radius: 999px;
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.button:hover {
+    background: var(--button);
+}
+
+.install {
+    border-color: transparent;
+    background: var(--accent-bg);
+    color: #ffffff;
+}
+
+.install:hover {
+    background: var(--accent-bg-hover);
+}
+
+video,
+.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--border), 0 10px 32px var(--shadow);
+}
+
+figure {
+    margin: 0;
+}
+
+figcaption {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+section {
+    margin-top: 3.5rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin: 0 0 1rem;
+}
+
+h3 {
+    font-size: 1.15rem;
+    margin: 1.75rem 0 0.25rem;
+}
+
+.shot {
+    margin: 1.5rem 0 2.5rem;
+}
+
+section li + li {
+    margin-top: 0.5rem;
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.5rem 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+code {
+    padding: 0.1em 0.35em;
+    border-radius: 6px;
+    background: var(--code);
+    font-family: "Adwaita Mono", ui-monospace, monospace;
+    font-size: 0.9em;
+}
+
+pre {
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    background: var(--code);
+    overflow-x: auto;
+}
+
+pre code {
+    padding: 0;
+    background: none;
+}
+
+footer {
+    margin-top: 4rem;
+    padding: 1.5rem 0 2.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+@media (max-width: 40rem) {
+    h1 {
+        font-size: 2.4rem;
+    }
+
+    .lead {
+        font-size: 1.15rem;
+    }
+}

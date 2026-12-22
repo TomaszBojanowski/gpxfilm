@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Under the resource base path of the application, the same in both build
+     profiles. libadwaita loads shortcuts-dialog.ui from its root; GTK finds
+     the icons under icons/. -->
+<gresources>
+  <gresource prefix="/me/bojanowski/Gpxfilm">
+    <file compressed="true" preprocess="xml-stripblanks">export-dialog.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">export-page.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">film-page.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">options-panel.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">preferences.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">window.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">work-area.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
+    <file compressed="true" alias="icons/scalable/apps/me.bojanowski.Gpxfilm.svg">icons/hicolor/scalable/apps/me.bojanowski.Gpxfilm.svg</file>
+    <file compressed="true" alias="icons/scalable/apps/me.bojanowski.Gpxfilm.Devel.svg">icons/hicolor/scalable/apps/me.bojanowski.Gpxfilm.Devel.svg</file>
+  </gresource>
+</gresources>

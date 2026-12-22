@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The checks of build-aux/check.sh on every push and pull request, each a
+# step of its own, in Fedora 45. Actions are pinned to commits and the
+# runner to a version of its system; the checks run in the container of a
+# release of Fedora, whose packages dnf brings up to date.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    container:
+      image: fedora:45
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      # RPM Fusion for an ffmpeg with libx264, which the tests encode with,
+      # as on the computer of the author. Fedora has no package of cargo
+      # machete.
+      - name: Install the tools
+        run: |
+          dnf install -y "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm"
+          dnf install -y --setopt=install_weak_deps=False \
+            git tar zstd gzip which findutils diffutils \
+            gcc openssl-devel python3 \
+            rust cargo clippy rustfmt cargo-deny \
+            ffmpeg ShellCheck \
+            meson pkgconf-pkg-config gettext \
+            gtk4-devel libadwaita-devel glib2-devel \
+            desktop-file-utils appstream gsettings-desktop-schemas \
+            xorg-x11-server-Xvfb xorg-x11-xauth adwaita-sans-fonts
+          cargo install --locked --root /usr/local cargo-machete@0.10.1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The dependencies, built once for each Cargo.lock, where
+      # .cargo/config.toml puts them.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            build/cargo
+          key: fedora-45-cargo-${{ hashFiles('Cargo.lock') }}
+
+      # The checkout belongs to the user of the runner and the steps run as
+      # root: git reads such a repository only when told it is safe, and the
+      # checks of the source tree ask git for the list of files.
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Formatting
+        run: cargo fmt --check
+
+      - name: Clippy, debug
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Clippy, release
+        run: cargo clippy --release --all-targets -- -D warnings
+
+      - name: Configure
+        run: meson setup build -Dprofile=development
+
+      # With the checks of the source tree.
+      - name: Tests
+        run: meson test -C build --print-errorlogs --timeout-multiplier 3
+
+      - name: Unused dependencies
+        run: cargo machete
+
+      - name: Licences and advisories of the dependencies
+        run: cargo deny check
+
+      - name: Shellcheck
+        run: shellcheck -S warning build-aux/*.sh build-aux/flatpak/*.sh crates/engine/tests/ffmpeg/*.sh tests/*.sh

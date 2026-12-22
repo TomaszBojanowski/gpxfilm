@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "gpxfilm"
+description = "Makes films of GPX tracks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+adw.workspace = true
+async-channel.workspace = true
+gettextrs.workspace = true
+gpxfilm-engine.workspace = true
+gtk.workspace = true
+
+[build-dependencies]
+glib-build-tools.workspace = true
+
+[lints]
+workspace = true

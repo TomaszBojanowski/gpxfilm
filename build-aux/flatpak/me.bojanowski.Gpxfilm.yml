@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The app.
+id: me.bojanowski.Gpxfilm
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: gpxfilm
+separate-locales: false
+# No files: the system asks the user for each. ffmpeg comes with the runtime
+# and its extension codecs-extra.
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  # The window, and encoding on the graphics card.
+  - --device=dri
+  # The maps.
+  - --share=network
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+modules:
+  - name: gpxfilm
+    buildsystem: meson
+    builddir: true
+    license-files:
+      - LICENSE
+      - THIRD-PARTY-LICENSES.md
+    # The full texts of the licenses of the crates, from their sources.
+    post-install:
+      - python3 "$FLATPAK_BUILDER_BUILDDIR/build-aux/third-party-licenses.py" --texts
+        "$FLATPAK_DEST/share/licenses/$FLATPAK_ID/gpxfilm/THIRD-PARTY-LICENSE-TEXTS.txt"
+    config-opts:
+      - -Dbuildtype=release
+      - -Dprofile=default
+    build-options:
+      env:
+        CARGO_HOME: /run/build/gpxfilm/cargo
+        CARGO_NET_OFFLINE: 'true'
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - .venv
+          - build
+          - target
+      - cargo-sources.yml

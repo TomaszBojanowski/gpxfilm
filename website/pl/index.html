@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gpxfilm: filmy z&nbsp;tras GPX</title>
+<meta name="description" content="Aplikacja GNOME, która z&nbsp;trasy GPX robi film z&nbsp;wycieczki, przejażdżki albo biegu: trasa rysuje się na mapie, z&nbsp;miejscami, szczytami, zdjęciami i&nbsp;profilem wysokości, do 4K.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gpxfilm.bojanowski.me/pl/">
+<meta property="og:title" content="Gpxfilm: filmy z&nbsp;tras GPX">
+<meta property="og:description" content="Aplikacja GNOME, która z&nbsp;trasy GPX robi film z&nbsp;wycieczki, przejażdżki albo biegu: trasa rysuje się na mapie, z&nbsp;miejscami, szczytami, zdjęciami i&nbsp;profilem wysokości, do 4K.">
+<meta property="og:image" content="https://gpxfilm.bojanowski.me/pl/card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem.">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#def5e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15301f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://gpxfilm.bojanowski.me/pl/">
+<link rel="alternate" hreflang="en" href="https://gpxfilm.bojanowski.me/">
+<link rel="alternate" hreflang="pl" href="https://gpxfilm.bojanowski.me/pl/">
+<link rel="alternate" hreflang="x-default" href="https://gpxfilm.bojanowski.me/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="hero">
+<div class="wrap">
+<nav class="lang" aria-label="Język">
+<a href="../" hreflang="en" lang="en">English</a>
+<a href="./" hreflang="pl" lang="pl" aria-current="page">Polski</a>
+</nav>
+<div class="intro">
+<img src="../icon.svg" alt="" width="112" height="112">
+<h1>Gpxfilm</h1>
+<p class="badge">Wersja 1.0.0</p>
+<p class="lead">Gpxfilm zamienia trasę GPX z&nbsp;wycieczki, przejażdżki albo biegu w&nbsp;film: trasa rysuje się na mapie, z&nbsp;mijanymi miejscami i&nbsp;Twoimi zdjęciami.</p>
+<div class="actions">
+<a class="button install" href="https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref">Zainstaluj</a>
+<a class="button" href="https://github.com/TomaszBojanowski/gpxfilm">Kod na GitHubie</a>
+</div>
+</div>
+<figure>
+<video src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem."></video>
+<figcaption>Film zrobiony w&nbsp;Gpxfilm, z&nbsp;intrem i&nbsp;outrem. Trasa jest zmyślona.</figcaption>
+</figure>
+</div>
+</header>
+
+<div class="wrap">
+<main id="main">
+<section aria-labelledby="how">
+<h2 id="how">Od trasy do filmu</h2>
+<p>Otwórz plik GPX z&nbsp;zegarka, telefonu albo serwisu. Gpxfilm czyta trasę, pobiera mapę okolicy i&nbsp;od razu pokazuje gotowy film: suwakiem obejrzysz dowolną chwilę, możesz też go odtworzyć.</p>
+<figure class="shot">
+<picture>
+<source srcset="../screenshots/film-dark-pl.webp" media="(prefers-color-scheme: dark)">
+<img src="../screenshots/film-pl.webp" width="1190" height="890" loading="lazy" alt="Okno: klatka filmu z&nbsp;trasą na mapie, suwak czasu, lista tego, co zrobiono z&nbsp;plikiem, a&nbsp;obok opcje.">
+</picture>
+<figcaption>Podgląd to sam film, a&nbsp;nie jego szkic</figcaption>
+</figure>
+<p>Opcje są obok filmu, a&nbsp;każdą zmianę widać w&nbsp;podglądzie. Intro to dolot od mapy całego kraju do trasy, z&nbsp;nazwami miejscowości i&nbsp;najwyższych szczytów w&nbsp;okolicy.</p>
+<figure class="shot">
+<picture>
+<source srcset="../screenshots/intro-dark-pl.webp" media="(prefers-color-scheme: dark)">
+<img src="../screenshots/intro-pl.webp" width="1190" height="890" loading="lazy" alt="Opcje intra: czas dolotu, liczba podpisanych szczytów i&nbsp;miejscowości oraz odległość od startu.">
+</picture>
+<figcaption>Intro podpisuje szczyty i&nbsp;miejscowości wokół trasy</figcaption>
+</figure>
+<p>Potem wybierz rozmiar i&nbsp;format. Podczas eksportu okno pokazuje, ile czasu jeszcze zostało.</p>
+<figure class="shot">
+<picture>
+<source srcset="../screenshots/export-dark-pl.webp" media="(prefers-color-scheme: dark)">
+<img src="../screenshots/export-pl.webp" width="1190" height="890" loading="lazy" alt="Okno eksportu: plik, rozmiar do 4K, liczba klatek na sekundę, format, jakość i&nbsp;muzyka.">
+</picture>
+<figcaption>Do 4K i&nbsp;60 klatek na sekundę, H.264 albo HEVC</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="what">
+<h2 id="what">Co może być na filmie</h2>
+<ul>
+<li>Schroniska, przełęcze, szczyty i&nbsp;wsie przy trasie, z&nbsp;wysokością i&nbsp;godziną. Możesz zmienić ich nazwy, pominąć niektóre albo dodać własne.</li>
+<li>Zdjęcia pokazane tam, gdzie je zrobiono, według godziny albo pozycji GPS.</li>
+<li>Postoje: na dłuższych film się zatrzymuje.</li>
+<li>Profil wysokości i&nbsp;liczniki z&nbsp;godziną, wysokością, prędkością i&nbsp;tętnem.</li>
+<li>Trasa pokolorowana według nachylenia, prędkości, tętna albo wysokości.</li>
+<li>Intro, końcowa plansza z&nbsp;liczbami, Twoje logo i&nbsp;muzyka.</li>
+<li>Napisy po polsku albo po angielsku.</li>
+</ul>
+</section>
+
+<section aria-labelledby="maps">
+<h2 id="maps">Mapy i&nbsp;to, co o&nbsp;Tobie wiedzą</h2>
+<p>Plik GPX i&nbsp;Twoje zdjęcia nie są nigdzie wysyłane. Gpxfilm pobiera mapy z&nbsp;publicznych serwerów, więc widzą one, o&nbsp;jaki obszar chodzi, a&nbsp;przy intrze także początek trasy. Pobrane dane zostają dla następnych filmów. W&nbsp;Preferencjach możesz podać własne serwery Nominatim i&nbsp;Overpass.</p>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">Podkład</th><th scope="col">Źródło</th></tr></thead>
+<tbody>
+<tr><td>Rzeźba terenu</td><td><a href="https://mapterhorn.com/attribution/">Mapterhorn</a>, z&nbsp;drogami, wodą i&nbsp;nazwami © autorzy <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL)</td></tr>
+<tr><td>Mapa turystyczna</td><td><a href="https://opentopomap.org/about">OpenTopoMap</a> (CC BY-SA)</td></tr>
+<tr><td>Zdjęcia satelitarne</td><td><a href="https://cloudless.eox.at/">EOxCloudless</a> 2016, EOX (CC BY 4.0), ze zmodyfikowanymi danymi Copernicus Sentinel</td></tr>
+<tr><td>Zdjęcia lotnicze</td><td>instytucje publiczne 19 krajów, podpisane na filmie</td></tr>
+<tr><td>Własna mapa</td><td>adres kafli albo WMS</td></tr>
+</tbody>
+</table>
+</div>
+<p>Podpis mapy jest w&nbsp;rogu filmu. Zostaw go widoczny, gdy publikujesz film: wymagają tego licencje map.</p>
+</section>
+
+<section aria-labelledby="install">
+<h2 id="install">Instalacja</h2>
+<p>Gpxfilm to Flatpak z&nbsp;repozytorium bojanowski.me, podpisanego i&nbsp;wspólnego z&nbsp;innymi aplikacjami autora. Przycisk „Zainstaluj” na górze pobiera plik, który otwiera się w&nbsp;Oprogramowaniu GNOME. Możesz też użyć terminala:</p>
+<pre><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
+<p>Albo raz dodać repozytorium i&nbsp;instalować z&nbsp;niego. Aktualizacje przychodzą z&nbsp;<code>flatpak update</code>; środowisko GNOME i&nbsp;ffmpeg pochodzą z&nbsp;Flathuba.</p>
+<pre><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
+flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
+<h3>W&nbsp;terminalu</h3>
+<p>We Flatpaku jest też polecenie <code>gpxfilm-cli</code>, z&nbsp;tym samym silnikiem i&nbsp;większą liczbą opcji. Pozwól mu widzieć katalog z&nbsp;plikami:</p>
+<pre><code>flatpak run --command=gpxfilm-cli --filesystem="$PWD" me.bojanowski.Gpxfilm trasa.gpx -o&nbsp;film.mp4</code></pre>
+<h3>Na Macu</h3>
+<p>Starsza wersja 0.2 w&nbsp;Pythonie działa też na macOS. Nie dostaje nowych funkcji i&nbsp;jest na gałęzi <a href="https://github.com/TomaszBojanowski/gpxfilm/tree/python">python</a>.</p>
+</section>
+</main>
+
+<footer>
+<ul>
+<li><a href="https://github.com/TomaszBojanowski/gpxfilm">Kod źródłowy na GitHubie</a></li>
+<li><a href="https://github.com/TomaszBojanowski/gpxfilm/issues">Zgłoś problem</a></li>
+<li><a href="https://github.com/TomaszBojanowski/gpxfilm/blob/main/LICENSE">Licencja: GPL-3.0-or-later</a></li>
+<li><a href="https://flatpak.bojanowski.me/">Repozytorium Flatpak</a></li>
+<li><a href="https://buymeacoffee.com/sojer2005">Postaw mi kawę</a></li>
+</ul>
+<p>Gpxfilm powstał z&nbsp;pomocą AI.</p>
+<p>Ta strona jest częścią Gpxfilm i&nbsp;ma licencję GPL-3.0-or-later. Nie używa ciasteczek, śledzenia ani skryptów. Mapy na zrzutach i&nbsp;w&nbsp;filmie: © autorzy OpenStreetMap (ODbL), Mapterhorn.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# What reading each file of tests/fixtures/gpx gives, one file a line, as
+# the test gpx_variants.rs writes it: the file, then either
+#   the name of the track, its distance and its ascent in metres, its time
+#   and its stops on the way in seconds, whether it has a heart rate to
+#   show, and the notices of reading it; "-" where there is none
+# or
+#   "refused" and the error.
+# The numbers and the notices agree with what the Python gpxfilm 0.2.1
+# makes of the same files (compared when this table was written, to
+# 0.01 m and 0.01 s).
+activity.fit	refused	FitFile
+activity.tcx	refused	TcxFile
+activity_header12.fit	refused	FitFile
+backwards_time.gpx	Ślad testowy	583.4	26.3	-	-	-	TimesStandStill
+bad_points.gpx	Ślad testowy	583.4	31.0	110	-	-	SkippedPointsWithoutPosition { count: 10 }
+bad_time_end_run.gpx	Ślad testowy	2585.3	191.3	1950	-	-	-
+bad_time_run.gpx	Ślad testowy	2068.3	37.7	390	-	-	SkippedPointsWithoutTime { count: 3 }
+bad_time_second_last.gpx	Ślad testowy	1007.6	17.0	190	-	-	SkippedPointsWithoutTime { count: 1 }
+bad_time_start.gpx	Ślad testowy	2611.8	195.7	591	-	-	SkippedPointsWithoutTime { count: 2 }
+bad_time_start_and_middle.gpx	Ślad testowy	3022.8	55.7	570	-	-	SkippedPointsWithoutTime { count: 3 }
+bad_time_two_kinds.gpx	Ślad testowy	2068.3	38.3	390	-	-	SkippedPointsWithoutTime { count: 2 }
+basecamp_routes.gpx	Trasa 3	3444.9	32.3	-	-	-	SeveralTracks { kind: Route, tracks: [TrackSummary { name: Some("Trasa 1"), length_km: 1.3 }, TrackSummary { name: Some("Trasa 2"), length_km: 2.4 }, TrackSummary { name: Some("Trasa 3"), length_km: 3.4 }] } | LongestStretch { kind: Route, first: 3, last: 3, of: 3 }
+basecamp_rpt.gpx	Droga przez wieś	2590.8	-	-	-	-	-
+big5_windows.gpx	恒春	583.4	31.0	110	-	-	-
+broken.gpx.gz	refused	DamagedGzip
+car_spike.gpx	Ślad testowy	19792.0	-	990	-	-	SkippedSpikes { count: 1 } | UnusableElevation(Flat { elevation_m: 800.0 })
+cold_start.gpx	Ślad testowy	275.6	-	198	-	-	SkippedSpikes { count: 1 } | UnusableElevation(Flat { elevation_m: 800.0 })
+corrupt_deflate.gpx.gz	refused	DamagedGzip
+days_broken_edges.gpx	Dzień 1	5819.8	433.3	174250	84910,84950	-	SeveralTracks { kind: Track, tracks: [TrackSummary { name: Some("Dzień 1"), length_km: 2.0 }, TrackSummary { name: Some("Dzień 2"), length_km: 2.0 }, TrackSummary { name: Some("Dzień 3"), length_km: 2.0 }] } | JoinedTracks { kind: Track } | SkippedPointsWithoutTime { count: 8 }
+ele_all_sentinel.gpx	Ślad testowy	583.4	-	110	-	-	-
+ele_long_gap.gpx	Ślad testowy	3128.8	-	590	-	-	UnusableElevation(Gap { length_m: 318.5 })
+ele_negative.gpx	Ślad testowy	583.4	7.4	110	-	-	-
+ele_sentinel.gpx	Ślad testowy	1219.8	20.0	230	-	-	-
+ele_short_gap.gpx	Ślad testowy	1538.0	27.7	290	-	-	-
+ele_sparse.gpx	Ślad testowy	1272.8	-	240	-	-	UnusableElevation(Sparse { percent: 20 })
+ele_zero.gpx	Ślad testowy	583.4	-	110	-	-	UnusableElevation(Flat { elevation_m: 0.0 })
+empty.gpx	refused	EmptyFile
+export.zip	refused	ZipArchive
+fake_1970.gpx	Ślad testowy	583.4	26.3	-	-	-	MadeUpTimes(StartsIn { year: 1970 })
+fake_ms_ramp.gpx	Ślad testowy	583.4	7.6	-	-	-	MadeUpTimes(Speed { km_per_h: 38227.0 })
+fake_with_untimed.gpx	Ślad testowy	1007.6	50.3	-	-	-	MadeUpTimes(StartsIn { year: 1970 })
+fake_years_gap.gpx	Ślad testowy	583.4	7.6	-	-	-	MadeUpTimes(Gap { days: 4018.0 })
+fast_car.gpx	Ślad testowy	548.0	26.3	16	-	-	-
+first_bad_time.gpx	Ślad testowy	954.6	17.3	180	-	-	SkippedPointsWithoutTime { count: 1 }
+hr_dense_then_none.gpx	Ślad testowy	1309.9	428.4	1180	-	heart rate	-
+hr_fractional.gpx	Ślad testowy	583.4	31.0	110	-	heart rate	-
+hr_garmin_ns3.gpx	Ślad testowy	583.4	31.0	110	-	heart rate	-
+hr_gpxdata.gpx	Ślad testowy	583.4	31.0	110	-	heart rate	-
+hr_heart_rate.gpx	Ślad testowy	583.4	31.0	110	-	heart rate	-
+hr_heartrate.gpx	Ślad testowy	583.4	31.0	110	-	heart rate	-
+hr_heatrate.gpx	Ślad testowy	583.4	31.0	110	-	heart rate	-
+hr_invalid.gpx	Ślad testowy	583.4	31.0	110	-	heart rate	-
+hr_isolated.gpx	Ślad testowy	3394.0	190.0	1280	-	-	SparseHeartRate
+hr_long_gap.gpx	Ślad testowy	2068.3	115.0	390	-	heart rate	-
+hr_no_times.gpx	Ślad testowy	1007.6	50.3	-	-	heart rate	-
+hr_no_times_long_gap.gpx	Ślad testowy	2068.3	110.3	-	-	heart rate	-
+hr_pairs.gpx	Ślad testowy	3447.0	193.0	650	-	-	SparseHeartRate
+hr_sparse.gpx	Ślad testowy	1272.8	70.0	240	-	heart rate	-
+hr_too_sparse.gpx	Ślad testowy	1538.0	85.0	290	-	-	-
+indoor_empty_trkseg.gpx	refused	TrackWithoutPoints
+indoor_no_coords.gpx	refused	NoValidPosition
+late_extension.gpx	Ślad testowy	3964.0	291.3	2990	-	-	SkippedPointsWithoutTime { count: 3 }
+late_start.gpx	Ślad testowy	6615.1	457.2	-	-	-	MadeUpTimes(Gap { days: 4601.8 })
+leading_space_bom.gpx	Ślad testowy	583.4	31.0	110	-	-	-
+metadata_name.gpx	Poranny spacer	583.4	31.0	110	-	-	-
+metadata_name_only.gpx	Wycieczka	583.4	31.0	110	-	-	-
+multi_apart.gpx	Długi	2014.0	106.0	3690	-	-	SeveralTracks { kind: Track, tracks: [TrackSummary { name: Some("Krótki"), length_km: 0.6 }, TrackSummary { name: Some("Długi"), length_km: 1.5 }, TrackSummary { name: Some("Dalszy ciąg"), length_km: 0.5 }] } | LongestStretch { kind: Track, first: 2, last: 3, of: 3 }
+multi_days.gpx	Dzień 1	1750.1	85.0	172910	-	-	SeveralTracks { kind: Track, tracks: [TrackSummary { name: Some("Dzień 1"), length_km: 0.6 }, TrackSummary { name: Some("Dzień 2"), length_km: 0.6 }, TrackSummary { name: Some("Dzień 3"), length_km: 0.6 }] } | JoinedTracks { kind: Track }
+multi_no_times.gpx	Drugi	1007.0	50.3	-	-	-	SeveralTracks { kind: Track, tracks: [TrackSummary { name: Some("Pierwszy"), length_km: 0.5 }, TrackSummary { name: Some("Drugi"), length_km: 1.0 }] } | LongestStretch { kind: Track, first: 2, last: 2, of: 2 }
+multi_touching.gpx	Rano	1455.8	58.0	710	-	-	SeveralTracks { kind: Track, tracks: [TrackSummary { name: Some("Rano"), length_km: 0.6 }, TrackSummary { name: Some("Po przerwie"), length_km: 0.6 }] } | JoinedTracks { kind: Track }
+multi_unordered.gpx	Rano	1455.8	58.0	710	-	-	SeveralTracks { kind: Track, tracks: [TrackSummary { name: Some("Rano"), length_km: 0.6 }, TrackSummary { name: Some("Po przerwie"), length_km: 0.6 }] } | JoinedTracks { kind: Track }
+nan_ele.gpx	Ślad testowy	1219.8	21.7	230	-	-	-
+north_pole.gpx	refused	TrackBeyondMap { latitude_deg: 85.1 }
+north_pole_glitch.gpx	refused	TrackBeyondMap { latitude_deg: 85.1 }
+not_gpx.xml	refused	NotGpx { root: "osm" }
+one_bad_time.gpx	Ślad testowy	1007.6	18.3	190	-	-	SkippedPointsWithoutTime { count: 1 }
+one_long_stop.gpx	refused	NoMovement
+one_place.gpx	refused	OnePlace
+one_point.gpx	refused	OnePoint
+partial_time.gpx	Ślad testowy	1007.6	18.3	190	-	-	SkippedPointsWithoutTime { count: 1 }
+plain.gpx	Ślad testowy	583.4	31.0	110	-	-	-
+plain.gpx.gz	Ślad testowy	583.4	31.0	110	-	-	-
+polar.gpx	Ślad testowy	583.4	31.0	110	-	-	SkippedPointsBeyondMap { count: 2 }
+polar_waypoint_only.gpx	refused	OnlyWaypoints
+pole_waypoint.gpx	Ślad testowy	499.4	31.0	110	-	-	SkippedPointsBeyondMap { count: 1 }
+relocated_end.gpx	Ślad testowy	1326.7	-	995	-	-	SkippedSpikes { count: 1 } | UnusableElevation(Flat { elevation_m: 800.0 })
+route.kml	refused	KmlFile
+route_rte_bare.gpx	Same punkty	2784.2	-	-	-	-	-
+route_rte_ele.gpx	Trasa z wysokością	2784.2	35.3	-	-	-	-
+route_trk_no_time.gpx	Zaplanowana trasa	2784.2	35.3	-	-	-	-
+routes_touching.gpx	Do schroniska	1219.8	34.3	-	-	-	SeveralTracks { kind: Route, tracks: [TrackSummary { name: Some("Do schroniska"), length_km: 0.6 }, TrackSummary { name: Some("Na szczyt"), length_km: 0.6 }] } | JoinedTracks { kind: Route }
+same_time.gpx	Ślad testowy	583.4	26.3	-	-	-	TimesStandStill
+segments.gpx	Z przerwami	1219.8	49.0	290	-	-	-
+shift_jis.gpx	富士山	583.4	31.0	110	-	-	-
+shift_jis_bad_bytes.gpx	refused	WrongEncoding { encoding: "Shift_JIS" }
+shift_jis_cut_in_char.gpx	refused	DamagedXml
+shift_jis_truncated.gpx	refused	DamagedXml
+shift_jis_windows.gpx	富士山①	583.4	31.0	110	-	-	-
+sparse_spur.gpx	Ślad testowy	1932.0	-	720	-	-	UnusableElevation(Flat { elevation_m: 800.0 })
+sparse_time.gpx	Ślad testowy	583.4	7.6	-	-	-	FewTimes { percent: 25 }
+spike_series.gpx	Ślad testowy	278.2	-	199	-	-	SkippedSpikes { count: 3 } | UnusableElevation(Flat { elevation_m: 800.0 })
+switchbacks_stop_spike.gpx	Zakosy	1094.2	56.5	1196	292	-	SkippedSpikes { count: 1 }
+time_formats.gpx	Ślad testowy	689.4	11.7	130	-	-	-
+touching_days_apart.gpx	Rozgrzewka	3407.2	742.3	-	-	-	SeveralTracks { kind: Track, tracks: [TrackSummary { name: Some("Rozgrzewka"), length_km: 0.1 }, TrackSummary { name: Some("Wyprawa"), length_km: 3.3 }] } | JoinedTracks { kind: Track } | MadeUpTimes(Gap { days: 10.0 })
+trk_and_rte.gpx	Ślad	1007.6	55.0	190	-	-	-
+truncated.gpx	refused	DamagedXml
+unknown_encoding.gpx	refused	UnknownEncoding { encoding: "foobar-99" }
+waypoints_only.gpx	refused	OnlyWaypoints
+windows_31j.gpx	富士山①	583.4	31.0	110	-	-	-
+year_one.gpx	Ślad testowy	583.4	26.3	-	-	-	SeveralTracks { kind: Track, tracks: [TrackSummary { name: Some("Ślad testowy"), length_km: 0.6 }, TrackSummary { name: Some("Drugi"), length_km: 0.6 }] } | LongestStretch { kind: Track, first: 1, last: 1, of: 2 }
+zepp_duplicates.gpx	Ślad testowy	583.4	9.7	110	-	-	-

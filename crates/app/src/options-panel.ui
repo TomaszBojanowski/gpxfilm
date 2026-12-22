@@ -1,0 +1,807 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<interface domain="gpxfilm">
+  <requires lib="gtk" version="4.24"/>
+  <requires lib="libadwaita" version="1.10"/>
+  <template class="GpxfilmOptionsPanel" parent="AdwBin">
+    <child>
+      <object class="AdwNavigationView" id="navigation">
+        <child>
+          <object class="AdwNavigationPage">
+            <property name="tag">main</property>
+            <property name="title" translatable="yes">Options</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Title</property>
+                        <child>
+                          <object class="AdwEntryRow" id="title_row">
+                            <property name="title" translatable="yes">Title</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwEntryRow" id="subtitle_row">
+                            <property name="title" translatable="yes">Subtitle, the date when empty</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Map</property>
+                        <child>
+                          <object class="AdwComboRow" id="map_row">
+                            <property name="title" translatable="yes">Background</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwComboRow" id="map_style_row">
+                            <property name="title" translatable="yes">Color Style</property>
+                            <property name="model">
+                              <object class="GtkStringList">
+                                <items>
+                                  <item translatable="yes">Day</item>
+                                  <item translatable="yes">Night</item>
+                                  <item translatable="yes">Light</item>
+                                  <item translatable="yes">Black and White</item>
+                                </items>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="color_row">
+                            <property name="title" translatable="yes">Color of the Route</property>
+                            <property name="activatable-widget">color_button</property>
+                            <child type="suffix">
+                              <object class="GtkColorDialogButton" id="color_button">
+                                <property name="valign">center</property>
+                                <property name="dialog">
+                                  <object class="GtkColorDialog">
+                                    <property name="title" translatable="yes">Color of the Route</property>
+                                    <property name="with-alpha">False</property>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Film</property>
+                        <child>
+                          <object class="AdwSwitchRow" id="intro_row">
+                            <property name="title" translatable="yes">Intro with a Flight</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSwitchRow" id="outro_row">
+                            <property name="title" translatable="yes">Outro</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="photos_link">
+                            <property name="title" translatable="yes">Photos</property>
+                            <property name="activatable">True</property>
+                            <property name="action-name">navigation.push</property>
+                            <property name="action-target">"photos"</property>
+                            <child type="suffix">
+                              <object class="GtkImage">
+                                <property name="icon-name">go-next-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <child>
+                          <object class="AdwActionRow" id="more_link">
+                            <property name="title" translatable="yes">More Options</property>
+                            <property name="activatable">True</property>
+                            <property name="action-name">navigation.push</property>
+                            <property name="action-target">"more"</property>
+                            <child type="suffix">
+                              <object class="GtkImage">
+                                <property name="icon-name">go-next-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwNavigationPage">
+            <property name="tag">more</property>
+            <property name="title" translatable="yes">More Options</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <child>
+                          <object class="AdwActionRow" id="track_link">
+                            <property name="title" translatable="yes">Route</property>
+                            <property name="subtitle" translatable="yes">File, watch, time zone</property>
+                            <property name="activatable">True</property>
+                            <property name="action-name">navigation.push</property>
+                            <property name="action-target">"track"</property>
+                            <child type="suffix">
+                              <object class="GtkImage">
+                                <property name="icon-name">go-next-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="intro_link">
+                            <property name="title" translatable="yes">Intro</property>
+                            <property name="subtitle" translatable="yes">Flight, peaks and places</property>
+                            <property name="activatable">True</property>
+                            <property name="action-name">navigation.push</property>
+                            <property name="action-target">"intro"</property>
+                            <child type="suffix">
+                              <object class="GtkImage">
+                                <property name="icon-name">go-next-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="labels_link">
+                            <property name="title" translatable="yes">Labels</property>
+                            <property name="subtitle" translatable="yes">Places, peaks, names</property>
+                            <property name="activatable">True</property>
+                            <property name="action-name">navigation.push</property>
+                            <property name="action-target">"labels"</property>
+                            <child type="suffix">
+                              <object class="GtkImage">
+                                <property name="icon-name">go-next-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="way_link">
+                            <property name="title" translatable="yes">On the Way</property>
+                            <property name="subtitle" translatable="yes">Counters, stops, colors by data</property>
+                            <property name="activatable">True</property>
+                            <property name="action-name">navigation.push</property>
+                            <property name="action-target">"way"</property>
+                            <child type="suffix">
+                              <object class="GtkImage">
+                                <property name="icon-name">go-next-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="photos_more_link">
+                            <property name="title" translatable="yes">Photos</property>
+                            <property name="subtitle" translatable="yes">Folder, clock of the camera</property>
+                            <property name="activatable">True</property>
+                            <property name="action-name">navigation.push</property>
+                            <property name="action-target">"photos"</property>
+                            <child type="suffix">
+                              <object class="GtkImage">
+                                <property name="icon-name">go-next-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="timing_link">
+                            <property name="title" translatable="yes">Timing</property>
+                            <property name="subtitle" translatable="yes">Length of the route and of the outro</property>
+                            <property name="activatable">True</property>
+                            <property name="action-name">navigation.push</property>
+                            <property name="action-target">"timing"</property>
+                            <child type="suffix">
+                              <object class="GtkImage">
+                                <property name="icon-name">go-next-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwNavigationPage">
+            <property name="tag">track</property>
+            <property name="title" translatable="yes">Route</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">File</property>
+                        <child>
+                          <object class="AdwComboRow" id="track_row">
+                            <property name="title" translatable="yes">Track</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSwitchRow" id="keep_times_row">
+                            <property name="title" translatable="yes">Keep Suspicious Times</property>
+                            <property name="subtitle" translatable="yes">Even when they look made up by a route planner</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">From the Watch</property>
+                        <child>
+                          <object class="AdwSpinRow" id="distance_row">
+                            <property name="title" translatable="yes">Distance (km)</property>
+                            <property name="subtitle" translatable="yes">Auto for the measured one</property>
+                            <property name="digits">1</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0</property>
+                                <property name="upper">10000</property>
+                                <property name="step-increment">0.1</property>
+                                <property name="page-increment">0.5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSpinRow" id="ascent_row">
+                            <property name="title" translatable="yes">Ascent (m)</property>
+                            <property name="subtitle" translatable="yes">Auto for the measured one</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0</property>
+                                <property name="upper">100000</property>
+                                <property name="step-increment">10</property>
+                                <property name="page-increment">50</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Time</property>
+                        <child>
+                          <object class="AdwEntryRow" id="time_zone_row">
+                            <property name="title" translatable="yes">Time Zone, such as Europe/Rome</property>
+                            <property name="show-apply-button">True</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwNavigationPage">
+            <property name="tag">intro</property>
+            <property name="title" translatable="yes">Intro</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Flight</property>
+                        <child>
+                          <object class="AdwSpinRow" id="flight_row">
+                            <property name="title" translatable="yes">Flight (s)</property>
+                            <property name="digits">1</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">1</property>
+                                <property name="upper">60</property>
+                                <property name="step-increment">0.5</property>
+                                <property name="page-increment">2.5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSpinRow" id="region_label_row">
+                            <property name="title" translatable="yes">Pause (s)</property>
+                            <property name="subtitle" translatable="yes">For all the labels</property>
+                            <property name="digits">1</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0</property>
+                                <property name="upper">20</property>
+                                <property name="step-increment">0.5</property>
+                                <property name="page-increment">2.5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Labels in the Intro</property>
+                        <child>
+                          <object class="AdwSpinRow" id="intro_peaks_row">
+                            <property name="title" translatable="yes">Peaks</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0</property>
+                                <property name="upper">20</property>
+                                <property name="step-increment">1</property>
+                                <property name="page-increment">5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSpinRow" id="intro_places_row">
+                            <property name="title" translatable="yes">Towns and Villages</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0</property>
+                                <property name="upper">20</property>
+                                <property name="step-increment">1</property>
+                                <property name="page-increment">5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSpinRow" id="radius_row">
+                            <property name="title" translatable="yes">Radius (km)</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">1</property>
+                                <property name="upper">100</property>
+                                <property name="step-increment">1</property>
+                                <property name="page-increment">5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSpinRow" id="route_label_row">
+                            <property name="title" translatable="yes">Time of Peaks (s)</property>
+                            <property name="subtitle" translatable="yes">After the flight</property>
+                            <property name="digits">1</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0</property>
+                                <property name="upper">20</property>
+                                <property name="step-increment">0.5</property>
+                                <property name="page-increment">2.5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Start and Finish</property>
+                        <child>
+                          <object class="AdwSwitchRow" id="end_elevation_row">
+                            <property name="title" translatable="yes">Elevation</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSwitchRow" id="end_names_row">
+                            <property name="title" translatable="yes">Nearest Hut or Place</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwNavigationPage">
+            <property name="tag">labels</property>
+            <property name="title" translatable="yes">Labels</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">On the Map</property>
+                        <child>
+                          <object class="AdwSpinRow" id="places_row">
+                            <property name="title" translatable="yes">Places on the Route</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0</property>
+                                <property name="upper">30</property>
+                                <property name="step-increment">1</property>
+                                <property name="page-increment">5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSpinRow" id="peaks_row">
+                            <property name="title" translatable="yes">Peaks</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0</property>
+                                <property name="upper">30</property>
+                                <property name="step-increment">1</property>
+                                <property name="page-increment">5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSwitchRow" id="background_names_row">
+                            <property name="title" translatable="yes">Names in the Background</property>
+                            <property name="subtitle" translatable="yes">Lakes and towns in smaller type</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Look</property>
+                        <child>
+                          <object class="AdwComboRow" id="label_style_row">
+                            <property name="title" translatable="yes">Style</property>
+                            <property name="model">
+                              <object class="GtkStringList">
+                                <items>
+                                  <item translatable="yes">Outlined</item>
+                                  <item translatable="yes">Plain</item>
+                                  <item translatable="yes">On Badges</item>
+                                </items>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSpinRow" id="label_size_row">
+                            <property name="title" translatable="yes">Size</property>
+                            <property name="digits">1</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0.7</property>
+                                <property name="upper">2</property>
+                                <property name="step-increment">0.1</property>
+                                <property name="page-increment">0.5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Names</property>
+                        <child>
+                          <object class="AdwEntryRow" id="name_languages_row">
+                            <property name="title" translatable="yes">Languages of the Names, such as it, de</property>
+                            <property name="show-apply-button">True</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="label_file_row">
+                            <property name="title" translatable="yes">Own Labels</property>
+                            <property name="subtitle" translatable="yes">A text file with a label on each line</property>
+                            <child type="suffix">
+                              <object class="GtkButton" id="label_file_clear">
+                                <property name="icon-name">edit-clear-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Remove</property>
+                                <property name="valign">center</property>
+                                <property name="visible">False</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkButton" id="label_file_button">
+                                <property name="label" translatable="yes">Choose…</property>
+                                <property name="valign">center</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup" id="names_group">
+                        <property name="title" translatable="yes">Labels of This Film</property>
+                        <property name="description" translatable="yes">Choose a label to rename it or to leave it out.</property>
+                        <child>
+                          <object class="AdwWrapBox" id="names_box">
+                            <property name="child-spacing">6</property>
+                            <property name="line-spacing">6</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwNavigationPage">
+            <property name="tag">way</property>
+            <property name="title" translatable="yes">On the Way</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Route</property>
+                        <child>
+                          <object class="AdwComboRow" id="color_by_row">
+                            <property name="title" translatable="yes">Color by</property>
+                            <property name="model">
+                              <object class="GtkStringList">
+                                <items>
+                                  <item translatable="yes">One Color</item>
+                                  <item translatable="yes">Slope</item>
+                                  <item translatable="yes">Speed</item>
+                                  <item translatable="yes">Heart Rate</item>
+                                  <item translatable="yes">Elevation</item>
+                                </items>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSwitchRow" id="km_markers_row">
+                            <property name="title" translatable="yes">Kilometer Markers</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSpinRow" id="stops_row">
+                            <property name="title" translatable="yes">Wait at Stops from (min)</property>
+                            <property name="subtitle" translatable="yes">0 for no waiting</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0</property>
+                                <property name="upper">600</property>
+                                <property name="step-increment">1</property>
+                                <property name="page-increment">5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Numbers</property>
+                        <child>
+                          <object class="AdwSwitchRow" id="counters_row">
+                            <property name="title" translatable="yes">Live Counters</property>
+                            <property name="subtitle" translatable="yes">Time, elevation, speed and heart rate</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSwitchRow" id="heart_rate_row">
+                            <property name="title" translatable="yes">Heart Rate</property>
+                            <property name="subtitle" translatable="yes">When the file has it</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Map</property>
+                        <child>
+                          <object class="AdwSwitchRow" id="minimap_row">
+                            <property name="title" translatable="yes">Outline of the Country</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSwitchRow" id="sunlight_row">
+                            <property name="title" translatable="yes">Light of the Sun</property>
+                            <property name="subtitle" translatable="yes">From where it stood halfway along the route</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwNavigationPage">
+            <property name="tag">photos</property>
+            <property name="title" translatable="yes">Photos</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <child>
+                          <object class="AdwActionRow" id="photos_row">
+                            <property name="title" translatable="yes">Folder</property>
+                            <property name="subtitle" translatable="yes">No photos</property>
+                            <child type="suffix">
+                              <object class="GtkButton" id="photos_clear">
+                                <property name="icon-name">edit-clear-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Remove</property>
+                                <property name="valign">center</property>
+                                <property name="visible">False</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
+                              </object>
+                            </child>
+                            <child type="suffix">
+                              <object class="GtkButton" id="photos_button">
+                                <property name="label" translatable="yes">Choose…</property>
+                                <property name="valign">center</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Show</property>
+                        <child>
+                          <object class="AdwSpinRow" id="photo_duration_row">
+                            <property name="title" translatable="yes">Each Photo (s)</property>
+                            <property name="digits">1</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0.5</property>
+                                <property name="upper">30</property>
+                                <property name="step-increment">0.5</property>
+                                <property name="page-increment">2.5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSpinRow" id="photo_limit_row">
+                            <property name="title" translatable="yes">Most Photos</property>
+                            <property name="subtitle" translatable="yes">0 for all</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">0</property>
+                                <property name="upper">500</property>
+                                <property name="step-increment">1</property>
+                                <property name="page-increment">5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Camera</property>
+                        <child>
+                          <object class="AdwSpinRow" id="photo_offset_row">
+                            <property name="title" translatable="yes">Correction of the Clock (s)</property>
+                            <property name="subtitle" translatable="yes">Above 0 when the camera was late</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">-86400</property>
+                                <property name="upper">86400</property>
+                                <property name="step-increment">1</property>
+                                <property name="page-increment">5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwNavigationPage">
+            <property name="tag">timing</property>
+            <property name="title" translatable="yes">Timing</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <child>
+                          <object class="AdwSpinRow" id="route_duration_row">
+                            <property name="title" translatable="yes">Drawing the Route (s)</property>
+                            <property name="digits">1</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">3</property>
+                                <property name="upper">600</property>
+                                <property name="step-increment">1</property>
+                                <property name="page-increment">5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSpinRow" id="outro_duration_row">
+                            <property name="title" translatable="yes">Outro (s)</property>
+                            <property name="digits">1</property>
+                            <property name="adjustment">
+                              <object class="GtkAdjustment">
+                                <property name="lower">1</property>
+                                <property name="upper">60</property>
+                                <property name="step-increment">0.5</property>
+                                <property name="page-increment">2.5</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

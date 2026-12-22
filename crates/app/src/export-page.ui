@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<interface domain="gpxfilm">
+  <requires lib="gtk" version="4.24"/>
+  <requires lib="libadwaita" version="1.10"/>
+  <template class="GpxfilmExportPage" parent="AdwBin">
+    <child>
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <property name="title-widget">
+              <object class="AdwWindowTitle" id="title">
+                <property name="title" translatable="yes">Exporting the Film</property>
+              </object>
+            </property>
+            <child type="end">
+              <object class="GtkButton" id="stop_button">
+                <property name="label" translatable="yes">_Stop</property>
+                <property name="use-underline">True</property>
+                <signal name="clicked" handler="stop" swapped="yes"/>
+                <style>
+                  <class name="destructive-action"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </child>
+        <property name="content">
+          <object class="GtkStack" id="states">
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">working</property>
+                <property name="child">
+                  <object class="AdwClamp">
+                    <property name="maximum-size">880</property>
+                    <property name="margin-start">12</property>
+                    <property name="margin-end">12</property>
+                    <property name="margin-top">12</property>
+                    <property name="margin-bottom">12</property>
+                    <property name="child">
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">12</property>
+                        <property name="valign">center</property>
+                        <child>
+                          <object class="GtkPicture" id="picture">
+                            <property name="overflow">hidden</property>
+                            <property name="alternative-text" translatable="yes">The frame encoded last</property>
+                            <style>
+                              <class name="card"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwWrapBox">
+                            <property name="child-spacing">12</property>
+                            <property name="justify">spread</property>
+                            <property name="margin-top">12</property>
+                            <child>
+                              <object class="GtkLabel" id="doing_label">
+                                <property name="xalign">0</property>
+                                <property name="wrap">True</property>
+                                <style>
+                                  <class name="title-4"/>
+                                </style>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="count_label">
+                                <style>
+                                  <class name="numeric"/>
+                                  <class name="dimmed"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkProgressBar" id="progress_bar">
+                            <accessibility>
+                              <property name="label" translatable="yes">Progress</property>
+                            </accessibility>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwWrapBox" id="stages">
+                            <property name="child-spacing">18</property>
+                            <property name="line-spacing">6</property>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">done</property>
+                <property name="child">
+                  <object class="AdwStatusPage" id="done_page">
+                    <property name="icon-name">object-select-symbolic</property>
+                    <property name="title" translatable="yes">The Film Is Ready</property>
+                    <property name="child">
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">12</property>
+                        <property name="halign">center</property>
+                        <child>
+                          <object class="GtkButton" id="play_film_button">
+                            <property name="label" translatable="yes">_Play</property>
+                            <property name="use-underline">True</property>
+                            <signal name="clicked" handler="on_play" swapped="yes"/>
+                            <style>
+                              <class name="pill"/>
+                              <class name="suggested-action"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="show_file_button">
+                            <property name="label" translatable="yes">_Show in Files</property>
+                            <property name="use-underline">True</property>
+                            <signal name="clicked" handler="on_show" swapped="yes"/>
+                            <style>
+                              <class name="pill"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="back_button">
+                            <property name="label" translatable="yes">_Back to the Film</property>
+                            <property name="use-underline">True</property>
+                            <property name="action-name">win.show-film</property>
+                            <style>
+                              <class name="pill"/>
+                            </style>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </child>
+  </template>
+</interface>

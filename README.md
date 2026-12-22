@@ -1,202 +1,162 @@
+# Gpxfilm
+
 <p align="center">
-  <img src="data/icons/hicolor/scalable/apps/io.github.tomaszbojanowski.Gpxfilm.svg" width="128" height="128" alt="">
+  <a href="https://gpxfilm.bojanowski.me">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="website/screenshots/film-dark.webp">
+      <img src="website/screenshots/film.webp" width="800" alt="The window of Gpxfilm: a frame of the film with the route on a map of the mountains, the slider of its time, and the options beside it. It leads to the website.">
+    </picture>
+  </a>
 </p>
-
-# gpxfilm
-
-Turn a GPX track into a film of your route drawn on a map.
-
-gpxfilm reads a GPX file from a watch or a phone and renders an MP4 in which the route draws itself across a shaded-relief, topographic or aerial-photo map, with place names, an elevation profile and your photos along the way. The default output is 4K at 60 frames per second.
 
 *Polski opis: [README.pl.md](README.pl.md)*
 
 ## What it does
 
-- Draws the route on a map of the area, with distance, ascent and time counting up as it goes.
-- Labels huts, passes, peaks and villages near the route, using names from OpenStreetMap.
-- Gives the start and the finish their elevation and the name of the hut, summit, pass or village they lie at.
-- Shows an elevation profile that fills in together with the route.
-- Opens with a zoom from the whole country down to the route, pausing over the region to show its main towns and highest peaks, and closes with a summary card.
-- Pauses at longer stops and shows your photos where they were taken, matched by time or GPS position.
-- Can color the route by gradient, speed, heart rate or elevation, and show live counters.
-- Offers four map backgrounds and four color styles.
-- Includes a settings window that runs in the browser, with a preview and a quick draft film.
-- Reads GPX files from many different devices and apps.
-- Speaks English and Polish.
+Gpxfilm makes a film of a hike, a ride or a run from its GPX track. The route
+draws itself on a map of the terrain, with the huts, passes, peaks and villages
+along it, an elevation profile, and the distance, ascent and time counting up.
 
-## Requirements
+- **Intro and outro.** The film can start with a flight from the map of the
+  whole country down to the route, and end with a card of its numbers.
+- **Photos and stops.** Photos appear where they were taken, matched by their
+  time or their GPS position. The film waits at the longer stops.
+- **Backgrounds.** A relief of the terrain, a hiking map, satellite images,
+  official aerial photos, or the address of a map of your own.
+- **Colors and counters.** The route can be colored by slope, speed, heart rate
+  or elevation, and counters can show them as it goes.
+- **Export.** Up to 4K at 60 frames per second, as H.264 or HEVC, on the
+  processor or on the graphics card (VAAPI), with music if you like.
+- **Any GPX file.** It reads the files of many watches, phones and websites,
+  and skips the jumps of the GPS.
+- **English and Polish**, in the app and, set apart from it, on the film.
 
-- Python 3.10 or newer
-- [ffmpeg](https://ffmpeg.org/) on the `PATH`
-- [git](https://git-scm.com/), to install straight from GitHub
+There are two programs: the app `gpxfilm` for GNOME, and the command
+`gpxfilm-cli` with the same engine and more options.
 
-It is used on Linux and macOS. Windows has not been tested.
-
-Photos in the HEIC format (for example from an iPhone) need the extra package `pillow-heif`: `pipx inject gpxfilm pillow-heif`. Without it, gpxfilm skips them.
+Website: <https://gpxfilm.bojanowski.me>
 
 ## Install
 
-With [pipx](https://pipx.pypa.io/):
+Gpxfilm is available as a Flatpak from the bojanowski.me repository, which is
+signed and shared with the author's other apps:
 
-```bash
-pipx install git+https://github.com/TomaszBojanowski/gpxfilm
-```
+    flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref
 
-Or from a copy of this repository (a git clone or the ZIP from GitHub), inside its folder:
+Or add the repository once and install from it:
 
-```bash
-pipx install .
-```
+    flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
+    flatpak install --user bojanowski me.bojanowski.Gpxfilm
 
-On macOS, ffmpeg and pipx are available from Homebrew: `brew install ffmpeg pipx`.
+Updates come with `flatpak update`; the GNOME runtime and ffmpeg come from
+Flathub.
 
-pipx puts the `gpxfilm` command in `~/.local/bin`. If the terminal then says the command is not found, run `pipx ensurepath` once and open a new terminal window.
+### Version 0.2, in Python
 
-To update later:
+The first version of gpxfilm, a Python program with its settings in the browser,
+is on the branch [`python`](https://github.com/TomaszBojanowski/gpxfilm/tree/python).
+It also runs on macOS and gets no new features:
 
-```bash
-pipx upgrade gpxfilm
-```
+    pipx install --force git+https://github.com/TomaszBojanowski/gpxfilm@python
 
-The version number comes from the git history, so every change published here counts as a new version; `pipx list` shows the one you have. If you installed from a clone, run `git pull` in it first.
+Version 1.0 is written anew and does not read `~/.config/gpxfilm.toml`.
 
-## Quick start
+## The command
 
-```bash
-# One frame, to check the framing and labels
-gpxfilm track.gpx --frame-only preview.png
+The Flatpak has the command too. It sees only the files you let it see, here
+those of the current folder:
 
-# A quick draft: 1280×720 at 30 fps
-gpxfilm track.gpx --draft -o draft.mp4
+    flatpak run --command=gpxfilm-cli --filesystem="$PWD" me.bojanowski.Gpxfilm track.gpx -o film.mp4
 
-# The full film: 4K, with intro, outro and aerial photos
-gpxfilm track.gpx -o film.mp4 --route-duration 40 --intro --outro --map aerial
+Below it is only `gpxfilm-cli`:
 
-# With photos from a folder, live counters and kilometer markers
-gpxfilm track.gpx -o film.mp4 --photos ~/Pictures/trip --counters --km-markers
-```
+    # One frame, to check the framing and the labels
+    gpxfilm-cli track.gpx --frame-only frame.png
 
-Run `gpxfilm --help` for the full list of options.
+    # A quick draft: 1280×720 at 30 frames per second
+    gpxfilm-cli track.gpx --draft -o draft.mp4
 
-## Settings window
+    # 4K, with the intro, the outro and aerial photos
+    gpxfilm-cli track.gpx -o film.mp4 --intro --outro --map aerial
 
-```bash
-gpxfilm --gui
-```
+    # With photos, counters and markers of the kilometers
+    gpxfilm-cli track.gpx -o film.mp4 --photos ~/Pictures/trip --counters --km-markers
 
-This opens a local page in your browser with every setting, a preview of the final frame, a quick draft of the whole film and a progress bar. The page talks only to the program on your own computer.
+`gpxfilm-cli --help` lists every option. `gpxfilm-cli check-sources` asks every
+map service one small question and says which of them answer.
 
-## Map backgrounds
+## Maps and data
 
-| `--map` | Background |
-| --- | --- |
-| `terrain` | Shaded relief drawn by gpxfilm from elevation data (the default) |
-| `topo` | OpenTopoMap |
-| `satellite` | Sentinel-2 satellite imagery, 10 m resolution |
-| `aerial` | Official aerial photographs published as open data |
-| a tile or WMS address | Your own source, with `{z}/{x}/{y}` or `{bbox}` |
+Gpxfilm downloads the terrain, the map and the photos of the area of your track
+from public servers, and keeps them for the next film. **Your GPX file and your
+photos are not sent anywhere**, but the servers see which area is asked for, and
+with the intro the questions about the peaks and towns around name the start of
+the track. Every request names the program and the address of this project.
 
-Aerial photographs are available for Poland, Germany, Austria, Switzerland, Liechtenstein, France, Spain, Portugal, Italy, Czechia, Slovakia, Slovenia, Belgium, the Netherlands, Luxembourg, Estonia and Finland, and outside Europe for the United States, Japan, Taiwan, Hong Kong, Singapore, and parts of Canada, Australia and Argentina. Elsewhere gpxfilm falls back to satellite imagery.
+In Preferences, under “Map and Data”, you can name your own servers of Nominatim
+and Overpass, check all the servers and clear what was downloaded.
 
-These services belong to many different agencies and change from time to time. To see which of them answer right now:
+| What | Source |
+|---|---|
+| Terrain | [Mapterhorn](https://mapterhorn.com/attribution/), from open elevation models |
+| Roads, water, places and peaks | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, through Overpass and Nominatim |
+| Hiking map | [OpenTopoMap](https://opentopomap.org/about), CC BY-SA |
+| Satellite images | [EOxCloudless](https://cloudless.eox.at/) 2016 by EOX, CC BY 4.0, with modified Copernicus Sentinel data |
+| Aerial photos | public institutions of each country; the film names the one it uses |
+| Borders of countries | [Natural Earth](https://www.naturalearthdata.com/), public domain |
 
-```bash
-gpxfilm --check-maps
-```
+Aerial photos are there for Argentina, Austria, Belgium, Canada (Ontario),
+Czechia, Estonia, Finland, France, Germany (but for Saarland), Italy (South
+Tyrol and Trentino), Japan, Liechtenstein, Luxembourg, the Netherlands, Poland,
+Portugal, Spain, Switzerland and the United States. Elsewhere the satellite
+images take their place. Their licenses are in
+[THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
 
-## Most used options
+**If you publish a film, keep the credit in its corner visible**: the licenses
+of the maps ask for it. A film on the hiking map is under CC BY-SA, as the map
+itself.
 
-| Option | Meaning |
-| --- | --- |
-| `--title "A\nB"` | Title, one line per `\n` |
-| `--route-duration 40` | Seconds the route takes to draw |
-| `--intro`, `--outro` | Opening camera flight from the country view; closing summary card |
-| `--intro-peaks 5`, `--intro-places 4`, `--intro-radius 20` | How many of the highest peaks the intro shows over the region and after the camera arrives, how many of the main places (cities, towns, villages) it shows over the region (0: none), and within how many km of the start it looks for them over the region |
-| `--intro-label-duration 3` | Seconds the labels of the places and peaks of the intro stay fully visible, from the last one coming in until they start to fade, both over the region and after the camera arrives (0.5 to 20). Without it about 1.3 s and 0.8 s |
-| `--label-style strong`, `--label-size 1.0` | Look of the labels on the map: `plain`, `strong` (dark outline, the default) or `badges` (on dark badges), and their size from 0.7 to 2.0. Bigger labels and badges need more room, so fewer may fit |
-| `--photos DIR` | Photos shown at the place they were taken |
-| `--stop-minutes 5` | Pause at stops of at least this many minutes |
-| `--counters`, `--km-markers` | Live counters; kilometer markers |
-| `--distance 14.3`, `--ascent 929` | Distance in km and total ascent in m from your watch: the film ends on these values, the distance rounded to 0.1 km like every distance on the film. Without them the distance worked out from the track usually differs from the watch by about ±2% |
-| `--color-by slope` | Color the route by gradient (`slope`), speed (`speed`), heart rate (`heart-rate`) or elevation (`elevation`) |
-| `--map-style night` | Color style: `natural`, `night`, `light`, `gray` |
-| `--name-language it` | Preferred language of place names |
-| `--rename "OLD=NEW"`, `--skip NAME` | Change the name of a place or peak on the film (OLD exactly as the film shows it), also at the start, the finish and in the intro; leave out places whose name contains this text (letter case does not matter). Both can be given more than once. In the settings window, click a name in the list under the preview to rename it, or × to leave it out |
-| `--timezone Europe/Rome` | Time zone for clock times |
-| `--music FILE` | Background music |
-| `--size 1920x1080`, `--fps 30` | Frame size (16:9 only, e.g. 3840x2160, 1920x1080, 1280x720) and frames per second |
-| `--codec hevc` | Codec of the film: `h264` (the default, plays everywhere) or `hevc` (about half the size at the same quality, for newer devices; needs an ffmpeg with libx265) |
-| `--language pl` | Language of the texts on the film: `en` or `pl` |
+## Building
 
-Settings you always use can go into `~/.config/gpxfilm.toml`, named like the options without the leading dashes:
+Gpxfilm needs GTK 4.24, libadwaita 1.10, Rust 1.92, Meson and, to make films,
+ffmpeg with libx264.
 
-```toml
-map = "aerial"
-stop-minutes = 10
-km-markers = true
-```
+    meson setup build -Dprofile=development
+    ninja -C build
+    meson devenv -C build ./crates/gpxfilm
 
-The settings file works with Python 3.11 or newer. Settings files written for earlier versions, with the Polish names the options had then or with `intro-peak-radius` and `intro-peak-duration`, still work; gpxfilm says once which names to change.
+That is a debug build of Gpxfilm Devel. For use, set up the build with
+`--buildtype=release`. The command alone needs neither GTK nor Meson:
 
-## Language
+    cargo install --git https://github.com/TomaszBojanowski/gpxfilm gpxfilm-cli
 
-gpxfilm speaks English and Polish. Messages, the settings window and the texts on the film follow the language of your system: the first of `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` and `LANG` that is set, and on macOS the system setting when none of them is. Any other language falls back to English. `--language en` or `--language pl` sets the language of the film alone, so you can make an English film on a Polish system and the other way around.
+The manifests of the Flatpak are in `build-aux/flatpak/`, for
+`org.gnome.Platform//51`; with `me.bojanowski.Gpxfilm.Devel.yml` another
+application next to it:
 
-The Polish texts live in `po/pl.po`, a gettext catalog that gpxfilm reads directly.
+    cd build-aux/flatpak
+    flatpak-builder --user --install --force-clean --state-dir=STATE BUILD \
+        me.bojanowski.Gpxfilm.Devel.yml
 
-## What goes over the network
+The crates come from `cargo-sources.yml`, without the network during the build;
+`cargo-sources.py` makes it again when `Cargo.lock` changes, and
+`build-aux/third-party-licenses.py` the list of their licenses. The sandbox has
+the network and the graphics card, and no files but those you choose.
 
-gpxfilm downloads elevation data, map data and aerial or satellite imagery for the area of your track from public servers. The first time, it also downloads two typefaces from Google Fonts and the country outlines from Natural Earth. With `--auto-title` it asks OpenStreetMap's Nominatim for the name of the place in the middle of the track. Everything is kept in a cache, so making the same film again needs no downloads.
+`build-aux/check.sh` runs every check: the tests, which compare frames with
+reference pictures and need no network, a tour through the whole window on an
+invisible screen, and the checks of the source tree.
 
-Your GPX file and your photos are never uploaded. The servers see which area was requested; with `--intro`, the questions about the peaks and places around the start include the start point itself (`--intro-peaks 0 --intro-places 0` or `--no-osm` leaves them out). Every request names the program, its version and the address of this project, for example `gpxfilm/0.1.0 (+https://github.com/TomaszBojanowski/gpxfilm)`.
+## How Gpxfilm was made
 
-The cache is in `~/.cache/gpxfilm` (in `$XDG_CACHE_HOME/gpxfilm` when that is set, on macOS in `~/Library/Caches/gpxfilm`); set `GPXFILM_CACHE_DIR` to move it.
-
-## Data sources
-
-Every film carries the credit of the background it uses, and of OpenStreetMap when it shows names from it. If you publish a film, keep that credit visible. A film with the `topo` background is under the CC BY-SA license, like OpenTopoMap.
-
-| Data | Source |
-| --- | --- |
-| Elevation | [Mapterhorn](https://mapterhorn.com/), built from open national and global elevation models |
-| Trails, water, place names | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, via Overpass and, with `--auto-title`, Nominatim |
-| Topographic map | [OpenTopoMap](https://opentopomap.org/) (CC-BY-SA) |
-| Satellite imagery | Sentinel-2 cloudless by [EOX](https://s2maps.eu/), contains modified Copernicus Sentinel data |
-| Aerial photographs | Public institutions of individual countries and regions; the credit of each is shown on the film |
-| Country outlines | [Natural Earth](https://www.naturalearthdata.com/) (public domain) |
-| Typefaces | Big Shoulders Display and Figtree (SIL Open Font License) |
-
-## Development
-
-```bash
-pip install -e '.[test]'
-pytest -q
-```
-
-The tests compare rendered frames with reference images and run without network access.
-
-## Planned
-
-Plans may change.
-
-Next release:
-
-- An app for macOS with its own window, opened with a double click, without the Terminal or a browser tab. It will come as a .dmg file to download, not signed by Apple.
-
-Later, in no fixed order:
-
-- A native app for Linux, made with GTK 4 and libadwaita and installed as a Flatpak.
-- Vertical 9:16 films for phones.
-- The settings window reachable from a phone on the home network, once access to it can be protected.
-- The list of map sources in a separate file that you can override with a file of your own, and a weekly automatic check that reports sources that stop working.
-- A ride by cable car or bus while the recording is paused will no longer count towards the distance.
-- Peak labels set further from their peak and joined to it by a thin line, so that larger labels do not push peaks off the map.
-- The name of the place at the start and the finish also when it fits only with the time on a line of its own.
+Gpxfilm was made with the help of AI.
 
 ## License
 
-Copyright 2026 Tomasz Bojanowski
-
-gpxfilm is free software under the GNU General Public License, version 3 or later. See [LICENSE](LICENSE). Map data and imagery keep the licenses of their sources.
-
-The test data in `tests/data` include files from other projects under their own licenses: terrain tiles from Mapterhorn (the licenses of its sources), Natural Earth borders (public domain) and the Big Shoulders Display and Figtree typefaces (SIL Open Font License 1.1). See [tests/data/SOURCES.md](tests/data/SOURCES.md).
+© 2026 Tomasz Bojanowski. Gpxfilm is free software under the GNU General Public
+License, version 3 or later; see [LICENSE](LICENSE). The crates, typefaces and
+data in it are listed with their licenses in
+[THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md), and those of the test data
+in [tests/fixtures/SOURCES.md](tests/fixtures/SOURCES.md). Maps and photos keep
+the licenses of their sources.

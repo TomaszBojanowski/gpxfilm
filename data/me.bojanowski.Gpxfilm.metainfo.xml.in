@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>@app_id@</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Gpxfilm</name>
+  <summary>Make films of GPX tracks</summary>
+  <description>
+    <p>Gpxfilm makes a film of a hike, a ride or a run from its GPX track: the route grows on a map of the terrain, with the places and peaks along it, the stops, and the distance, ascent and time.</p>
+    <p>The film can start with a flight from the map of the whole country down to the route and end with a summary. Photos taken on the way appear where they were taken, and a counter can show the time, the elevation, the speed and the heart rate. The background is a relief of the terrain, a hiking map, satellite images or aerial photos.</p>
+    <p>Films are up to 4K at 60 frames per second, as H.264 or HEVC, also encoded on the graphics card. Maps are downloaded as they are needed, so their services learn which area is asked for; the track and the photos are not sent anywhere.</p>
+  </description>
+  <url type="homepage">https://gpxfilm.bojanowski.me</url>
+  <url type="bugtracker">https://github.com/TomaszBojanowski/gpxfilm/issues</url>
+  <url type="vcs-browser">https://github.com/TomaszBojanowski/gpxfilm</url>
+  <developer id="me.bojanowski">
+    <name translate="no">Tomasz Bojanowski</name>
+  </developer>
+  <launchable type="desktop-id">@app_id@.desktop</launchable>
+  <provides>
+    <binary>gpxfilm</binary>
+  </provides>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <!-- From the tag of the release, so that the pictures of a version stay. -->
+  <screenshots>
+    <screenshot type="default">
+      <caption>The route on the map, with a preview of the film</caption>
+      <image>https://raw.githubusercontent.com/TomaszBojanowski/gpxfilm/v1.0.0/data/screenshots/film.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Options of the intro, a flight over the region to the route</caption>
+      <image>https://raw.githubusercontent.com/TomaszBojanowski/gpxfilm/v1.0.0/data/screenshots/intro.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Size, format and quality of the film</caption>
+      <image>https://raw.githubusercontent.com/TomaszBojanowski/gpxfilm/v1.0.0/data/screenshots/export.png</image>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="1.0.0" date="2026-12-22">
+      <description>
+        <p>Gpxfilm is now an app for GNOME, written anew in Rust, with a command beside it. The preview is the film itself, films are made faster, also on the graphics card, and the maps of the intro are sharper.</p>
+      </description>
+      <url type="details">https://github.com/TomaszBojanowski/gpxfilm/releases/tag/v1.0.0</url>
+    </release>
+  </releases>
+  <branding>
+    <color type="primary" scheme_preference="light">#8ff0a4</color>
+    <color type="primary" scheme_preference="dark">#26a269</color>
+  </branding>
+  <translation type="gettext">gpxfilm</translation>
+  <content_rating type="oars-1.1"/>
+</component>

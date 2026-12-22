@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<interface domain="gpxfilm">
+  <requires lib="gtk" version="4.24"/>
+  <requires lib="libadwaita" version="1.10"/>
+  <template class="GpxfilmPreferences" parent="AdwPreferencesDialog">
+    <child>
+      <object class="AdwPreferencesPage">
+        <property name="name">film</property>
+        <property name="title" translatable="yes">New Film</property>
+        <property name="icon-name">video-x-generic-symbolic</property>
+        <property name="description" translatable="yes">What each new film starts with. The options beside a film are about that film alone.</property>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Film</property>
+            <child>
+              <object class="AdwComboRow" id="language_row">
+                <property name="title" translatable="yes">Language of the Texts on the Film</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwComboRow" id="style_row">
+                <property name="title" translatable="yes">Style of the Labels</property>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item translatable="yes">Outlined</item>
+                      <item translatable="yes">Plain</item>
+                      <item translatable="yes">On Badges</item>
+                    </items>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwComboRow" id="size_row">
+                <property name="title" translatable="yes">Size</property>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item>4K</item>
+                      <item>1440p</item>
+                      <item>1080p</item>
+                      <item>720p</item>
+                    </items>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwComboRow" id="format_row">
+                <property name="title" translatable="yes">Format</property>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item translatable="yes">Compatible (H.264)</item>
+                      <item translatable="yes">Smaller File (HEVC)</item>
+                    </items>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Map</property>
+            <child>
+              <object class="AdwComboRow" id="new_map_row">
+                <property name="title" translatable="yes">Background</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwActionRow" id="new_color_row">
+                <property name="title" translatable="yes">Color of the Route</property>
+                <property name="activatable-widget">new_color_button</property>
+                <child type="suffix">
+                  <object class="GtkColorDialogButton" id="new_color_button">
+                    <property name="valign">center</property>
+                    <property name="dialog">
+                      <object class="GtkColorDialog">
+                        <property name="title" translatable="yes">Color of the Route</property>
+                        <property name="with-alpha">False</property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Own Look</property>
+            <child>
+              <object class="AdwActionRow" id="font_row">
+                <property name="title" translatable="yes">Typeface of the Title</property>
+                <child type="suffix">
+                  <object class="GtkButton" id="font_clear">
+                    <property name="icon-name">edit-clear-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Remove</property>
+                    <property name="valign">center</property>
+                    <signal name="clicked" handler="on_no_font" swapped="yes"/>
+                    <style>
+                      <class name="flat"/>
+                    </style>
+                  </object>
+                </child>
+                <child type="suffix">
+                  <object class="GtkButton" id="font_button">
+                    <property name="label" translatable="yes">Choose…</property>
+                    <property name="valign">center</property>
+                    <signal name="clicked" handler="on_font" swapped="yes"/>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwActionRow" id="logo_row">
+                <property name="title" translatable="yes">Logo in the Corner of the Film</property>
+                <child type="suffix">
+                  <object class="GtkButton" id="logo_clear">
+                    <property name="icon-name">edit-clear-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Remove</property>
+                    <property name="valign">center</property>
+                    <signal name="clicked" handler="on_no_logo" swapped="yes"/>
+                    <style>
+                      <class name="flat"/>
+                    </style>
+                  </object>
+                </child>
+                <child type="suffix">
+                  <object class="GtkButton" id="logo_button">
+                    <property name="label" translatable="yes">Choose…</property>
+                    <property name="valign">center</property>
+                    <signal name="clicked" handler="on_logo" swapped="yes"/>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwPreferencesPage">
+        <property name="name">data</property>
+        <property name="title" translatable="yes">Map and Data</property>
+        <property name="icon-name">network-server-symbolic</property>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Own Map</property>
+            <property name="description" translatable="yes">An address of tiles with {z}, {x} and {y}, or of a WMS with {bbox}, {width} and {height}. It then is one of the backgrounds.</property>
+            <child>
+              <object class="AdwEntryRow" id="address_row">
+                <property name="title" translatable="yes">Address of the Tiles</property>
+                <property name="show-apply-button">True</property>
+                <property name="input-purpose">url</property>
+                <signal name="apply" handler="on_address" swapped="yes"/>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Servers of OpenStreetMap</property>
+            <property name="description" translatable="yes">For films opened from now on. Without an address the public servers are asked. The one of Overpass ends with /api/interpreter.</property>
+            <child>
+              <object class="AdwEntryRow" id="nominatim_row">
+                <property name="title" translatable="yes">Address of Nominatim</property>
+                <property name="show-apply-button">True</property>
+                <property name="input-purpose">url</property>
+                <signal name="apply" handler="on_nominatim" swapped="yes"/>
+              </object>
+            </child>
+            <child>
+              <object class="AdwEntryRow" id="overpass_row">
+                <property name="title" translatable="yes">Address of Overpass</property>
+                <property name="show-apply-button">True</property>
+                <property name="input-purpose">url</property>
+                <signal name="apply" handler="on_overpass" swapped="yes"/>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Downloads</property>
+            <child>
+              <object class="AdwActionRow" id="cache_row">
+                <property name="title" translatable="yes">Kept Maps and Data</property>
+                <child type="suffix">
+                  <object class="GtkButton" id="cache_button">
+                    <property name="label" translatable="yes">Clear…</property>
+                    <property name="valign">center</property>
+                    <signal name="clicked" handler="on_clear" swapped="yes"/>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwActionRow" id="sources_row">
+                <property name="title" translatable="yes">Check the Sources of Data</property>
+                <property name="subtitle" translatable="yes">Asks every server of maps and data one small question. It takes a few minutes.</property>
+                <property name="activatable">True</property>
+                <signal name="activated" handler="on_sources" swapped="yes"/>
+                <child type="suffix">
+                  <object class="GtkImage">
+                    <property name="icon-name">go-next-symbolic</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+  <object class="AdwNavigationPage" id="sources_page">
+    <property name="title" translatable="yes">Sources of Data</property>
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+        <property name="content">
+          <object class="AdwPreferencesPage">
+            <child>
+              <object class="AdwPreferencesGroup" id="sources_group">
+                <property name="header-suffix">
+                  <object class="AdwSpinner" id="sources_spinner"/>
+                </property>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </object>
+</interface>

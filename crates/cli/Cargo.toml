@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "gpxfilm-cli"
+description = "Makes the film of a GPX track from the terminal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+ctrlc.workspace = true
+gpxfilm-engine.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

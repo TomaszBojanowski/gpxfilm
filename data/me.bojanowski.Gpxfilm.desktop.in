@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[Desktop Entry]
+Name=Gpxfilm
+Comment=Make films of GPX tracks
+Exec=gpxfilm %U
+Icon=@app_id@
+Terminal=false
+Type=Application
+MimeType=application/gpx+xml;
+Categories=AudioVideo;Video;Geography;GTK;
+Keywords=gpx;track;route;map;film;video;hiking;
+StartupNotify=true

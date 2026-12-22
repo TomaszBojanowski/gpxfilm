@@ -1,1572 +1,1641 @@
-# Polish translation of gpxfilm.
-# This file is distributed under the same license as the gpxfilm package (GPL-3.0-or-later).
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Polish translation for gpxfilm.
+# Copyright © 2026 the gpxfilm authors.
+# This file is distributed under the same license as the gpxfilm package.
+# Tomasz Bojanowski <tomasz@bojanowski.me>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: gpxfilm\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 07:35+0100\n"
+"PO-Revision-Date: 2026-12-16 00:27+0100\n"
+"Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
+"Language-Team: \n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
 
-#: gpxfilm/text.py
-msgid "distance"
-msgstr "dystans"
+#: crates/app/src/application.rs:89 data/me.bojanowski.Gpxfilm.desktop.in:5
+#: data/me.bojanowski.Gpxfilm.metainfo.xml.in:8
+msgid "Make films of GPX tracks"
+msgstr "Filmy z tras GPX"
 
-msgid "ascent"
-msgstr "suma podejść"
+#. Translators: your name and email, one translator per line.
+#: crates/app/src/application.rs:93
+msgid "translator-credits"
+msgstr "Tomasz Bojanowski <tomasz@bojanowski.me>"
 
-msgid "elapsed"
-msgstr "na trasie"
+#: crates/app/src/application.rs:97
+msgid "Aerial photographs: the institution named on the film"
+msgstr "Zdjęcia lotnicze: instytucja podpisana na filmie"
 
-#. a stop on the route, drawn as "stop 7 min"
-msgid "stop"
-msgstr "postój"
+#: crates/app/src/application.rs:100
+msgid "Maps and Data"
+msgstr "Mapy i dane"
 
-msgid "time"
-msgstr "godzina"
+#: crates/app/src/export-dialog.ui:7
+msgid "Export Film"
+msgstr "Eksport filmu"
 
-msgid "elevation"
-msgstr "wysokość"
+#: crates/app/src/export-dialog.ui:19 crates/app/src/preferences.rs:270
+msgid "_Cancel"
+msgstr "_Anuluj"
 
-msgid "speed"
-msgstr "prędkość"
+#: crates/app/src/export-dialog.ui:26
+msgid "_Export"
+msgstr "_Eksportuj"
 
-msgid "heart rate"
-msgstr "tętno"
+#: crates/app/src/export-dialog.ui:42 crates/app/src/options-panel.ui:246
+msgid "File"
+msgstr "Plik"
 
-#: gpxfilm/text.py gpxfilm/webgui.py
-msgid "slope"
-msgstr "nachylenie"
+#: crates/app/src/export-dialog.ui:43
+msgid "Asked for on export"
+msgstr "Do wybrania przy eksporcie"
 
-msgid "moving"
-msgstr "w ruchu"
+#: crates/app/src/export-dialog.ui:46 crates/app/src/export-dialog.ui:186
+#: crates/app/src/export-dialog.ui:222 crates/app/src/options-panel.ui:543
+#: crates/app/src/options-panel.ui:689 crates/app/src/preferences.ui:111
+#: crates/app/src/preferences.ui:134
+msgid "Choose…"
+msgstr "Wybierz…"
 
-msgid "highest point"
-msgstr "najwyższy punkt"
+#: crates/app/src/export-dialog.ui:57
+msgid "Picture"
+msgstr "Obraz"
 
-msgid "Start"
-msgstr "Start"
+#: crates/app/src/export-dialog.ui:60 crates/app/src/options-panel.ui:503
+#: crates/app/src/preferences.ui:37
+msgid "Size"
+msgstr "Rozmiar"
 
-msgid "Finish"
-msgstr "Meta"
+#: crates/app/src/export-dialog.ui:91
+msgid "Frames per Second"
+msgstr "Klatki na sekundę"
 
-msgid "Start and finish"
-msgstr "Start i meta"
+#: crates/app/src/export-dialog.ui:112 crates/app/src/preferences.ui:52
+msgid "Format"
+msgstr "Format"
 
-msgid "Terrain: Mapterhorn. Map: © OpenStreetMap"
-msgstr "Teren: Mapterhorn. Mapa: © OpenStreetMap"
+#: crates/app/src/export-dialog.ui:116 crates/app/src/preferences.ui:56
+msgid "Compatible (H.264)"
+msgstr "Zgodny (H.264)"
 
-#: gpxfilm/compose.py
-msgid "Names: © OpenStreetMap"
-msgstr "Nazwy: © OpenStreetMap"
+#: crates/app/src/export-dialog.ui:117 crates/app/src/preferences.ui:57
+msgid "Smaller File (HEVC)"
+msgstr "Mniejszy plik (HEVC)"
 
-msgctxt "date"
-msgid "January"
-msgstr "stycznia"
+#: crates/app/src/export-dialog.ui:126 crates/app/src/export-dialog.ui:141
+msgid "Quality"
+msgstr "Jakość"
 
-msgctxt "date"
-msgid "February"
-msgstr "lutego"
+#: crates/app/src/export-dialog.ui:158
+msgid "Encode on the Graphics Card"
+msgstr "Kodowanie na karcie graficznej"
 
-msgctxt "date"
-msgid "March"
-msgstr "marca"
+#: crates/app/src/export-dialog.ui:159
+msgid "Faster, but the file is about twice as large"
+msgstr "Szybciej, ale plik jest około dwa razy większy"
 
-msgctxt "date"
-msgid "April"
-msgstr "kwietnia"
+#: crates/app/src/export-dialog.ui:168
+msgid "Sound"
+msgstr "Dźwięk"
 
-msgctxt "date"
-msgid "May"
-msgstr "maja"
+#: crates/app/src/export-dialog.ui:171 crates/app/src/export_dialog.rs:287
+msgid "Music"
+msgstr "Muzyka"
 
-msgctxt "date"
-msgid "June"
-msgstr "czerwca"
+#: crates/app/src/export-dialog.ui:175 crates/app/src/export-dialog.ui:211
+#: crates/app/src/options-panel.ui:533 crates/app/src/options-panel.ui:679
+#: crates/app/src/preferences.ui:101 crates/app/src/preferences.ui:124
+msgid "Remove"
+msgstr "Usuń"
 
-msgctxt "date"
-msgid "July"
-msgstr "lipca"
+#: crates/app/src/export-dialog.ui:199 crates/app/src/options-panel.ui:109
+#: crates/app/src/options-panel.ui:131
+msgid "More Options"
+msgstr "Więcej opcji"
 
-msgctxt "date"
-msgid "August"
-msgstr "sierpnia"
+#: crates/app/src/export-dialog.ui:202
+msgid "Encoder of ffmpeg, such as libsvtav1"
+msgstr "Koder ffmpeg, np. libsvtav1"
 
-msgctxt "date"
-msgid "September"
-msgstr "września"
+#: crates/app/src/export-dialog.ui:207
+msgid "Pictures for Slides"
+msgstr "Obrazy do slajdów"
 
-msgctxt "date"
-msgid "October"
-msgstr "października"
+#: crates/app/src/export-page.ui:13 crates/app/src/export_page.rs:127
+msgid "Exporting the Film"
+msgstr "Eksport filmu"
 
-msgctxt "date"
-msgid "November"
-msgstr "listopada"
+#: crates/app/src/export-page.ui:18
+msgid "_Stop"
+msgstr "_Zatrzymaj"
 
-msgctxt "date"
-msgid "December"
-msgstr "grudnia"
+#: crates/app/src/export-page.ui:48
+msgid "The frame encoded last"
+msgstr "Ostatnio zakodowana klatka"
 
+#: crates/app/src/export-page.ui:81 crates/app/src/work-area.ui:39
+msgid "Progress"
+msgstr "Postęp"
+
+#: crates/app/src/export-page.ui:103
+msgid "The Film Is Ready"
+msgstr "Film jest gotowy"
+
+#: crates/app/src/export-page.ui:111
+msgid "_Play"
+msgstr "_Odtwórz"
+
+#: crates/app/src/export-page.ui:122
+msgid "_Show in Files"
+msgstr "_Pokaż w Plikach"
+
+#: crates/app/src/export-page.ui:132
+msgid "_Back to the Film"
+msgstr "_Wróć do filmu"
+
+#: crates/app/src/export_dialog.rs:195
+msgid "The ffmpeg of this computer cannot make this format"
+msgstr "Program ffmpeg na tym komputerze nie obsługuje tego formatu"
+
+#: crates/app/src/export_dialog.rs:197
+msgid "Every device plays it"
+msgstr "Odtworzy go każde urządzenie"
+
+#: crates/app/src/export_dialog.rs:199
+msgid "For newer phones, computers and TVs"
+msgstr "Dla nowszych telefonów, komputerów i telewizorów"
+
+#: crates/app/src/export_dialog.rs:206
+msgid "Lowest"
+msgstr "Najniższa"
+
+#: crates/app/src/export_dialog.rs:207
+msgid "Low"
+msgstr "Niska"
+
+#: crates/app/src/export_dialog.rs:208
+msgid "Medium"
+msgstr "Średnia"
+
+#: crates/app/src/export_dialog.rs:209
+msgid "High"
+msgstr "Wysoka"
+
+#: crates/app/src/export_dialog.rs:210
+msgid "Highest"
+msgstr "Najwyższa"
+
+#: crates/app/src/export_dialog.rs:216
+#, rust-format
+msgid "Estimated size: about {size} · length {length}"
+msgstr "Szacowany rozmiar: ok. {size} · długość {length}"
+
+#: crates/app/src/export_dialog.rs:274
+msgid "Save the Film"
+msgstr "Zapisywanie filmu"
+
+#: crates/app/src/export_dialog.rs:286
+msgid "Choose Music"
+msgstr "Wybór muzyki"
+
+#: crates/app/src/export_dialog.rs:300
+msgid "Choose a Folder for the Pictures"
+msgstr "Wybór katalogu na obrazy"
+
+#: crates/app/src/export_dialog.rs:313
+msgid "No music"
+msgstr "Bez muzyki"
+
+#: crates/app/src/export_dialog.rs:320
+msgid "The map, each place and the whole route"
+msgstr "Mapa, każde miejsce i cała trasa"
+
+#: crates/app/src/export_page.rs:140 crates/app/src/work_area.rs:85
+msgid "Reading the file"
+msgstr "Odczytywanie pliku"
+
+#: crates/app/src/export_page.rs:171
+msgid "The Film Could Not Be Exported"
+msgstr "Nie udało się wyeksportować filmu"
+
+#: crates/app/src/export_page.rs:196
+msgid "A film is being exported"
+msgstr "Trwa eksport filmu"
+
+#: crates/app/src/export_page.rs:207 crates/app/src/options-panel.ui:143
+#: crates/app/src/options-panel.ui:236 crates/app/src/options-panel.ui:582
+msgid "Route"
+msgstr "Trasa"
+
+#: crates/app/src/export_page.rs:208 crates/app/src/options-panel.ui:37
+#: crates/app/src/options-panel.ui:639 crates/app/src/preferences.ui:67
+msgid "Map"
+msgstr "Mapa"
+
+#: crates/app/src/export_page.rs:209 crates/app/src/options-panel.ui:157
+#: crates/app/src/options-panel.ui:314
+msgid "Intro"
+msgstr "Intro"
+
+#: crates/app/src/export_page.rs:210
+msgid "Encoding"
+msgstr "Kodowanie"
+
+#: crates/app/src/export_page.rs:211
+msgid "Saving"
+msgstr "Zapis pliku"
+
+#: crates/app/src/export_page.rs:258
+#, rust-format
+msgid "frame {n} of {total}"
+msgstr "klatka {n} z {total}"
+
+#: crates/app/src/export_page.rs:309
+msgid "The film is ready"
+msgstr "Film jest gotowy"
+
+#: crates/app/src/export_page.rs:330
+msgid "There is no app to open the film with."
+msgstr "Brak aplikacji, która może otworzyć film."
+
+#: crates/app/src/export_page.rs:332 crates/app/src/work_area.rs:260
+msgid "Close"
+msgstr "Zamknij"
+
+#: crates/app/src/export_page.rs:353
+#, rust-format
+msgid "about {n} s left"
+msgid_plural "about {n} s left"
+msgstr[0] "zostało ok. {n} s"
+msgstr[1] "zostało ok. {n} s"
+msgstr[2] "zostało ok. {n} s"
+
+#: crates/app/src/export_page.rs:357
+#, rust-format
+msgid "about {n} min left"
+msgid_plural "about {n} min left"
+msgstr[0] "zostało ok. {n} min"
+msgstr[1] "zostało ok. {n} min"
+msgstr[2] "zostało ok. {n} min"
+
+#: crates/app/src/film-page.ui:9
+msgid "_Open Another File…"
+msgstr "_Otwórz inny plik…"
+
+#: crates/app/src/film-page.ui:13
+msgid "O_ptions"
+msgstr "O_pcje"
+
+#: crates/app/src/film-page.ui:91
+msgid "Open"
+msgstr "Otwórz"
+
+#: crates/app/src/film-page.ui:92
+msgid "Open Another File"
+msgstr "Otwórz inny plik"
+
+#: crates/app/src/film-page.ui:99 crates/app/src/options-panel.ui:12
+msgid "Options"
+msgstr "Opcje"
+
+#: crates/app/src/film-page.ui:107 crates/app/src/window.ui:40
+msgid "Main Menu"
+msgstr "Menu główne"
+
+#: crates/app/src/film-page.ui:112
+msgid "Make a File of the Film"
+msgstr "Zapisz film jako plik"
+
+#: crates/app/src/film-page.ui:128
+msgid "Export…"
+msgstr "Eksportuj…"
+
+#: crates/app/src/film-page.ui:169
+msgid "A frame of the film"
+msgstr "Klatka filmu"
+
+#: crates/app/src/film-page.ui:194 crates/app/src/film_page.rs:556
+msgid "Play the Film"
+msgstr "Odtwórz film"
+
+#: crates/app/src/film-page.ui:206
+msgid "Preview Film"
+msgstr "Podgląd filmu"
+
+#: crates/app/src/film-page.ui:217
+msgid "Stops are marked above the slider, photos below it"
+msgstr "Postoje są zaznaczone nad suwakiem, a zdjęcia pod nim"
+
+#: crates/app/src/film-page.ui:220
+msgid "Time of the film"
+msgstr "Czas filmu"
+
+#: crates/app/src/film-page.ui:237
+msgid ""
+"The preview shows the moment of the intro that the changed option is about."
+msgstr "Podgląd pokazuje chwilę intra, której dotyczy zmieniona opcja."
+
+#: crates/app/src/film_page.rs:421
+msgid "The Film Could Not Be Prepared"
+msgstr "Nie udało się przygotować filmu"
+
+#: crates/app/src/film_page.rs:554
+msgid "Pause"
+msgstr "Wstrzymaj"
+
+#. Translators: the code of the language of this translation, "pl" for
+#. Polish. The texts on a film are in English or in Polish.
+#: crates/app/src/new_film.rs:64
+msgctxt "code of the language"
+msgid "en"
+msgstr "pl"
+
+#: crates/app/src/notice_text.rs:55
+#, rust-format
+msgid "Skipped {n} point with wrong or missing coordinates."
+msgid_plural "Skipped {n} points with wrong or missing coordinates."
+msgstr[0] "Pominięto {n} punkt z błędnymi lub brakującymi współrzędnymi."
+msgstr[1] "Pominięto {n} punkty z błędnymi lub brakującymi współrzędnymi."
+msgstr[2] "Pominięto {n} punktów z błędnymi lub brakującymi współrzędnymi."
+
+#: crates/app/src/notice_text.rs:65
+#, rust-format
+msgid "Skipped {n} point too near a pole."
+msgid_plural "Skipped {n} points too near a pole."
+msgstr[0] "Pominięto {n} punkt zbyt blisko bieguna."
+msgstr[1] "Pominięto {n} punkty zbyt blisko bieguna."
+msgstr[2] "Pominięto {n} punktów zbyt blisko bieguna."
+
+#: crates/app/src/notice_text.rs:74
+msgid ""
+"Each track starts where the previous one ends, so they are joined into one."
+msgstr ""
+"Każdy ślad zaczyna się tam, gdzie kończy się poprzedni, więc zostały "
+"połączone w jeden."
+
+#: crates/app/src/notice_text.rs:81
+#, rust-format
+msgid "The film shows track number {n}."
+msgstr "Film pokazuje ślad numer {n}."
+
+#: crates/app/src/notice_text.rs:84
+#, rust-format
+msgid "Only {n}% of the points have a time, so the film has no times."
+msgstr "Tylko {n}% punktów ma czas, dlatego film jest bez czasów."
+
+#: crates/app/src/notice_text.rs:91
+#, rust-format
+msgid "Skipped {n} point without a time or with a wrong one."
+msgid_plural "Skipped {n} points without a time or with a wrong one."
+msgstr[0] "Pominięto {n} punkt bez czasu lub z błędnym czasem."
+msgstr[1] "Pominięto {n} punkty bez czasu lub z błędnym czasem."
+msgstr[2] "Pominięto {n} punktów bez czasu lub z błędnym czasem."
+
+#: crates/app/src/notice_text.rs:99
+msgid "The times in the file do not move forward, so the film has no times."
+msgstr "Czasy w pliku nie posuwają się naprzód, dlatego film jest bez czasów."
+
+#: crates/app/src/notice_text.rs:104
+#, rust-format
+msgid "Skipped {n} position spike."
+msgid_plural "Skipped {n} position spikes."
+msgstr[0] "Pominięto {n} odskok pozycji GPS."
+msgstr[1] "Pominięto {n} odskoki pozycji GPS."
+msgstr[2] "Pominięto {n} odskoków pozycji GPS."
+
+#: crates/app/src/notice_text.rs:113
+msgid "The heart rate covers too little of the route and is left out."
+msgstr "Tętno obejmuje zbyt małą część trasy i zostało pominięte."
+
+#: crates/app/src/notice_text.rs:116
+msgid "The elevation in the file is very noisy, so it is taken from the map."
+msgstr "Wysokość w pliku jest bardzo niedokładna, dlatego pochodzi z mapy."
+
+#: crates/app/src/notice_text.rs:119
+msgid ""
+"The terrain model along the route could not be downloaded. The ascent is "
+"that of the file."
+msgstr ""
+"Nie udało się pobrać modelu terenu wzdłuż trasy. Suma podejść pochodzi "
+"z pliku."
+
+#: crates/app/src/notice_text.rs:123
+#, rust-format
+msgid "This line of the own labels could not be read: {line}"
+msgstr "Nie udało się odczytać tego wiersza własnych podpisów: {line}"
+
+#: crates/app/src/notice_text.rs:125
+msgid "The film is encoded with OpenH264."
+msgstr "Film jest kodowany przez OpenH264."
+
+#: crates/app/src/notice_text.rs:127
+#, rust-format
+msgid ""
+"Neither the time nor the position of the photo {name} matches the route."
+msgstr "Ani czas, ani pozycja zdjęcia {name} nie pasują do trasy."
+
+#: crates/app/src/notice_text.rs:132
+#, rust-format
+msgid ""
+"The photo {name} is in the HEIC format, which cannot be read. Save it as "
+"JPEG."
+msgstr ""
+"Zdjęcie {name} jest w formacie HEIC, którego nie można odczytać. Należy "
+"zapisać je jako JPEG."
+
+#: crates/app/src/notice_text.rs:137
+msgid "The file has nothing to color the route by, so it keeps one color."
+msgstr ""
+"Plik nie zawiera danych do pokolorowania trasy, dlatego ma ona jeden kolor."
+
+#: crates/app/src/notice_text.rs:139
+msgid "The name of the place could not be downloaded."
+msgstr "Nie udało się pobrać nazwy miejsca."
+
+#: crates/app/src/notice_text.rs:141
+msgid "The route takes up too much of its country, so there is no intro."
+msgstr "Trasa zajmuje zbyt dużą część kraju, dlatego film jest bez intra."
+
+#: crates/app/src/notice_text.rs:151
+#, rust-format
+msgid "The file has {n} track."
+msgid_plural ""
+"The file has {n} tracks. One of them can be chosen in the options of the "
+"route."
+msgstr[0] "Plik zawiera {n} ślad."
+msgstr[1] "Plik zawiera {n} ślady. Jeden z nich można wybrać w opcjach trasy."
+msgstr[2] "Plik zawiera {n} śladów. Jeden z nich można wybrać w opcjach trasy."
+
+#: crates/app/src/notice_text.rs:163
+#, rust-format
+msgid ""
+"The tracks do not all touch. The film shows the longest stretch: {first}–"
+"{last} of {n}."
+msgstr ""
+"Nie wszystkie ślady się stykają. Film pokazuje najdłuższy ciąg: {first}–"
+"{last} z {n}."
+
+#: crates/app/src/notice_text.rs:174
+msgid ""
+"The elevation in the file is the same everywhere, so it is taken from the "
+"map."
+msgstr "Wysokość w pliku jest wszędzie taka sama, dlatego pochodzi z mapy."
+
+#: crates/app/src/notice_text.rs:178
+msgid ""
+"Much of the elevation is missing in the file, so it is taken from the map."
+msgstr "W pliku brakuje dużej części wysokości, dlatego pochodzi ona z mapy."
+
+#: crates/app/src/notice_text.rs:187
+#, rust-format
+msgid "they start in {year}"
+msgstr "zaczynają się w roku {year}"
+
+#: crates/app/src/notice_text.rs:190
+#, rust-format
+msgid "{n} days between points"
+msgstr "{n} dni między punktami"
+
+#: crates/app/src/notice_text.rs:193
+#, rust-format
+msgid "{n} km/h on average"
+msgstr "średnio {n} km/h"
+
+#: crates/app/src/notice_text.rs:197
+#, rust-format
+msgid ""
+"The times in the file look made up ({why}), so the film has no times. They "
+"can be kept in the options of the route."
+msgstr ""
+"Czasy w pliku wyglądają na zmyślone ({why}), dlatego film jest bez czasów. "
+"Można je zachować w opcjach trasy."
+
+#: crates/app/src/notice_text.rs:206
+#, rust-format
+msgid "The OpenStreetMap server {server} did not answer."
+msgstr "Serwer OpenStreetMap {server} nie odpowiedział."
+
+#: crates/app/src/notice_text.rs:209
+msgid ""
+"The data of OpenStreetMap could not be downloaded. The map has no roads, "
+"lakes and names."
+msgstr ""
+"Nie udało się pobrać danych OpenStreetMap. Mapa jest bez dróg, jezior i nazw."
+
+#: crates/app/src/notice_text.rs:213
+msgid ""
+"There are no open aerial photos of this country. The film shows satellite "
+"imagery."
+msgstr ""
+"Brak otwartych zdjęć lotniczych tego kraju. Film pokazuje zdjęcia "
+"satelitarne."
+
+#: crates/app/src/notice_text.rs:217
+msgid ""
+"There are no aerial photos of this place. The film shows satellite imagery."
+msgstr "Brak zdjęć lotniczych tego miejsca. Film pokazuje zdjęcia satelitarne."
+
+#: crates/app/src/notice_text.rs:223
+msgid "The film shows satellite imagery in place of aerial photos."
+msgstr "Zamiast zdjęć lotniczych film pokazuje zdjęcia satelitarne."
+
+#: crates/app/src/notice_text.rs:227
+msgid "The map does not cover this place. The film shows the terrain."
+msgstr "Mapa nie obejmuje tego miejsca. Film pokazuje teren."
+
+#: crates/app/src/notice_text.rs:232
+msgid "The film shows the terrain in place of the map."
+msgstr "Zamiast mapy film pokazuje teren."
+
+#: crates/app/src/notice_text.rs:236
+#, rust-format
+msgid "The map comes from another source: {source}."
+msgstr "Mapa pochodzi z innego źródła: {source}."
+
+#: crates/app/src/notice_text.rs:240
+msgid "Another source fills the gaps of the map."
+msgstr "Luki w mapie wypełnia inne źródło."
+
+#: crates/app/src/notice_text.rs:248
+msgid "The server does not answer."
+msgstr "Serwer nie odpowiada."
+
+#: crates/app/src/notice_text.rs:250
+#, rust-format
+msgid "The server did not return {n} of {total} tiles."
+msgstr "Serwer nie zwrócił {n} z {total} kafli."
+
+#: crates/app/src/notice_text.rs:260
+#, rust-format
+msgid "Downloading the terrain model: {done} of {total} tiles"
+msgstr "Pobieranie modelu terenu: {done} z {total} kafli"
+
+#: crates/app/src/notice_text.rs:261
+msgid "Downloading the data of OpenStreetMap"
+msgstr "Pobieranie danych OpenStreetMap"
+
+#: crates/app/src/notice_text.rs:262
+#, rust-format
+msgid "Downloading the map: {done} of {total} tiles"
+msgstr "Pobieranie mapy: {done} z {total} kafli"
+
+#: crates/app/src/notice_text.rs:263
+msgid "Drawing the map"
+msgstr "Rysowanie mapy"
+
+#: crates/app/src/notice_text.rs:264
+#, rust-format
+msgid "Drawing the maps of the intro: {done} of {total}"
+msgstr "Rysowanie map intra: {done} z {total}"
+
+#: crates/app/src/notice_text.rs:265
+msgid "Encoding the film"
+msgstr "Kodowanie filmu"
+
+#: crates/app/src/notice_text.rs:266
+msgid "Saving the file"
+msgstr "Zapisywanie pliku"
+
+#: crates/app/src/notice_text.rs:277
+#, rust-format
+msgid "The file {path} could not be read."
+msgstr "Nie udało się odczytać pliku {path}."
+
+#: crates/app/src/notice_text.rs:279
+#, rust-format
+msgid "The file {path} could not be written."
+msgstr "Nie udało się zapisać pliku {path}."
+
+#: crates/app/src/notice_text.rs:281
+msgid "The file is a damaged archive."
+msgstr "Plik jest uszkodzonym archiwum."
+
+#: crates/app/src/notice_text.rs:283
+msgid "The file is a ZIP archive. Unpack it and choose the GPX file inside."
+msgstr ""
+"Plik jest archiwum ZIP. Należy je rozpakować i wybrać plik GPX ze środka."
+
+#: crates/app/src/notice_text.rs:285
+msgid "The file is a FIT file. Export the activity as GPX."
+msgstr "To plik FIT. Należy wyeksportować aktywność jako GPX."
+
+#: crates/app/src/notice_text.rs:286
+msgid "The file is a TCX file. Export the activity as GPX."
+msgstr "To plik TCX. Należy wyeksportować aktywność jako GPX."
+
+#: crates/app/src/notice_text.rs:287
+msgid "The file is a KML file. Save the route as GPX."
+msgstr "To plik KML. Należy zapisać trasę jako GPX."
+
+#: crates/app/src/notice_text.rs:288
+msgid "The file is not a GPX file."
+msgstr "To nie jest plik GPX."
+
+#: crates/app/src/notice_text.rs:289
+msgid "The file is empty."
+msgstr "Plik jest pusty."
+
+#: crates/app/src/notice_text.rs:291
+msgid "The GPX file is damaged or incomplete."
+msgstr "Plik GPX jest uszkodzony lub niepełny."
+
+#: crates/app/src/notice_text.rs:294
+msgid "The route lies too near a pole, where the map does not reach."
+msgstr "Trasa leży zbyt blisko bieguna, gdzie mapa nie sięga."
+
+#: crates/app/src/notice_text.rs:297
+msgid "The file has no positions. It may be a workout without GPS."
+msgstr "Plik nie zawiera pozycji. Może to być trening bez GPS."
+
+#: crates/app/src/notice_text.rs:299
+msgid "The file has only single points and no route."
+msgstr "Plik zawiera tylko pojedyncze punkty, bez trasy."
+
+#: crates/app/src/notice_text.rs:300
+msgid "The file has no route."
+msgstr "Plik nie zawiera trasy."
+
+#: crates/app/src/notice_text.rs:301
+msgid "The file has no track with this number."
+msgstr "Plik nie zawiera śladu o tym numerze."
+
+#: crates/app/src/notice_text.rs:303
+msgid "There is no movement in the file, so there is no route to draw."
+msgstr "W pliku nie ma ruchu, więc nie ma trasy do narysowania."
+
+#: crates/app/src/notice_text.rs:306
+#, rust-format
+msgid "There is no time zone called {name}."
+msgstr "Nie ma strefy czasowej o nazwie {name}."
+
+#: crates/app/src/notice_text.rs:308
+#, rust-format
+msgid "{path} is not a typeface that can be used."
+msgstr "{path} nie jest krojem pisma, którego można użyć."
+
+#: crates/app/src/notice_text.rs:310
+#, rust-format
+msgid "{path} is not a picture that can be used."
+msgstr "{path} nie jest obrazem, którego można użyć."
+
+#: crates/app/src/notice_text.rs:312
+#, rust-format
+msgid "The address of the map needs {z}, {x} and {y}, or {bbox}."
+msgstr "Adres mapy musi mieć {z}, {x} i {y} albo {bbox}."
+
+#: crates/app/src/notice_text.rs:314
+msgid ""
+"The terrain model could not be downloaded. Check the network connection."
+msgstr ""
+"Nie udało się pobrać modelu terenu. Należy sprawdzić połączenie z siecią."
+
+#: crates/app/src/notice_text.rs:317
+msgid "The program ffmpeg could not be started."
+msgstr "Nie udało się uruchomić programu ffmpeg."
+
+#: crates/app/src/notice_text.rs:318
+#, rust-format
+msgid "The program ffmpeg cannot make {codec} films."
+msgstr "Program ffmpeg nie potrafi tworzyć filmów {codec}."
+
+#: crates/app/src/notice_text.rs:321
+#, rust-format
+msgid "The program ffmpeg has no encoder {name}."
+msgstr "Program ffmpeg nie ma kodera {name}."
+
+#: crates/app/src/notice_text.rs:324
+#, rust-format
+msgid "The encoder {name} does not make {codec} films."
+msgstr "Koder {name} nie tworzy filmów {codec}."
+
+#: crates/app/src/notice_text.rs:328
+msgid "The graphics card cannot encode the film."
+msgstr "Karta graficzna nie potrafi zakodować filmu."
+
+#: crates/app/src/notice_text.rs:329
+msgid "The program ffmpeg could not make the film."
+msgstr "Program ffmpeg nie utworzył filmu."
+
+#: crates/app/src/notice_text.rs:344
+msgid "One of the options cannot be used."
+msgstr "Jednej z opcji nie można użyć."
+
+#: crates/app/src/options-panel.ui:22 crates/app/src/options-panel.ui:25
+msgid "Title"
+msgstr "Tytuł"
+
+#: crates/app/src/options-panel.ui:30
+msgid "Subtitle, the date when empty"
+msgstr "Podtytuł, domyślnie data"
+
+#: crates/app/src/options-panel.ui:40 crates/app/src/preferences.ui:70
+msgid "Background"
+msgstr "Podkład"
+
+#: crates/app/src/options-panel.ui:45
+msgid "Color Style"
+msgstr "Styl kolorów"
+
+#: crates/app/src/options-panel.ui:49
+msgid "Day"
+msgstr "Dzienny"
+
+#: crates/app/src/options-panel.ui:50
+msgid "Night"
+msgstr "Nocny"
+
+#: crates/app/src/options-panel.ui:51
+msgid "Light"
+msgstr "Jasny"
+
+#: crates/app/src/options-panel.ui:52
+msgid "Black and White"
+msgstr "Czarno-biały"
+
+#: crates/app/src/options-panel.ui:60 crates/app/src/options-panel.ui:67
+#: crates/app/src/preferences.ui:75 crates/app/src/preferences.ui:82
+msgid "Color of the Route"
+msgstr "Kolor trasy"
+
+#: crates/app/src/options-panel.ui:79 crates/app/src/preferences.ui:15
+msgid "Film"
+msgstr "Film"
+
+#: crates/app/src/options-panel.ui:82
+msgid "Intro with a Flight"
+msgstr "Intro z dolotem"
+
+#: crates/app/src/options-panel.ui:87
+msgid "Outro"
+msgstr "Outro"
+
+#: crates/app/src/options-panel.ui:92 crates/app/src/options-panel.ui:199
+#: crates/app/src/options-panel.ui:662
+msgid "Photos"
+msgstr "Zdjęcia"
+
+#: crates/app/src/options-panel.ui:144
+msgid "File, watch, time zone"
+msgstr "Plik, zegarek, strefa czasowa"
+
+#: crates/app/src/options-panel.ui:158
+msgid "Flight, peaks and places"
+msgstr "Dolot, szczyty i miejscowości"
+
+#: crates/app/src/options-panel.ui:171 crates/app/src/options-panel.ui:439
+msgid "Labels"
+msgstr "Podpisy"
+
+#: crates/app/src/options-panel.ui:172
+msgid "Places, peaks, names"
+msgstr "Miejsca, szczyty, nazwy"
+
+#: crates/app/src/options-panel.ui:185 crates/app/src/options-panel.ui:572
+msgid "On the Way"
+msgstr "Na trasie"
+
+#: crates/app/src/options-panel.ui:186
+msgid "Counters, stops, colors by data"
+msgstr "Liczniki, postoje, kolory według danych"
+
+#: crates/app/src/options-panel.ui:200
+msgid "Folder, clock of the camera"
+msgstr "Katalog, zegar aparatu"
+
+#: crates/app/src/options-panel.ui:213 crates/app/src/options-panel.ui:758
+msgid "Timing"
+msgstr "Czas"
+
+#: crates/app/src/options-panel.ui:214
+msgid "Length of the route and of the outro"
+msgstr "Długość rysowania trasy i outra"
+
+#: crates/app/src/options-panel.ui:249
+msgid "Track"
+msgstr "Ślad"
+
+#: crates/app/src/options-panel.ui:254
+msgid "Keep Suspicious Times"
+msgstr "Zachowaj podejrzane czasy"
+
+#: crates/app/src/options-panel.ui:255
+msgid "Even when they look made up by a route planner"
+msgstr "Także gdy wyglądają na zmyślone przez planer tras"
+
+#: crates/app/src/options-panel.ui:262
+msgid "From the Watch"
+msgstr "Z zegarka"
+
+#: crates/app/src/options-panel.ui:265
+msgid "Distance (km)"
+msgstr "Dystans (km)"
+
+#: crates/app/src/options-panel.ui:266 crates/app/src/options-panel.ui:281
+msgid "Auto for the measured one"
+msgstr "Auto oznacza zmierzony"
+
+#: crates/app/src/options-panel.ui:280
+msgid "Ascent (m)"
+msgstr "Suma podejść (m)"
+
+#: crates/app/src/options-panel.ui:296
+msgid "Time"
+msgstr "Czas"
+
+#: crates/app/src/options-panel.ui:299
+msgid "Time Zone, such as Europe/Rome"
+msgstr "Strefa czasowa, np. Europe/Rome"
+
+#: crates/app/src/options-panel.ui:324
+msgid "Flight"
+msgstr "Dolot"
+
+#: crates/app/src/options-panel.ui:327
+msgid "Flight (s)"
+msgstr "Czas dolotu (s)"
+
+#: crates/app/src/options-panel.ui:341
+msgid "Pause (s)"
+msgstr "Pauza (s)"
+
+#: crates/app/src/options-panel.ui:342
+msgid "For all the labels"
+msgstr "Na wszystkie podpisy"
+
+#: crates/app/src/options-panel.ui:358
+msgid "Labels in the Intro"
+msgstr "Podpisy w intrze"
+
+#: crates/app/src/options-panel.ui:361 crates/app/src/options-panel.ui:465
+msgid "Peaks"
+msgstr "Szczyty"
+
+#: crates/app/src/options-panel.ui:374
+msgid "Towns and Villages"
+msgstr "Miejscowości"
+
+#: crates/app/src/options-panel.ui:387
+msgid "Radius (km)"
+msgstr "Promień (km)"
+
+#: crates/app/src/options-panel.ui:400
+msgid "Time of Peaks (s)"
+msgstr "Czas szczytów (s)"
+
+#: crates/app/src/options-panel.ui:401
+msgid "After the flight"
+msgstr "Po dolocie"
+
+#: crates/app/src/options-panel.ui:417
+msgid "Start and Finish"
+msgstr "Start i meta"
+
+#: crates/app/src/options-panel.ui:420 crates/app/src/options-panel.ui:593
+msgid "Elevation"
+msgstr "Wysokość n.p.m."
+
+#: crates/app/src/options-panel.ui:425
+msgid "Nearest Hut or Place"
+msgstr "Najbliższe schronisko lub miejsce"
+
+#: crates/app/src/options-panel.ui:449
+msgid "On the Map"
+msgstr "Na mapie"
+
+#: crates/app/src/options-panel.ui:452
+msgid "Places on the Route"
+msgstr "Miejsca na trasie"
+
+#: crates/app/src/options-panel.ui:478
+msgid "Names in the Background"
+msgstr "Nazwy w tle"
+
+#: crates/app/src/options-panel.ui:479
+msgid "Lakes and towns in smaller type"
+msgstr "Jeziora i miejscowości mniejszym pismem"
+
+#: crates/app/src/options-panel.ui:486
+msgid "Look"
+msgstr "Wygląd"
+
+#: crates/app/src/options-panel.ui:489
+msgid "Style"
+msgstr "Styl"
+
+#: crates/app/src/options-panel.ui:493 crates/app/src/preferences.ui:27
+msgid "Outlined"
+msgstr "Z obwódką"
+
+#: crates/app/src/options-panel.ui:494 crates/app/src/preferences.ui:28
+msgid "Plain"
+msgstr "Zwykłe"
+
+#: crates/app/src/options-panel.ui:495 crates/app/src/preferences.ui:29
+msgid "On Badges"
+msgstr "Na plakietkach"
+
+#: crates/app/src/options-panel.ui:519
+msgid "Names"
+msgstr "Nazwy"
+
+#: crates/app/src/options-panel.ui:522
+msgid "Languages of the Names, such as it, de"
+msgstr "Języki nazw, np. it, de"
+
+#: crates/app/src/options-panel.ui:528
+msgid "Own Labels"
+msgstr "Własne podpisy"
+
+#: crates/app/src/options-panel.ui:529 crates/app/src/options_panel.rs:387
+msgid "A text file with a label on each line"
+msgstr "Plik tekstowy z podpisem w każdym wierszu"
+
+#: crates/app/src/options-panel.ui:553
+msgid "Labels of This Film"
+msgstr "Podpisy w tym filmie"
+
+#: crates/app/src/options-panel.ui:554
+msgid "Choose a label to rename it or to leave it out."
+msgstr "Kliknięcie podpisu pozwala zmienić jego nazwę albo go pominąć."
+
+#: crates/app/src/options-panel.ui:585
+msgid "Color by"
+msgstr "Kolor według"
+
+#: crates/app/src/options-panel.ui:589
+msgid "One Color"
+msgstr "Jeden kolor"
+
+#: crates/app/src/options-panel.ui:590
+msgid "Slope"
+msgstr "Nachylenie"
+
+#: crates/app/src/options-panel.ui:591
+msgid "Speed"
+msgstr "Prędkość"
+
+#: crates/app/src/options-panel.ui:592 crates/app/src/options-panel.ui:631
+msgid "Heart Rate"
+msgstr "Tętno"
+
+#: crates/app/src/options-panel.ui:601
+msgid "Kilometer Markers"
+msgstr "Znaczniki kilometrów"
+
+#: crates/app/src/options-panel.ui:606
+msgid "Wait at Stops from (min)"
+msgstr "Czekaj na postojach od (min)"
+
+#: crates/app/src/options-panel.ui:607
+msgid "0 for no waiting"
+msgstr "0, by nie czekać"
+
+#: crates/app/src/options-panel.ui:622
+msgid "Numbers"
+msgstr "Liczby"
+
+#: crates/app/src/options-panel.ui:625
+msgid "Live Counters"
+msgstr "Liczniki na żywo"
+
+#: crates/app/src/options-panel.ui:626
+msgid "Time, elevation, speed and heart rate"
+msgstr "Godzina, wysokość, prędkość i tętno"
+
+#: crates/app/src/options-panel.ui:632
+msgid "When the file has it"
+msgstr "Gdy plik je zawiera"
+
+#: crates/app/src/options-panel.ui:642
+msgid "Outline of the Country"
+msgstr "Zarys kraju"
+
+#: crates/app/src/options-panel.ui:647
+msgid "Light of the Sun"
+msgstr "Światło słońca"
+
+#: crates/app/src/options-panel.ui:648
+msgid "From where it stood halfway along the route"
+msgstr "Z miejsca, w którym było w połowie trasy"
+
+#: crates/app/src/options-panel.ui:674
+msgid "Folder"
+msgstr "Katalog"
+
+#: crates/app/src/options-panel.ui:675 crates/app/src/options_panel.rs:372
+msgid "No photos"
+msgstr "Bez zdjęć"
+
+#: crates/app/src/options-panel.ui:699
+msgid "Show"
+msgstr "Wyświetlanie"
+
+#: crates/app/src/options-panel.ui:702
+msgid "Each Photo (s)"
+msgstr "Każde zdjęcie (s)"
+
+#: crates/app/src/options-panel.ui:716
+msgid "Most Photos"
+msgstr "Najwięcej zdjęć"
+
+#: crates/app/src/options-panel.ui:717
+msgid "0 for all"
+msgstr "0 oznacza wszystkie"
+
+#: crates/app/src/options-panel.ui:732
+msgid "Camera"
+msgstr "Aparat"
+
+#: crates/app/src/options-panel.ui:735
+msgid "Correction of the Clock (s)"
+msgstr "Poprawka zegara (s)"
+
+#: crates/app/src/options-panel.ui:736
+msgid "Above 0 when the camera was late"
+msgstr "Powyżej 0, gdy zegar aparatu się spóźniał"
+
+#: crates/app/src/options-panel.ui:770
+msgid "Drawing the Route (s)"
+msgstr "Rysowanie trasy (s)"
+
+#: crates/app/src/options-panel.ui:784
+msgid "Outro (s)"
+msgstr "Outro (s)"
+
+#: crates/app/src/options_panel.rs:357
+msgid "Choose a Folder with Photos"
+msgstr "Wybór katalogu ze zdjęciami"
+
+#: crates/app/src/options_panel.rs:364
+msgid "Choose a File with Labels"
+msgstr "Wybór pliku z podpisami"
+
+#: crates/app/src/options_panel.rs:555
+msgid "All That Touch"
+msgstr "Wszystkie, które się stykają"
+
+#: crates/app/src/options_panel.rs:557
+msgid "Unnamed"
+msgstr "Bez nazwy"
+
+#: crates/app/src/options_panel.rs:579
+#, rust-format
+msgid "{n} matched"
+msgid_plural "{n} matched"
+msgstr[0] "{n} dopasowane"
+msgstr[1] "{n} dopasowane"
+msgstr[2] "{n} dopasowanych"
+
+#. Translators: a hut or another place and how far it is, as in
+#. “Rifugio Auronzo, 120 m from the start”.
+#: crates/app/src/options_panel.rs:590
+#, rust-format
+msgid "{place}, {distance} m from the start"
+msgstr "{place}, {distance} m od startu"
+
+#: crates/app/src/options_panel.rs:595
+msgid "None near the start"
+msgstr "Brak w pobliżu startu"
+
+#: crates/app/src/options_panel.rs:638
+msgid "Show on the Map"
+msgstr "Wyświetl na mapie"
+
+#: crates/app/src/options_panel.rs:657
+msgid "Name on the film"
+msgstr "Nazwa na filmie"
+
+#: crates/app/src/options_panel.rs:673
+msgid "Rename"
+msgstr "Zmień nazwę"
+
+#: crates/app/src/options_panel.rs:682
+msgid "Leave Out"
+msgstr "Pomiń"
+
+#: crates/app/src/options_panel.rs:716
+msgid "Terrain"
+msgstr "Teren"
+
+#: crates/app/src/options_panel.rs:717
+msgid "Hiking Map"
+msgstr "Mapa turystyczna"
+
+#: crates/app/src/options_panel.rs:718
+msgid "Satellite Imagery"
+msgstr "Zdjęcia satelitarne"
+
+#: crates/app/src/options_panel.rs:719
+msgid "Aerial Photos"
+msgstr "Zdjęcia lotnicze"
+
+#: crates/app/src/options_panel.rs:724
+msgid "Own Address"
+msgstr "Własny adres"
+
+#. Translators: in place of a number that the app finds itself. There is
+#. room for some six letters.
+#: crates/app/src/options_panel.rs:783
+msgid "Auto"
+msgstr "Auto"
+
+#: crates/app/src/preferences.rs:129
+msgid "Same as the App"
+msgstr "Taki jak aplikacji"
+
+#: crates/app/src/preferences.rs:160
+msgid "Built-In"
+msgstr "Wbudowany"
+
+#: crates/app/src/preferences.rs:166
+msgid "No Logo"
+msgstr "Brak"
+
+#: crates/app/src/preferences.rs:172
+msgid "Choose a Typeface"
+msgstr "Wybór kroju pisma"
+
+#: crates/app/src/preferences.rs:173
+msgid "Typefaces"
+msgstr "Kroje pisma"
+
+#: crates/app/src/preferences.rs:188
+msgid "Choose a Logo"
+msgstr "Wybór logo"
+
+#: crates/app/src/preferences.rs:189
+msgid "Pictures"
+msgstr "Obrazy"
+
+#: crates/app/src/preferences.rs:209
+#, rust-format
+msgid "The address needs {z}, {x} and {y}, or {bbox}"
+msgstr "Adres musi mieć {z}, {x} i {y} albo {bbox}"
+
+#: crates/app/src/preferences.rs:240
+msgid "The address needs to start with https:// or http://"
+msgstr "Adres musi się zaczynać od https:// albo http://"
+
+#: crates/app/src/preferences.rs:265
+msgid "Clear the Downloads?"
+msgstr "Czy wyczyścić pobrane dane?"
+
+#: crates/app/src/preferences.rs:267
+msgid "The maps and data are downloaded again when a film needs them."
+msgstr "Mapy i dane zostaną pobrane ponownie, gdy film będzie ich potrzebował."
+
+#: crates/app/src/preferences.rs:271
+msgid "Cl_ear"
+msgstr "_Wyczyść"
+
+#: crates/app/src/preferences.rs:282
+msgid "Not all of the downloads could be cleared"
+msgstr "Nie udało się wyczyścić wszystkich pobranych danych"
+
+#: crates/app/src/preferences.rs:309
+#, rust-format
+msgid "{n} server asked"
+msgid_plural "{n} servers asked"
+msgstr[0] "Sprawdzono {n} serwer"
+msgstr[1] "Sprawdzono {n} serwery"
+msgstr[2] "Sprawdzono {n} serwerów"
+
+#: crates/app/src/preferences.rs:311
+#, rust-format
+msgid "{n} without an answer"
+msgstr "bez odpowiedzi: {n}"
+
+#: crates/app/src/preferences.ui:10
+msgid "New Film"
+msgstr "Nowy film"
+
+#: crates/app/src/preferences.ui:12
+msgid ""
+"What each new film starts with. The options beside a film are about that "
+"film alone."
+msgstr ""
+"Wartości, od których zaczyna każdy nowy film. Opcje obok filmu dotyczą tylko "
+"tego filmu."
+
+#: crates/app/src/preferences.ui:18
+msgid "Language of the Texts on the Film"
+msgstr "Język napisów na filmie"
+
+#: crates/app/src/preferences.ui:23
+msgid "Style of the Labels"
+msgstr "Styl podpisów"
+
+#: crates/app/src/preferences.ui:94
+msgid "Own Look"
+msgstr "Własny wygląd"
+
+#: crates/app/src/preferences.ui:97
+msgid "Typeface of the Title"
+msgstr "Krój tytułu"
+
+#: crates/app/src/preferences.ui:120
+msgid "Logo in the Corner of the Film"
+msgstr "Logo w rogu filmu"
+
+#: crates/app/src/preferences.ui:148
+msgid "Map and Data"
+msgstr "Mapa i dane"
+
+#: crates/app/src/preferences.ui:152
+msgid "Own Map"
+msgstr "Własna mapa"
+
+#: crates/app/src/preferences.ui:153
+msgid ""
+"An address of tiles with {z}, {x} and {y}, or of a WMS with {bbox}, {width} "
+"and {height}. It then is one of the backgrounds."
+msgstr ""
+"Adres kafli z {z}, {x} i {y} albo WMS z {bbox}, {width} i {height}. Po "
+"podaniu staje się jednym z podkładów."
+
+#: crates/app/src/preferences.ui:156
+msgid "Address of the Tiles"
+msgstr "Adres kafli"
+
+#: crates/app/src/preferences.ui:166
+msgid "Servers of OpenStreetMap"
+msgstr "Serwery OpenStreetMap"
+
+#: crates/app/src/preferences.ui:167
+msgid ""
+"For films opened from now on. Without an address the public servers are "
+"asked. The one of Overpass ends with /api/interpreter."
+msgstr ""
+"Dla filmów otwieranych od teraz. Bez adresu pytane są serwery publiczne. "
+"Adres Overpass kończy się na /api/interpreter."
+
+#: crates/app/src/preferences.ui:170
+msgid "Address of Nominatim"
+msgstr "Adres Nominatim"
+
+#: crates/app/src/preferences.ui:178
+msgid "Address of Overpass"
+msgstr "Adres Overpass"
+
+#: crates/app/src/preferences.ui:188
+msgid "Downloads"
+msgstr "Pobrane dane"
+
+#: crates/app/src/preferences.ui:191
+msgid "Kept Maps and Data"
+msgstr "Pamięć podręczna map i danych"
+
+#: crates/app/src/preferences.ui:194
+msgid "Clear…"
+msgstr "Wyczyść…"
+
+#: crates/app/src/preferences.ui:203
+msgid "Check the Sources of Data"
+msgstr "Sprawdź źródła danych"
+
+#: crates/app/src/preferences.ui:204
+msgid ""
+"Asks every server of maps and data one small question. It takes a few "
+"minutes."
+msgstr ""
+"Zadaje każdemu serwerowi map i danych jedno małe pytanie. Trwa to kilka "
+"minut."
+
+#: crates/app/src/preferences.ui:220
+msgid "Sources of Data"
+msgstr "Źródła danych"
+
+#. / A number with the decimal separator of the language of the window.
+#: crates/app/src/sentences.rs:14
 msgctxt "decimal separator"
 msgid "."
 msgstr ","
 
-#: gpxfilm/cli.py
-msgctxt "placeholder"
-msgid "FILE"
-msgstr "PLIK"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder"
-msgid "DIR"
-msgstr "KATALOG"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder"
-msgid "TEXT"
-msgstr "TEKST"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder"
-msgid "NAME"
-msgstr "NAZWA"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder"
-msgid "OLD=NEW"
-msgstr "STARA=NOWA"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder"
-msgid "MAP"
-msgstr "RODZAJ"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder"
-msgid "COLOR"
-msgstr "KOLOR"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder"
-msgid "ZONE"
-msgstr "STREFA"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder"
-msgid "CODES"
-msgstr "KODY"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder"
-msgid "WxH"
-msgstr "SZERxWYS"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder"
-msgid "S"
-msgstr "SEK"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder of a number"
-msgid "N"
-msgstr "NR"
-
-#: gpxfilm/cli.py
-msgctxt "placeholder of a count"
-msgid "N"
-msgstr "LICZBA"
-
-#. texts of argparse, the module that reads the options
-#: gpxfilm/cli.py
-msgid "usage: "
-msgstr "użycie: "
-
-#: gpxfilm/cli.py
-msgid "positional arguments"
-msgstr "argumenty pozycyjne"
-
-#: gpxfilm/cli.py
-msgid "options"
-msgstr "opcje"
-
-#: gpxfilm/cli.py
-msgid "show this help message and exit"
-msgstr "pokaż tę pomoc i zakończ"
-
-#: gpxfilm/cli.py
-msgid "%(prog)s: error: %(message)s\n"
-msgstr "%(prog)s: błąd: %(message)s\n"
-
-#: gpxfilm/cli.py
-msgid "unrecognized arguments: %s"
-msgstr "nierozpoznane argumenty: %s"
-
-#. after "argument --fps:"
-#: gpxfilm/cli.py
-msgid "expected one argument"
-msgstr "oczekiwano jednego argumentu"
-
-#. %(type)s is a name from the code, such as int or float
-#: gpxfilm/cli.py
-msgid "invalid %(type)s value: %(value)r"
-msgstr "nieprawidłowa wartość typu %(type)s: %(value)r"
-
-#: gpxfilm/cli.py
-msgid "invalid choice: %(value)r (choose from %(choices)s)"
-msgstr "nieprawidłowy wybór: %(value)r (do wyboru: %(choices)s)"
-
-#: gpxfilm/cli.py
-msgid "ambiguous option: %(option)s could match %(matches)s"
-msgstr "niejednoznaczna opcja: %(option)s może oznaczać %(matches)s"
-
-#. a value given to an option that takes none, as in --gui=yes
-#: gpxfilm/cli.py
-msgid "ignored explicit argument %r"
-msgstr "pominięto podaną wartość %r"
-
-#: gpxfilm/cli.py
-msgid "A film of a GPX route on a shaded terrain map."
-msgstr "Film z trasy GPX na cieniowanej mapie terenu."
-
-#: gpxfilm/cli.py
-msgid "GPX file with the track"
-msgstr "plik GPX ze śladem"
-
-#: gpxfilm/cli.py
-msgid "open the settings window in the browser (preview and render the film without typing options)"
-msgstr "otwórz okno ustawień w przeglądarce (podgląd i generowanie filmu bez wpisywania opcji)"
-
-#: gpxfilm/cli.py
-msgid "check which sources of aerial photos (--map aerial) answer right now, and exit"
-msgstr "sprawdź, które źródła zdjęć lotniczych (--map aerial) teraz odpowiadają, i zakończ"
-
-#: gpxfilm/cli.py
-msgid "port of the settings window (default: any free one)"
-msgstr "port okna ustawień (domyślnie dowolny wolny)"
-
-#: gpxfilm/cli.py
-msgid "output MP4 file (default: the name of the GPX file with the .mp4 extension)"
-msgstr "plik wynikowy MP4 (domyślnie: nazwa pliku GPX z rozszerzeniem .mp4)"
-
-#: gpxfilm/cli.py
-msgid "title; separate its lines with \"\\n\" (default: the track name from the file)"
-msgstr "tytuł; kolejne wiersze oddziel przez \"\\n\" (domyślnie: nazwa śladu z pliku)"
-
-#: gpxfilm/cli.py
-msgid "line under the title (default: the date of the track)"
-msgstr "wiersz pod tytułem (domyślnie: data ze śladu)"
-
-#: gpxfilm/cli.py
-msgid "16:9 frame size, e.g. 3840x2160 or 1920x1080"
-msgstr "rozmiar kadru 16:9, np. 3840x2160 albo 1920x1080"
-
-#: gpxfilm/cli.py
-msgid "frames per second"
-msgstr "liczba klatek na sekundę"
-
-#: gpxfilm/cli.py
-msgid "seconds the route takes to draw"
-msgstr "ile sekund trwa rysowanie trasy"
-
-#: gpxfilm/cli.py
-msgid "route color, e.g. #E5202E"
-msgstr "kolor trasy, np. #E5202E"
-
-#: gpxfilm/cli.py
-msgid "maximum number of labeled places along the route"
-msgstr "największa liczba podpisanych miejsc przy trasie"
-
-#: gpxfilm/cli.py
-msgid "maximum number of labeled peaks off the route"
-msgstr "największa liczba podpisanych szczytów poza trasą"
-
-#: gpxfilm/cli.py
-msgid "how many of the highest peaks the intro shows, over the region and after the camera arrives (0 = none)"
-msgstr "ile najwyższych szczytów pokazać w intrze, nad okolicą i po dojeździe kamery (0 = wcale)"
-
-#: gpxfilm/cli.py
-msgid "how many of the main places (cities, towns, villages) of the region the intro shows (0 = none)"
-msgstr "ile najważniejszych miejscowości okolicy (miast, miasteczek, wsi) pokazać w intrze (0 = wcale)"
-
-#: gpxfilm/cli.py
-msgid "radius around the start within which the intro looks for the highest peaks and the main places"
-msgstr "promień od startu, w którym intro szuka najwyższych szczytów i najważniejszych miejscowości"
-
-#: gpxfilm/cli.py
-msgid "seconds the labels of the places and peaks of the intro stay fully visible, from the last one coming in until they start to fade, both during the pause over the region and after the camera arrives (0.5 to 20; without it about 1.3 s over the region and 0.8 s after the camera arrives)"
-msgstr "ile sekund podpisy miejscowości i szczytów w intrze są w pełni widoczne, od pojawienia się ostatniego do początku gaśnięcia, przy postoju nad okolicą i po dojeździe (od 0.5 do 20; bez opcji ok. 1.3 s nad okolicą i 0.8 s po dojeździe)"
-
-#: gpxfilm/cli.py
-msgid "language of the texts on the film"
-msgstr "język napisów"
-
-#: gpxfilm/cli.py
-msgid "labels on the map: plain, strong (thick dark outline) or badges (dark background behind the text)"
-msgstr "podpisy na mapie: plain (zwykłe), strong (gruby ciemny obrys) albo badges (ciemne tło pod napisem)"
-
-#: gpxfilm/cli.py
-msgid "scale of the labels on the map, from 0.7 to 2.0, e.g. 1.25"
-msgstr "powiększenie podpisów na mapie, od 0.7 do 2.0, np. 1.25"
-
-#: gpxfilm/cli.py
-msgid "preferred language of the names from OpenStreetMap, e.g. it or de,it"
-msgstr "preferowany język nazw z OpenStreetMap, np. it albo de,it"
-
-#: gpxfilm/cli.py
-msgid "rename a place on the film (can be given more than once)"
-msgstr "zmień nazwę miejsca na filmie (można podać wiele razy)"
-
-#: gpxfilm/cli.py
-msgid "do not label places whose name contains this text (can be given more than once)"
-msgstr "nie podpisuj miejsc, których nazwa zawiera ten tekst (można podać wiele razy)"
-
-#: gpxfilm/cli.py
-msgid "time zone of the clock times on the film, e.g. Europe/Rome (default: the system time zone)"
-msgstr "strefa czasowa godzin na filmie, np. Europe/Rome (domyślnie: systemowa)"
-
-#: gpxfilm/cli.py
-msgid "start with a view of the whole country and fly the camera to the region of the route"
-msgstr "zacznij od widoku całego kraju i dojedź kamerą do okolicy trasy"
-
-#: gpxfilm/cli.py
-msgid "seconds the camera flight takes"
-msgstr "ile sekund trwa dojazd kamery"
-
-#: gpxfilm/cli.py
-msgid "folder with photos: each one appears at the place where it was taken (by the time stored in the file)"
-msgstr "katalog ze zdjęciami: każde pokaże się w miejscu, w którym zostało zrobione (według godziny zapisanej w pliku)"
-
-#: gpxfilm/cli.py
-msgid "seconds each photo is shown"
-msgstr "ile sekund widać każde zdjęcie"
-
-#: gpxfilm/cli.py
-msgid "correction of the camera clock in seconds (positive when the camera was behind)"
-msgstr "poprawka zegara aparatu w sekundach (dodatnia, gdy aparat się spóźniał)"
-
-#: gpxfilm/cli.py
-msgid "maximum number of photos on the film (0 = all)"
-msgstr "największa liczba zdjęć na filmie (0 = wszystkie)"
-
-#: gpxfilm/cli.py
-msgid "pause at stops of at least this many minutes (0 = off)"
-msgstr "zatrzymaj się na postojach trwających co najmniej tyle minut (0 = wyłącz)"
-
-#: gpxfilm/cli.py
-msgid "your own labels, one per line: \"46.6187, 12.3085 Name\", \"3.2 km Name\" or \"12:39 Name\""
-msgstr "własne podpisy, po jednym w wierszu: \"46.6187, 12.3085 Nazwa\", \"3,2 km Nazwa\" albo \"12:39 Nazwa\""
-
-#: gpxfilm/cli.py
-msgid "kilometer markers along the route"
-msgstr "znaczniki kolejnych kilometrów na trasie"
-
-#: gpxfilm/cli.py
-msgid "distance from your watch in km: the film ends on this value (rounded to 0.1 km, like every distance on the film), and the counters and kilometer markers follow it (without this option the distance worked out from the track usually differs from the watch by about ±2%%)"
-msgstr "dystans z zegarka w km: film skończy się na tej wartości (zaokrąglonej do 0,1 km, jak każdy dystans na filmie), a liczniki i znaczniki kilometrów dopasują się do niej (bez tej opcji dystans liczony ze śladu różni się zwykle od zegarka o ok. ±2%%)"
-
-#: gpxfilm/cli.py
-msgid "total ascent from your watch in m: the film ends on this value"
-msgstr "suma podejść z zegarka w m: film skończy się na tej wartości"
-
-#: gpxfilm/cli.py
-msgid "extra live counters: time of day, elevation, speed and heart rate"
-msgstr "dodatkowe liczniki na żywo: godzina, wysokość, prędkość i tętno"
-
-#: gpxfilm/cli.py
-msgid "leave out the heart rate, even if the file has it"
-msgstr "pomiń tętno, nawet jeśli jest w pliku"
-
-#: gpxfilm/cli.py
-msgid "color the route by data from the track"
-msgstr "kolor trasy zależny od danych ze śladu"
-
-#: gpxfilm/cli.py
-msgid "your own typeface for the title and the numbers"
-msgstr "własny krój pisma tytułu i liczb"
-
-#: gpxfilm/cli.py
-msgid "logo in the top right corner of the frame"
-msgstr "znak w prawym górnym rogu kadru"
-
-#: gpxfilm/cli.py
-msgid "end with a summary card"
-msgstr "zakończ planszą z podsumowaniem"
-
-#: gpxfilm/cli.py
-msgid "seconds the summary card lasts"
-msgstr "ile sekund trwa plansza końcowa"
-
-#: gpxfilm/cli.py
-msgid "background music (looped and faded out at the end)"
-msgstr "podkład dźwiękowy (zapętlany i wyciszany na końcu)"
-
-#: gpxfilm/cli.py
-msgid "quick draft: 1280x720 at 30 fps"
-msgstr "szybka wersja próbna: 1280x720 i 30 kl./s"
-
-#: gpxfilm/cli.py
-msgid "save images for slides: the map alone, a frame at each labeled place and the final frame"
-msgstr "zapisz obrazy na slajdy: samą mapę, kadr przy każdym podpisanym miejscu i kadr końcowy"
-
-#: gpxfilm/cli.py
-msgid "map background: terrain (the default, shaded relief), topo (OpenTopoMap), aerial (official aerial photos of the route's country, very sharp), satellite (Sentinel-2, whole world, 10 m) or your own tile address with {z}/{x}/{y} or a WMS address with {bbox}"
-msgstr "podkład: terrain (domyślny, cieniowana rzeźba), topo (OpenTopoMap), aerial (urzędowe zdjęcia lotnicze kraju trasy, bardzo ostre), satellite (Sentinel-2, cały świat, 10 m) albo własny adres kafli z {z}/{x}/{y} lub adres WMS z {bbox}"
-
-#: gpxfilm/cli.py
-msgid "color style of the map"
-msgstr "styl barw mapy"
-
-#: gpxfilm/cli.py
-msgid "light the map from the direction of the sun halfway along the route"
-msgstr "oświetl mapę z kierunku, z którego świeciło słońce w połowie trasy"
-
-#: gpxfilm/cli.py
-msgid "small outline of the country with a marker of the place in a corner of the map"
-msgstr "mały zarys kraju ze znacznikiem miejsca w rogu mapy"
-
-#: gpxfilm/cli.py
-msgid "label lakes and towns in the background of the map"
-msgstr "podpisz na mapie jeziora i miejscowości w tle"
-
-#: gpxfilm/cli.py
-msgid "when no title is given, take the name of the town and region from the map"
-msgstr "gdy nie podano tytułu, weź nazwę miejscowości i regionu z mapy"
-
-#: gpxfilm/cli.py
-msgid "save a description of the film: labeled places, matched photos, expected length"
-msgstr "zapisz opis filmu: podpisane miejsca, dopasowane zdjęcia, przewidywaną długość"
-
-#: gpxfilm/cli.py
-msgid "also save the last frame as PNG"
-msgstr "zapisz dodatkowo ostatnią klatkę jako PNG"
-
-#: gpxfilm/cli.py
-msgid "save only the last frame, no film"
-msgstr "zapisz tylko ostatnią klatkę, bez filmu"
-
-#: gpxfilm/cli.py
-msgid "do not download OpenStreetMap data"
-msgstr "nie pobieraj danych OpenStreetMap"
-
-#: gpxfilm/cli.py
-msgid "draw only the track or route with this number when the file has several (the number from the list the program prints)"
-msgstr "narysuj tylko ślad albo trasę o tym numerze, gdy w pliku jest ich kilka (numer z listy, którą program wypisuje)"
-
-#: gpxfilm/cli.py
-msgid "use the times from the GPX file even if they look fake (e.g. a planned route with times from 1970 or a ride faster than 400 km/h)"
-msgstr "użyj godzin z pliku GPX, nawet jeśli wyglądają na udawane (np. trasa zaplanowana z godzinami od 1970 roku albo przejazd szybszy niż 400 km/h)"
-
-#: gpxfilm/cli.py
-msgid "encoding quality (lower = better, larger file)"
-msgstr "jakość kodowania (mniej = lepiej, większy plik)"
-
-#: gpxfilm/cli.py
-msgid "force an ffmpeg encoder, e.g. libx264"
-msgstr "wymuś koder ffmpeg, np. libx264"
-
-#: gpxfilm/cli.py
-msgid "codec of the film: h264 (plays everywhere, the default) or hevc (a smaller file, for newer devices)"
-msgstr "kodek filmu: h264 (odtwarza się wszędzie, domyślny) albo hevc (mniejszy plik, dla nowszych urządzeń)"
-
-#: gpxfilm/cli.py
-msgid "The settings file {file} uses old names. They work, but replace them with the new ones:\n{changes}\nThis notice appears again only after the file changes."
-msgstr "Plik ustawień {file} używa starych nazw. Działają, ale zamień je na nowe:\n{changes}\nTa informacja pojawi się znowu dopiero po zmianie pliku."
-
-#: gpxfilm/cli.py
-msgid "Unknown settings in {file}: {names}"
-msgstr "Nieznane ustawienia w {file}: {names}"
-
-#: gpxfilm/cli.py
-msgid "The settings file needs Python 3.11 or newer – skipping it."
-msgstr "Plik ustawień wymaga Pythona 3.11 lub nowszego – pomijam go."
-
-#: gpxfilm/cli.py
-msgid "--distance must be a number greater than zero (in km, at most 100000)"
-msgstr "--distance musi być liczbą większą od zera (w km, najwyżej 100000)"
-
-#: gpxfilm/cli.py
-msgid "--ascent must be a non-negative number (in m, at most 1000000)"
-msgstr "--ascent musi być liczbą nieujemną (w m, najwyżej 1000000)"
-
-#: gpxfilm/cli.py
-msgid "--intro-peaks must be a non-negative number"
-msgstr "--intro-peaks musi być liczbą nieujemną"
-
-#: gpxfilm/cli.py
-msgid "--intro-places must be a non-negative number"
-msgstr "--intro-places musi być liczbą nieujemną"
-
-#: gpxfilm/cli.py
-msgid "--intro-radius must be a number greater than zero (in km, at most 100)"
-msgstr "--intro-radius musi być liczbą większą od zera (w km, najwyżej 100)"
-
-#: gpxfilm/cli.py
-msgid "--intro-label-duration must be a number from 0.5 to 20 (in seconds)"
-msgstr "--intro-label-duration musi być liczbą od 0.5 do 20 (w sekundach)"
-
-#: gpxfilm/cli.py
-msgid "--label-size must be a number from 0.7 to 2.0"
-msgstr "--label-size musi być liczbą od 0.7 do 2.0"
-
-#: gpxfilm/cli.py
-msgid "give a GPX file or run with the --gui option"
-msgstr "podaj plik GPX albo uruchom z opcją --gui"
-
-#: gpxfilm/cli.py
-msgid "The frame must have a 16:9 aspect ratio."
-msgstr "Kadr musi mieć proporcje 16:9."
-
-#: gpxfilm/cli.py
-msgid "Unknown map background. Choose terrain, topo, aerial, satellite or a tile address with {z}, {x} and {y}."
-msgstr "Nieznany podkład. Do wyboru: terrain, topo, aerial, satellite albo adres kafli zawierający {z}, {x} i {y}."
-
-#: gpxfilm/cli.py
-msgid "label line not understood: {line}"
-msgstr "nie rozumiem wiersza podpisów: {line}"
-
-#: gpxfilm/cli.py
-msgid "No open aerial photos are known for this country ({country}) – using Sentinel-2 satellite imagery."
-msgstr "Nie znam otwartej ortofotomapy dla tego kraju ({country}) – biorę zdjęcia satelitarne Sentinel-2."
-
-#: gpxfilm/cli.py
-msgid "it could not be determined"
-msgstr "nie udało się go ustalić"
-
-#: gpxfilm/cli.py
-msgid "Map: user-supplied background. Terrain: Mapterhorn"
-msgstr "Mapa: podkład użytkownika. Teren: Mapterhorn"
-
-#: gpxfilm/cli.py
-msgid "Sun halfway along the route: azimuth {azimuth}°, altitude {altitude}°"
-msgstr "Słońce w połowie trasy: azymut {azimuth}°, wysokość {altitude}°"
-
-#: gpxfilm/cli.py
-msgid "Could not get the place name: {error}"
-msgstr "Nie udało się pobrać nazwy miejsca: {error}"
-
-#: gpxfilm/cli.py
-msgid "Drawing the background…"
-msgstr "Rysuję tło…"
-
-#: gpxfilm/cli.py
-msgid "Saved images for slides: {folder} ({n} file)"
-msgid_plural "Saved images for slides: {folder} ({n} files)"
-msgstr[0] "Zapisano kadry na slajdy: {folder} ({n} plik)"
-msgstr[1] "Zapisano kadry na slajdy: {folder} ({n} pliki)"
-msgstr[2] "Zapisano kadry na slajdy: {folder} ({n} plików)"
-
-#: gpxfilm/cli.py
-msgid "Intro: could not plan the camera flight ({error}) – the film length in the report is approximate."
-msgstr "Intro: nie udało się zaplanować przelotu ({error}) – czas filmu w raporcie jest przybliżony."
-
-#: gpxfilm/cli.py
-msgid "Saved the frame: {file}"
-msgstr "Zapisano kadr: {file}"
-
-#: gpxfilm/cli.py
-msgctxt "slide file name"
-msgid "map"
-msgstr "mapa"
-
-#: gpxfilm/cli.py
-msgctxt "slide file name"
-msgid "finish"
-msgstr "meta"
-
-#: gpxfilm/compose.py
-msgid "No data to color the route by ({mode}) – keeping one color."
-msgstr "Brak danych do kolorowania trasy ({mode}) – zostaje jeden kolor."
-
-#: gpxfilm/compose.py
-msgid "Could not prepare the minimap: {error}"
-msgstr "Nie udało się przygotować minimapy: {error}"
-
-#: gpxfilm/compose.py
-msgid "skipping {name}: neither the time nor the position of the photo matches the route"
-msgstr "pomijam {name}: godzina ani pozycja zdjęcia nie pasują do trasy"
-
-#: gpxfilm/compose.py
-msgid "Photos on the route: {n} of {total}"
-msgstr "Zdjęcia na trasie: {n} z {total}"
-
-#: gpxfilm/terrain.py
-msgid "Could not download the terrain model for the elevation profile – keeping the elevation from the file."
-msgstr "Nie udało się pobrać modelu terenu do profilu wysokości – zostaje wysokość z pliku."
-
-#: gpxfilm/terrain.py
-msgid "Could not download the terrain model for the elevation profile – using the elevation from the frame's map."
-msgstr "Nie udało się pobrać modelu terenu do profilu wysokości – wysokość z mapy kadru."
-
-#: gpxfilm/terrain.py
-msgid "The elevation in the file is very noisy (total ascent {ascent} m, {model} m by the terrain model) – taking it from the terrain model."
-msgstr "Wysokość z pliku mocno szumi (suma podejść {ascent} m, według modelu terenu {model} m) – biorę ją z modelu terenu."
-
-#: gpxfilm/terrain.py
-msgid "Terrain model: {n} tile, zoom {zoom}"
-msgid_plural "Terrain model: {n} tiles, zoom {zoom}"
-msgstr[0] "Model terenu: {n} kafel, poziom {zoom}"
-msgstr[1] "Model terenu: {n} kafle, poziom {zoom}"
-msgstr[2] "Model terenu: {n} kafli, poziom {zoom}"
-
-#: gpxfilm/terrain.py
-msgid "Aerial photos do not cover this place – using Sentinel-2 satellite imagery."
-msgstr "Zdjęcia lotnicze nie obejmują tego miejsca – biorę satelitarne Sentinel-2."
-
-#: gpxfilm/terrain.py
-msgid "Aerial photos: {error} – using Sentinel-2 satellite imagery for the whole frame."
-msgstr "Zdjęcia lotnicze: {error} – biorę dla całego kadru zdjęcia satelitarne Sentinel-2."
-
-#: gpxfilm/terrain.py
-msgid "Map background: {error}."
-msgstr "Podkład mapy: {error}."
-
-#: gpxfilm/terrain.py
-msgid "Could not download the map background – keeping the terrain map."
-msgstr "Podkładu nie udało się pobrać – zostaje mapa terenu."
-
-#: gpxfilm/film.py
-msgid "level {level}/{total}"
-msgstr "poziom {level}/{total}"
-
-#: gpxfilm/film.py
-msgid "level {level}/{total}: country view ({country})"
-msgstr "poziom {level}/{total}: widok kraju ({country})"
-
-#: gpxfilm/film.py
-msgid "level {level}/{total}: country view"
-msgstr "poziom {level}/{total}: widok kraju"
-
-#: gpxfilm/film.py
-msgid "Place in the intro: the most important one within {radius} km of the start"
-msgid_plural "Places in the intro: the {n} most important within {radius} km of the start"
-msgstr[0] "Miejscowość w intrze: najważniejsza w promieniu {radius} km od startu"
-msgstr[1] "Miejscowości w intrze: {n} najważniejsze w promieniu {radius} km od startu"
-msgstr[2] "Miejscowości w intrze: {n} najważniejszych w promieniu {radius} km od startu"
-
-#: gpxfilm/film.py
-msgid "Peak in the intro: the highest one within {radius} km of the start"
-msgid_plural "Peaks in the intro: the {n} highest within {radius} km of the start"
-msgstr[0] "Szczyt w intrze: najwyższy w promieniu {radius} km od startu"
-msgstr[1] "Szczyty w intrze: {n} najwyższe w promieniu {radius} km od startu"
-msgstr[2] "Szczyty w intrze: {n} najwyższych w promieniu {radius} km od startu"
-
-#: gpxfilm/film.py
-msgid "Warning: ffmpeg has no libx264, encoding with {encoder}."
-msgstr "Uwaga: ffmpeg nie ma libx264, koduję przez {encoder}."
-
-#: gpxfilm/settings.py
-msgid "The encoder {encoder} does not make {codec} films: leave out --codec or --encoder, or make them agree."
-msgstr "Koder {encoder} nie tworzy filmów {codec}: pomiń --codec albo --encoder, albo uzgodnij je ze sobą."
-
-#: gpxfilm/film.py
-msgid "This ffmpeg has no {codec} encoder ({encoders}). It has one for {other}: use --codec {option}."
-msgstr "Ten ffmpeg nie ma kodera {codec} ({encoders}). Ma koder {other}: użyj --codec {option}."
-
-#: gpxfilm/film.py
-msgid "This ffmpeg has no {codec} encoder ({encoders})."
-msgstr "Ten ffmpeg nie ma kodera {codec} ({encoders})."
-
-#: gpxfilm/film.py
-msgid "ffmpeg was not found (Fedora: sudo dnf install ffmpeg, macOS: brew install ffmpeg)."
-msgstr "Nie znaleziono programu ffmpeg (Fedora: sudo dnf install ffmpeg, macOS: brew install ffmpeg)."
-
-#: gpxfilm/film.py
-msgid "The route takes up too much of its country – skipping the camera flight."
-msgstr "Trasa zajmuje zbyt dużą część kraju – pomijam dojazd kamery."
-
-#: gpxfilm/film.py
-msgid "Preparing the camera flight from the country view…"
-msgstr "Przygotowuję dojazd kamery od widoku kraju…"
-
-#: gpxfilm/film.py
-msgid "Encoding {n} frame {size} at {fps} fps → {file}"
-msgid_plural "Encoding {n} frames {size} at {fps} fps → {file}"
-msgstr[0] "Koduję {n} klatkę {size} przy {fps} kl./s → {file}"
-msgstr[1] "Koduję {n} klatki {size} przy {fps} kl./s → {file}"
-msgstr[2] "Koduję {n} klatek {size} przy {fps} kl./s → {file}"
-
-#: gpxfilm/film.py
-msgid "Saving the selected frames of {n} in {folder}"
-msgstr "Zapisuję wybrane klatki z {n} w {folder}"
-
-#: gpxfilm/film.py
-msgid "could not open {file}: {error}"
-msgstr "nie udało się otworzyć {file}: {error}"
-
-#: gpxfilm/film.py
-msgid "ffmpeg stopped encoding – see the message above."
-msgstr "ffmpeg przerwał kodowanie – sprawdź komunikat powyżej."
-
-#: gpxfilm/film.py
-msgid "Done: frames in {folder} ({seconds} s)"
-msgstr "Gotowe: klatki w {folder} ({seconds} s)"
-
-#: gpxfilm/film.py
-msgid "ffmpeg ended with an error."
-msgstr "ffmpeg zakończył się błędem."
-
-#: gpxfilm/film.py
-msgid "Done: {file} ({size} MB, {seconds} s)"
-msgstr "Gotowe: {file} ({size} MB, {seconds} s)"
-
-#: gpxfilm/geo.py
-msgid "Cannot read the file {path}: {error}."
-msgstr "Nie mogę odczytać pliku {path}: {error}."
-
-#: gpxfilm/geo.py
-msgid "The file {file} is a damaged gzip archive."
-msgstr "Plik {file} jest uszkodzonym archiwum gzip."
-
-#: gpxfilm/geo.py
-msgid "The file {file} is a ZIP archive (for example an export from Garmin Connect or a KMZ file). Unpack it and choose the .gpx file."
-msgstr "Plik {file} to archiwum ZIP (np. eksport z Garmin Connect albo plik KMZ). Rozpakuj je i wybierz plik .gpx."
-
-#: gpxfilm/geo.py
-msgid "The file {file} is a FIT file straight from a watch or bike computer. The program reads only GPX: export the activity as GPX (Garmin Connect, Strava and watch apps have this option)."
-msgstr "Plik {file} to plik FIT prosto z zegarka lub licznika. Program czyta tylko GPX: wyeksportuj aktywność jako GPX (Garmin Connect, Strava i aplikacje zegarków mają taką opcję)."
-
-#: gpxfilm/geo.py
-msgid "The file {file} is empty."
-msgstr "Plik {file} jest pusty."
-
-#: gpxfilm/geo.py
-msgid "The file {file} is not a valid GPX file: the XML is damaged or incomplete ({error})."
-msgstr "Plik {file} nie jest poprawnym plikiem GPX: XML jest uszkodzony albo niepełny ({error})."
-
-#: gpxfilm/geo.py
-msgid "The file {file} uses a character encoding the program cannot read ({encoding})."
-msgstr "Plik {file} ma kodowanie znaków, którego nie umiem odczytać ({encoding})."
-
-#: gpxfilm/geo.py
-msgid "The file {file} is not a valid GPX file: the XML is damaged or incomplete (it ends in the middle of a character)."
-msgstr "Plik {file} nie jest poprawnym plikiem GPX: XML jest uszkodzony albo niepełny (urywa się w połowie znaku)."
-
-#: gpxfilm/geo.py
-msgid "The file {file} is not a valid GPX file: its characters do not match the encoding {encoding}."
-msgstr "Plik {file} nie jest poprawnym plikiem GPX: jego znaki nie pasują do kodowania {encoding}."
-
-#: gpxfilm/geo.py
-msgid "The file {file} is a TCX file, not GPX. Export the activity as GPX (Garmin Connect, Polar Flow and COROS offer it next to TCX)."
-msgstr "Plik {file} to plik TCX, a nie GPX. Wyeksportuj aktywność jako GPX (Garmin Connect, Polar Flow i COROS mają taką opcję obok TCX)."
-
-#: gpxfilm/geo.py
-msgid "The file {file} is a KML file (for example from Google Earth), not GPX. Save or convert the route as GPX."
-msgstr "Plik {file} to plik KML (np. z Google Earth), a nie GPX. Zapisz albo przekonwertuj trasę do GPX."
-
-#: gpxfilm/geo.py
-msgid "The file {file} is not a GPX file (its root XML element is <{element}>)."
-msgstr "Plik {file} nie jest plikiem GPX (główny element XML to <{element}>)."
-
-#: gpxfilm/geo.py
-msgid "start in {year}"
-msgstr "start w {year} roku"
-
-#: gpxfilm/geo.py
-msgid "a gap of {days} days between points"
-msgstr "przerwa {days} dni między punktami"
-
-#: gpxfilm/geo.py
-msgid "{speed} km/h on average between points"
-msgstr "między punktami średnio {speed} km/h"
-
-#: gpxfilm/geo.py
-msgctxt "thousands separator"
-msgid ","
-msgstr " "
-
-#: gpxfilm/geo.py
-msgid "Only {share}% of the points have a time – drawing the track without times."
-msgstr "Godzinę ma tylko {share}% punktów – rysuję ślad bez godzin."
-
-#: gpxfilm/geo.py
-msgid "The times in the file look made up ({reason}) – drawing the track as a route without times. If they are real, use --keep-times."
-msgstr "Godziny w pliku wyglądają na udawane ({reason}) – rysuję ślad jak trasę bez godzin. Jeśli są prawdziwe, użyj opcji --keep-times."
-
-#: gpxfilm/geo.py
-msgid "Skipped points without a time or with a wrong time: {count}."
-msgstr "Pominięte punkty bez godziny albo z błędną godziną: {count}."
-
-#: gpxfilm/geo.py
-msgid "{height} m everywhere"
-msgstr "wszędzie {height} m"
-
-#: gpxfilm/geo.py
-msgid "only {share}% of the points have an elevation"
-msgstr "tylko {share}% punktów ma wysokość"
-
-#: gpxfilm/geo.py
-msgid "a gap in the elevation over {length} m of the track"
-msgstr "luka w wysokości na {length} m śladu"
-
-#: gpxfilm/geo.py
-msgid "there is {n} track"
-msgid_plural "there are {n} tracks"
-msgstr[0] "jest {n} ślad"
-msgstr[1] "są {n} ślady"
-msgstr[2] "jest {n} śladów"
-
-#: gpxfilm/geo.py
-msgid "there is {n} route"
-msgid_plural "there are {n} routes"
-msgstr[0] "jest {n} trasa"
-msgstr[1] "są {n} trasy"
-msgstr[2] "jest {n} tras"
-
-#: gpxfilm/geo.py
-msgid "{year}-{month}-{day}"
-msgstr "{day}.{month}.{year}"
-
-#: gpxfilm/geo.py
-msgid "unnamed"
-msgstr "bez nazwy"
-
-#: gpxfilm/geo.py
-msgid "In the file {count}:"
-msgstr "W pliku {count}:"
-
-#: gpxfilm/geo.py
-msgid "track {number}"
-msgstr "ślad {number}"
-
-#: gpxfilm/geo.py
-msgid "route {number}"
-msgstr "trasa {number}"
-
-#: gpxfilm/geo.py
-msgid "tracks {first}–{last}"
-msgstr "ślady {first}–{last}"
-
-#: gpxfilm/geo.py
-msgid "routes {first}–{last}"
-msgstr "trasy {first}–{last}"
-
-#: gpxfilm/geo.py
-msgid "There is no number {number}: {count} in the file."
-msgstr "Nie ma numeru {number}: w pliku {count}."
-
-#: gpxfilm/geo.py
-msgid "Drawing track {number}."
-msgstr "Rysuję ślad {number}."
-
-#: gpxfilm/geo.py
-msgid "Drawing route {number}."
-msgstr "Rysuję trasę {number}."
-
-#: gpxfilm/geo.py
-msgid "Each track starts where the previous one ends – joining them into one. Choose one of them with --track N."
-msgstr "Kolejne zaczynają się tam, gdzie kończą się poprzednie – łączę je w jeden przebieg. Jeden z nich wybierzesz opcją --track NR."
-
-#: gpxfilm/geo.py
-msgid "Each route starts where the previous one ends – joining them into one. Choose one of them with --track N."
-msgstr "Kolejne zaczynają się tam, gdzie kończą się poprzednie – łączę je w jeden przebieg. Jedną z nich wybierzesz opcją --track NR."
-
-#: gpxfilm/geo.py
-msgid "They do not touch – drawing the longest stretch: {part}. Choose another number with --track N."
-msgstr "Nie stykają się – rysuję najdłuższy przebieg: {part}. Inny numer wybierzesz opcją --track NR."
-
-#: gpxfilm/geo.py
-msgid "Not all of them touch – drawing the longest stretch: {part}. Choose another number with --track N."
-msgstr "Nie wszystkie się stykają – rysuję najdłuższy przebieg: {part}. Inny numer wybierzesz opcją --track NR."
-
-#: gpxfilm/geo.py
-msgid "Skipped points with wrong or missing coordinates: {count}."
-msgstr "Pominięte punkty z błędnymi albo brakującymi współrzędnymi: {count}."
-
-#: gpxfilm/geo.py
-msgid "Skipped points off the map (beyond {latitude}° north or south): {count}."
-msgstr "Pominięte punkty poza mapą (bliżej bieguna niż {latitude}° szerokości): {count}."
-
-#: gpxfilm/geo.py
-msgid "The track lies beyond {latitude}° north or south – the map does not reach that far."
-msgstr "Ślad leży bliżej bieguna niż {latitude}° szerokości – mapa nie sięga tak daleko."
-
-#: gpxfilm/geo.py
-msgid "No point of the track has valid coordinates – probably a workout without GPS (for example on a treadmill or indoors)."
-msgstr "Żaden punkt śladu nie ma poprawnych współrzędnych – to pewnie trening bez GPS (np. na bieżni albo w hali)."
-
-#: gpxfilm/geo.py
-msgid "The track in the file has no GPS points – probably a workout without GPS (for example on a treadmill or indoors)."
-msgstr "Ślad w pliku nie ma żadnego punktu GPS – to pewnie trening bez GPS (np. na bieżni albo w hali)."
-
-#: gpxfilm/geo.py
-msgid "The file has only single points (wpt), no track or route."
-msgstr "W pliku są tylko pojedyncze punkty (wpt), bez śladu ani trasy."
-
-#: gpxfilm/geo.py
-msgid "The GPX file has no track (trkpt) or route (rtept)."
-msgstr "W pliku GPX nie ma śladu (trkpt) ani trasy (rtept)."
-
-#: gpxfilm/geo.py
-msgid "Skipped position spikes (points far off the track): {count}."
-msgstr "Pominięte odskoki pozycji (punkty daleko od śladu): {count}."
-
-#: gpxfilm/geo.py
-msgid "The file has only one track point – too few to draw a route."
-msgstr "W pliku jest tylko jeden punkt śladu – za mało, żeby narysować trasę."
-
-#: gpxfilm/geo.py
-msgid "All track points lie in one place – there is no route to draw."
-msgstr "Wszystkie punkty śladu leżą w jednym miejscu – nie ma trasy do narysowania."
-
-#: gpxfilm/geo.py
-msgid "The times in the file do not move forward – drawing the track without them."
-msgstr "Godziny w pliku nie idą do przodu – rysuję ślad bez nich."
-
-#: gpxfilm/geo.py
-msgid "There is no movement on the track – the whole recording is one stop, there is no route to draw."
-msgstr "Na śladzie nie ma ruchu – całe nagranie to jeden postój, nie ma trasy do narysowania."
-
-#: gpxfilm/geo.py
-msgid "The elevation in the file is not usable for the profile ({reason}) – taking it from the terrain model for the whole track."
-msgstr "Wysokość z pliku nie nadaje się do profilu ({reason}) – biorę ją dla całego śladu z modelu terenu."
-
-#: gpxfilm/geo.py
-msgid "The heart rate reading covers less than 20% of the route – leaving it out."
-msgstr "Pomiar tętna obejmuje mniej niż 20% trasy – pomijam go."
-
-#: gpxfilm/osm.py
-msgid "OpenStreetMap: downloading data ({server})"
-msgstr "OpenStreetMap: pobieram dane ({server})"
-
-#: gpxfilm/osm.py
-msgid "failed: {error}"
-msgstr "nie udało się: {error}"
-
-#: gpxfilm/osm.py
-msgid "the server sent an error page instead of data"
-msgstr "serwer przysłał stronę z opisem błędu zamiast danych"
-
-#: gpxfilm/osm.py
-msgid "No OpenStreetMap data – the film will have no trails, lakes or place labels."
-msgstr "Brak danych OpenStreetMap – film powstanie bez szlaków, jezior i podpisów miejsc."
-
-#: gpxfilm/osm.py
-msgid "OpenStreetMap: downloading the peaks nearby ({server})"
-msgstr "OpenStreetMap: pobieram szczyty okolicy ({server})"
-
-#: gpxfilm/osm.py
-msgid "OpenStreetMap: downloading the places nearby ({server})"
-msgstr "OpenStreetMap: pobieram miejscowości okolicy ({server})"
-
-#: gpxfilm/sources.py
-msgid "Imagery: Sentinel-2 cloudless, s2maps.eu, EOX (Copernicus Sentinel data 2016–2017)"
-msgstr "Zdjęcia: Sentinel-2 cloudless, s2maps.eu, EOX (dane Copernicus Sentinel 2016–2017)"
-
-#: gpxfilm/sources.py
-msgid "Terrain: Mapterhorn"
-msgstr "Teren: Mapterhorn"
-
-#: gpxfilm/sources.py
-msgid "Map: © OpenStreetMap, SRTM"
-msgstr "Mapa: © OpenStreetMap, SRTM"
-
-#: gpxfilm/sources.py
-msgid "style © OpenTopoMap (CC-BY-SA)"
-msgstr "styl © OpenTopoMap (CC-BY-SA)"
-
-#: gpxfilm/sources.py
-msgid "Imagery: Sentinel-2 cloudless, s2maps.eu, EOX (Copernicus Sentinel data 2016–2017). Terrain: Mapterhorn. Trails: © OpenStreetMap"
-msgstr "Zdjęcia: Sentinel-2 cloudless, s2maps.eu, EOX (dane Copernicus Sentinel 2016–2017). Teren: Mapterhorn. Szlaki: © OpenStreetMap"
-
-#: gpxfilm/sources.py
-msgid "Orthophotomap: Główny Urząd Geodezji i Kartografii, geoportal.gov.pl"
-msgstr "Ortofotomapa: Główny Urząd Geodezji i Kartografii, geoportal.gov.pl"
-
-#: gpxfilm/sources.py
-msgid "working"
-msgstr "działa"
-
-#: gpxfilm/sources.py
-msgid "answers with an empty image"
-msgstr "odpowiada pustym obrazem"
-
-#: gpxfilm/sources.py
-msgid "not working ({error})"
-msgstr "nie działa ({error})"
-
-#: gpxfilm/sources.py
-msgid "OK"
-msgstr "OK"
-
-#: gpxfilm/sources.py
-msgid "FAIL"
-msgstr "BRAK"
-
-#: gpxfilm/sources.py
-msgid "Sources: {total}, working: {working}, not working: {failing}. Where a source does not work, the program takes the next one or satellite imagery."
-msgstr "Źródeł: {total}, działa: {working}, nie działa: {failing}. Tam, gdzie źródło nie działa, program bierze następne albo zdjęcia satelitarne."
-
-#: gpxfilm/tiles.py
-msgid "the server did not return {missing} of {total} tile even after retries ({source})"
-msgid_plural "the server did not return {missing} of {total} tiles even after retries ({source})"
-msgstr[0] "serwer nie oddał {missing} z {total} kafla mimo ponawiania ({source})"
-msgstr[1] "serwer nie oddał {missing} z {total} kafli mimo ponawiania ({source})"
-msgstr[2] "serwer nie oddał {missing} z {total} kafli mimo ponawiania ({source})"
-
-#: gpxfilm/tiles.py
-msgid "the server did not return {missing} of {total} tile even after retries"
-msgid_plural "the server did not return {missing} of {total} tiles even after retries"
-msgstr[0] "serwer nie oddał {missing} z {total} kafla mimo ponawiania"
-msgstr[1] "serwer nie oddał {missing} z {total} kafli mimo ponawiania"
-msgstr[2] "serwer nie oddał {missing} z {total} kafli mimo ponawiania"
-
-#: gpxfilm/tiles.py
-msgid "the server does not answer or returns errors ({source})"
-msgstr "serwer nie odpowiada albo zwraca błędy ({source})"
-
-#: gpxfilm/tiles.py
-msgid "the server does not answer or returns errors"
-msgstr "serwer nie odpowiada albo zwraca błędy"
-
-#: gpxfilm/tiles.py
-msgid "Map background: {n} tile, zoom {zoom}"
-msgid_plural "Map background: {n} tiles, zoom {zoom}"
-msgstr[0] "Podkład mapy: {n} kafel, poziom {zoom}"
-msgstr[1] "Podkład mapy: {n} kafle, poziom {zoom}"
-msgstr[2] "Podkład mapy: {n} kafli, poziom {zoom}"
-
-#: gpxfilm/tiles.py
-msgid "Map background: {error} – using the next source ({source})."
-msgstr "Podkład mapy: {error} – biorę następne źródło ({source})."
-
-#: gpxfilm/tiles.py
-msgid "Map background: {error} – another source fills the gaps."
-msgstr "Podkład mapy: {error} – luki wypełnia inne źródło."
-
-#: gpxfilm/webgui.py
-msgid "GPX track"
-msgstr "Ślad GPX"
-
-#: gpxfilm/webgui.py
-msgid "choose or drop a file on the window"
-msgstr "wybierz albo upuść plik na okno"
-
-#: gpxfilm/webgui.py
-msgid "Choose…"
-msgstr "Wybierz…"
-
-#: gpxfilm/webgui.py
-msgid "Track number when the file has several (empty = the program chooses)"
-msgstr "Numer śladu, gdy w pliku jest ich kilka (pusty = program wybierze sam)"
-
-#: gpxfilm/webgui.py
-msgid "times from the file, even when they look fake"
-msgstr "godziny z pliku, nawet gdy wyglądają na udawane"
-
-#: gpxfilm/webgui.py
-msgid "Distance from the watch, km (empty = from the file)"
-msgstr "Dystans z zegarka, km (pusty = z pliku)"
-
-#: gpxfilm/webgui.py
-msgid "Ascent from the watch, m (empty = from the file)"
-msgstr "Podejścia z zegarka, m (pusty = z pliku)"
-
-#: gpxfilm/webgui.py
-msgid "Title (each line on its own; empty = name from the track)"
-msgstr "Tytuł (każdy wiersz osobno; pusty = nazwa ze śladu)"
-
-#: gpxfilm/webgui.py
-msgid "Subtitle (empty = date from the track)"
-msgstr "Podtytuł (pusty = data ze śladu)"
-
-#: gpxfilm/webgui.py
-msgid "title from the place name"
-msgstr "tytuł z nazwy miejsca"
-
-#: gpxfilm/webgui.py
-msgid "Map"
-msgstr "Mapa"
-
-#: gpxfilm/webgui.py
-msgid "Map background"
-msgstr "Podkład"
-
-#: gpxfilm/webgui.py
-msgid "terrain"
-msgstr "teren"
-
-#: gpxfilm/webgui.py
-msgid "topographic"
-msgstr "topograficzna"
-
-#: gpxfilm/webgui.py
-msgid "aerial photos"
-msgstr "zdjęcia lotnicze"
-
-#: gpxfilm/webgui.py
-msgid "satellite"
-msgstr "satelita"
-
-#: gpxfilm/webgui.py
-msgid "custom address"
-msgstr "własny adres"
-
-#: gpxfilm/webgui.py
-msgid "Color style"
-msgstr "Styl barw"
-
-#: gpxfilm/webgui.py
-msgid "natural"
-msgstr "naturalny"
-
-#: gpxfilm/webgui.py
-msgid "night"
-msgstr "nocny"
-
-#: gpxfilm/webgui.py
-msgid "light"
-msgstr "jasny"
-
-#: gpxfilm/webgui.py
-msgid "gray"
-msgstr "szary"
-
-#: gpxfilm/webgui.py
-msgid "Route"
-msgstr "Trasa"
-
-#: gpxfilm/webgui.py
-msgid "Tile address with {z}/{x}/{y} or WMS with {bbox}"
-msgstr "Adres kafli z {z}/{x}/{y} albo WMS z {bbox}"
-
-#: gpxfilm/webgui.py
-msgid "Route color by data"
-msgstr "Kolor trasy według danych"
-
-#: gpxfilm/webgui.py
-msgid "one color"
-msgstr "jeden kolor"
-
-#: gpxfilm/webgui.py
-msgid "light as from the sun"
-msgstr "światło jak ze słońca"
-
-#: gpxfilm/webgui.py
-msgid "country minimap"
-msgstr "minimapa kraju"
-
-#: gpxfilm/webgui.py
-msgid "names in the background"
-msgstr "nazwy w tle"
-
-#: gpxfilm/webgui.py
-msgid "kilometer markers"
-msgstr "znaczniki kilometrów"
-
-#: gpxfilm/webgui.py
-msgid "live counters"
-msgstr "liczniki na żywo"
-
-#: gpxfilm/webgui.py
-msgid "no heart rate"
-msgstr "bez tętna"
-
-#: gpxfilm/webgui.py
-msgid "Size"
-msgstr "Rozmiar"
-
-#: gpxfilm/webgui.py
-msgid "Frames/s"
-msgstr "Klatki/s"
-
-#: gpxfilm/webgui.py
-msgid "Route, s"
-msgstr "Trasa, s"
-
-#: gpxfilm/webgui.py
-msgid "intro: camera flight from the country view"
-msgstr "intro: najazd z widoku kraju"
-
-#: gpxfilm/webgui.py
-msgid "outro: summary card"
-msgstr "outro: plansza końcowa"
-
-#: gpxfilm/webgui.py
-msgid "Flight time, s"
-msgstr "Czas najazdu, s"
-
-#: gpxfilm/webgui.py
-msgid "Summary card, s"
-msgstr "Czas planszy, s"
-
-#: gpxfilm/webgui.py
-msgid "Stops from, min"
-msgstr "Postoje od, min"
-
-#: gpxfilm/webgui.py
-msgid "How long places and peaks stay, s"
-msgstr "Jak długo widać miejscowości i szczyty, s"
-
-#: gpxfilm/webgui.py
-msgid "default about 1 s"
-msgstr "domyślnie ok. 1 s"
-
-#: gpxfilm/webgui.py
-msgid "Time from the last label coming in until they start to fade, the same for the places and peaks of the region and for the peaks along the route."
-msgstr "Czas od pojawienia się ostatniego podpisu do początku gaśnięcia, taki sam dla miejscowości i szczytów okolicy oraz dla szczytów przy trasie."
-
-#: gpxfilm/webgui.py
-msgid "Peaks in the intro"
-msgstr "Szczytów w intrze"
-
-#: gpxfilm/webgui.py
-msgid "Places in the intro"
-msgstr "Miejscowości w intrze"
-
-#: gpxfilm/webgui.py
-msgid "Intro radius, km"
-msgstr "Promień intra, km"
-
-#: gpxfilm/webgui.py
-msgid "Radius around the start within which the intro looks for the highest peaks and the main places"
-msgstr "Promień od startu, w którym intro szuka najwyższych szczytów i najważniejszych miejscowości"
-
-#: gpxfilm/webgui.py
-msgid "Music (sound file)"
-msgstr "Muzyka (plik dźwiękowy)"
-
-#: gpxfilm/webgui.py
-msgid "empty = no sound"
-msgstr "pusty = bez dźwięku"
-
-#: gpxfilm/webgui.py
-msgid "Photos on the route"
-msgstr "Zdjęcia na trasie"
-
-#: gpxfilm/webgui.py
-msgid "Folder with photos"
-msgstr "Katalog ze zdjęciami"
-
-#: gpxfilm/webgui.py
-msgid "empty = no photos"
-msgstr "pusty = bez zdjęć"
-
-#: gpxfilm/webgui.py
-msgid "Photo time, s"
-msgstr "Czas zdjęcia, s"
-
-#: gpxfilm/webgui.py
-msgid "At most (0 = all)"
-msgstr "Najwyżej (0 = wszystkie)"
-
-#: gpxfilm/webgui.py
-msgid "Clock correction, s"
-msgstr "Poprawka zegara, s"
-
-#: gpxfilm/webgui.py
-msgid "Labels"
-msgstr "Podpisy"
-
-#: gpxfilm/webgui.py
-msgid "Places along the route"
-msgstr "Miejsc przy trasie"
-
-#: gpxfilm/webgui.py
-msgid "Peaks"
-msgstr "Szczytów"
-
-#: gpxfilm/webgui.py
-msgid "Language of the film texts"
-msgstr "Język napisów"
-
-#: gpxfilm/webgui.py
-msgid "Polish"
-msgstr "polski"
-
-#: gpxfilm/webgui.py
-msgid "English"
-msgstr "angielski"
-
-#: gpxfilm/webgui.py
-msgid "Language of the map names"
-msgstr "Język nazw z mapy"
-
-#: gpxfilm/webgui.py
-msgid "e.g. it"
-msgstr "np. it"
-
-#: gpxfilm/webgui.py
-msgid "Time zone"
-msgstr "Strefa czasowa"
-
-#: gpxfilm/webgui.py
-msgid "e.g. Europe/Rome"
-msgstr "np. Europe/Rome"
-
-#: gpxfilm/webgui.py
-msgid "Labels on the map"
-msgstr "Napisy na mapie"
-
-#: gpxfilm/webgui.py
-msgid "plain"
-msgstr "zwykłe"
-
-#: gpxfilm/webgui.py
-msgid "strong"
-msgstr "mocne"
-
-#: gpxfilm/webgui.py
-msgid "on badges"
-msgstr "na plakietkach"
-
-#: gpxfilm/webgui.py
-msgid "Label size"
-msgstr "Wielkość napisów"
-
-#: gpxfilm/webgui.py
-msgid "File with your own labels"
-msgstr "Plik z własnymi podpisami"
-
-#: gpxfilm/webgui.py
-msgid "lines: 3.2 km Name or 12:39 Name"
-msgstr "wiersze: 3,2 km Nazwa albo 12:39 Nazwa"
-
-#: gpxfilm/webgui.py
-msgid "Skip places (part of the name, one per line)"
-msgstr "Pomiń miejsca (fragment nazwy, po jednym w wierszu)"
-
-#: gpxfilm/webgui.py
-msgid "Rename (old=new, one per line)"
-msgstr "Zmień nazwy (stara=nowa, po jednej w wierszu)"
-
-#: gpxfilm/webgui.py
-msgid "Font and logo"
-msgstr "Krój i znak"
-
-#: gpxfilm/webgui.py
-msgid "Custom title font (TTF file)"
-msgstr "Własny krój tytułu (plik TTF)"
-
-#: gpxfilm/webgui.py
-msgid "empty = default"
-msgstr "pusty = domyślny"
-
-#: gpxfilm/webgui.py
-msgid "Logo in the corner (PNG file)"
-msgstr "Znak w rogu (plik PNG)"
-
-#: gpxfilm/webgui.py
-msgid "empty = no logo"
-msgstr "pusty = bez znaku"
-
-#: gpxfilm/webgui.py
-msgid "Output"
-msgstr "Wynik"
-
-#: gpxfilm/webgui.py
-msgid "Film file"
-msgstr "Plik filmu"
-
-#: gpxfilm/webgui.py
-msgid "by default next to the GPX track"
-msgstr "domyślnie obok śladu GPX"
-
-#: gpxfilm/webgui.py
-msgid "Folder for slide frames"
-msgstr "Katalog na kadry do slajdów"
-
-#: gpxfilm/webgui.py
-msgid "empty = no frames"
-msgstr "pusty = bez kadrów"
-
-#: gpxfilm/webgui.py
-msgid "Quality (CRF, lower = better)"
-msgstr "Jakość (CRF, mniej = lepiej)"
-
-#: gpxfilm/webgui.py
-msgid "ffmpeg encoder"
-msgstr "Koder ffmpeg"
-
-#: gpxfilm/webgui.py
-msgid "Codec"
-msgstr "Kodek"
-
-#: gpxfilm/webgui.py
-msgid "compatible (H.264)"
-msgstr "zgodny (H.264)"
-
-#: gpxfilm/webgui.py
-msgid "smaller file (HEVC)"
-msgstr "mniejszy plik (HEVC)"
-
-#: gpxfilm/webgui.py
-msgid "this ffmpeg cannot make it"
-msgstr "ten ffmpeg go nie obsługuje"
-
-#: gpxfilm/webgui.py
-msgid "automatic"
-msgstr "automatycznie"
-
-#: gpxfilm/webgui.py
-msgid "no OpenStreetMap data"
-msgstr "bez danych OpenStreetMap"
-
-#: gpxfilm/webgui.py
-msgid "Preview of the last frame of the film"
-msgstr "Podgląd ostatniej klatki filmu"
-
-#: gpxfilm/webgui.py
-msgid "Choose a GPX track or drop a file on this window. The preview of the last frame of the film will appear here."
-msgstr "Wybierz ślad GPX albo upuść plik na to okno. Tu pojawi się podgląd ostatniej klatki filmu."
-
-#: gpxfilm/webgui.py
-msgid "Refresh preview"
-msgstr "Odśwież podgląd"
-
-#: gpxfilm/webgui.py
-msgid "Film preview"
-msgstr "Podgląd filmu"
-
-#: gpxfilm/webgui.py
-msgid "Render film"
-msgstr "Generuj film"
-
-#: gpxfilm/webgui.py
-msgid "Stop"
-msgstr "Przerwij"
-
-#: gpxfilm/webgui.py
-msgid "Show file"
-msgstr "Pokaż plik"
-
-#: gpxfilm/webgui.py
-msgid "refresh after every change"
-msgstr "odświeżaj po każdej zmianie"
-
-#: gpxfilm/webgui.py
-msgid "The image above is the last frame of the route. “Film preview”, a quick 720p draft, shows the intro, photos, stops and outro."
-msgstr "Obraz powyżej to ostatnia klatka trasy. Intro, zdjęcia, postoje i outro pokaże „Podgląd filmu”, czyli szybka wersja robocza w 720p."
-
-#: gpxfilm/webgui.py
-msgid "The command for these settings and the messages of the program will appear here."
-msgstr "Tu pojawi się polecenie odpowiadające ustawieniom oraz komunikaty programu."
-
-#: gpxfilm/webgui.py
-msgid "Type the path by hand."
-msgstr "Wpisz ścieżkę ręcznie."
-
-#: gpxfilm/webgui.py
-msgid "the film will last about {time}"
-msgstr "film potrwa ok. {time}"
-
-#: gpxfilm/webgui.py
-msgid "route {km} km"
-msgstr "trasa {km} km"
-
-#: gpxfilm/webgui.py
-msgid "photos on the route: {matched} of {total}"
-msgstr "zdjęcia na trasie: {matched} z {total}"
-
-#: gpxfilm/webgui.py
-msgid "stops: {n}"
-msgstr "postoje: {n}"
-
-#: gpxfilm/webgui.py
-msgid "{facts}.  Labels below: click a name to change it, or × to skip it."
-msgstr "{facts}.  Podpisy poniżej: kliknij nazwę, żeby ją zmienić, albo × żeby pominąć."
-
-#: gpxfilm/webgui.py
-msgid "Rename"
-msgstr "Zmień nazwę"
-
-#: gpxfilm/webgui.py
-msgid "New name on the film:"
-msgstr "Nowa nazwa na filmie:"
-
-#: gpxfilm/webgui.py
-msgid "Skip this place"
-msgstr "Pomiń to miejsce"
-
-#: gpxfilm/webgui.py
-msgid "Skip {name}"
-msgstr "Pomiń {name}"
-
-#: gpxfilm/webgui.py
-msgid "Choose a GPX track first."
-msgstr "Najpierw wybierz ślad GPX."
-
-#: gpxfilm/webgui.py
-msgid "Drawing the preview…"
-msgstr "Rysuję podgląd…"
-
-#: gpxfilm/webgui.py
-msgid "Preview ready."
-msgstr "Podgląd gotowy."
-
-#: gpxfilm/webgui.py
-msgid "Preview failed: {error}"
-msgstr "Podgląd się nie udał: {error}"
-
-#: gpxfilm/webgui.py
-msgid "no details"
-msgstr "brak szczegółów"
-
-#: gpxfilm/webgui.py
-msgid "Preview failed. Details below."
-msgstr "Podgląd się nie udał. Szczegóły poniżej."
-
-#: gpxfilm/webgui.py
-msgid "No connection to the program. Is the terminal still open?"
-msgstr "Brak połączenia z programem. Czy terminal jest nadal otwarty?"
-
-#: gpxfilm/webgui.py
-msgid "Preparing the film preview…"
-msgstr "Przygotowuję podgląd filmu…"
-
-#: gpxfilm/webgui.py
-msgid "Rendering the film…"
-msgstr "Generuję film…"
-
-#: gpxfilm/webgui.py
-msgid "Preparing the film preview… {pct}%"
-msgstr "Przygotowuję podgląd filmu… {pct}%"
-
-#: gpxfilm/webgui.py
-msgid "Rendering the film… {pct}%"
-msgstr "Generuję film… {pct}%"
-
-#: gpxfilm/webgui.py
-msgid "Rendering failed. Details below."
-msgstr "Generowanie się nie powiodło. Szczegóły poniżej."
-
-#: gpxfilm/webgui.py
-msgid "Stopped."
-msgstr "Zatrzymano."
-
-#: gpxfilm/webgui.py
-msgid "Rendering stopped."
-msgstr "Zatrzymano generowanie."
-
-#: gpxfilm/webgui.py
-msgid "Film preview ready (720p draft)."
-msgstr "Podgląd filmu gotowy (wersja robocza 720p)."
-
-#: gpxfilm/webgui.py
-msgid "Done: {file}"
-msgstr "Gotowe: {file}"
-
-#: gpxfilm/webgui.py
-msgid "Settings window: {url}\nTo close it, press Ctrl+C in this terminal."
-msgstr "Okno ustawień: {url}\nZamknięcie: Ctrl+C w tym terminalu."
-
-#: gpxfilm/webgui.py
-msgid "access denied"
-msgstr "brak dostępu"
-
-#: gpxfilm/webgui.py
-msgid "Choose the folder with photos"
-msgstr "Wybierz katalog ze zdjęciami"
-
-#: gpxfilm/webgui.py
-msgid "Choose a file"
-msgstr "Wybierz plik"
-
-#: gpxfilm/webgui.py
-msgid "Choose a folder"
-msgstr "Wybierz katalog"
-
-#: gpxfilm/webgui.py
-msgid "A film is already being rendered."
-msgstr "Film już się generuje."
+#. Translators: a date, as in “14 July 2025” (see g_date_time_format()).
+#: crates/app/src/sentences.rs:36
+msgid "%-e %B %Y"
+msgstr "%-e %B %Y"
+
+#: crates/app/src/shortcuts-dialog.ui:10
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Ogólne"
+
+#: crates/app/src/shortcuts-dialog.ui:13
+msgctxt "shortcut window"
+msgid "Open a GPX File"
+msgstr "Otwarcie pliku GPX"
+
+#: crates/app/src/shortcuts-dialog.ui:19
+msgctxt "shortcut window"
+msgid "Export the Film"
+msgstr "Eksport filmu"
+
+#: crates/app/src/shortcuts-dialog.ui:25
+msgctxt "shortcut window"
+msgid "Show or Hide the Options"
+msgstr "Wyświetlenie lub ukrycie opcji"
+
+#: crates/app/src/shortcuts-dialog.ui:31
+msgctxt "shortcut window"
+msgid "Preferences"
+msgstr "Preferencje"
+
+#: crates/app/src/shortcuts-dialog.ui:37
+msgctxt "shortcut window"
+msgid "Keyboard Shortcuts"
+msgstr "Skróty klawiszowe"
+
+#: crates/app/src/shortcuts-dialog.ui:43
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr "Zamknięcie okna"
+
+#: crates/app/src/shortcuts-dialog.ui:49
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr "Zakończenie programu"
+
+#: crates/app/src/window.rs:230
+msgid "Stop the Export?"
+msgstr "Czy zatrzymać eksport?"
+
+#: crates/app/src/window.rs:232
+msgid "The film is not finished. Closing the app stops it."
+msgstr "Film nie jest ukończony. Zamknięcie aplikacji przerwie eksport."
+
+#: crates/app/src/window.rs:235
+msgid "_Keep Exporting"
+msgstr "_Kontynuuj eksport"
+
+#: crates/app/src/window.rs:236
+msgid "_Stop and Close"
+msgstr "_Zatrzymaj i zamknij"
+
+#: crates/app/src/window.rs:265
+msgid "Open a GPX File"
+msgstr "Otwieranie pliku GPX"
+
+#: crates/app/src/window.rs:266
+msgid "GPX Files"
+msgstr "Pliki GPX"
+
+#: crates/app/src/window.ui:9
+msgid "_Preferences"
+msgstr "_Preferencje"
+
+#: crates/app/src/window.ui:13
+msgid "_Keyboard Shortcuts"
+msgstr "_Skróty klawiszowe"
+
+#: crates/app/src/window.ui:17
+msgid "_About Gpxfilm"
+msgstr "_O programie"
+
+#: crates/app/src/window.ui:47
+msgid "Make a Film of a Route"
+msgstr "Zrób film z trasy"
+
+#: crates/app/src/window.ui:48
+msgid ""
+"Open a GPX file from a watch or an app. It can also be dropped on this "
+"window."
+msgstr ""
+"Otwórz plik GPX z zegarka lub aplikacji. Można też upuścić go na to okno."
+
+#: crates/app/src/window.ui:58
+msgid "_Open a GPX File…"
+msgstr "_Otwórz plik GPX…"
+
+#: crates/app/src/window.ui:70
+msgid "Recently Opened"
+msgstr "Ostatnio otwarte"
+
+#: crates/app/src/work-area.ui:48
+msgid "Copy All"
+msgstr "Skopiuj wszystko"
+
+#: crates/app/src/work-area.ui:82
+msgid "What was done"
+msgstr "Wykonane działania"
+
+#: crates/app/src/work_area.rs:112
+#, rust-format
+msgid "Read the route: {n} point, {distance}"
+msgid_plural "Read the route: {n} points, {distance}"
+msgstr[0] "Wczytano trasę: {n} punkt, {distance}"
+msgstr[1] "Wczytano trasę: {n} punkty, {distance}"
+msgstr[2] "Wczytano trasę: {n} punktów, {distance}"
+
+#: crates/app/src/work_area.rs:131
+#, rust-format
+msgid "{n} stop"
+msgid_plural "{n} stops"
+msgstr[0] "{n} postój"
+msgstr[1] "{n} postoje"
+msgstr[2] "{n} postojów"
+
+#: crates/app/src/work_area.rs:136
+#, rust-format
+msgid "{n} photo"
+msgid_plural "{n} photos"
+msgstr[0] "{n} zdjęcie"
+msgstr[1] "{n} zdjęcia"
+msgstr[2] "{n} zdjęć"
+
+#: crates/app/src/work_area.rs:140
+#, rust-format
+msgid "Matched {n} photo of {total}"
+msgid_plural "Matched {n} photos of {total}"
+msgstr[0] "Dopasowano {n} zdjęcie z {total}"
+msgstr[1] "Dopasowano {n} zdjęcia z {total}"
+msgstr[2] "Dopasowano {n} zdjęć z {total}"
+
+#: crates/app/src/work_area.rs:146
+#, rust-format
+msgid "The film is ready: {what}"
+msgstr "Film jest gotowy: {what}"
+
+#: crates/app/src/work_area.rs:152
+msgid "The film could not be prepared"
+msgstr "Nie udało się przygotować filmu"
+
+#: crates/app/src/work_area.rs:246
+msgid "Copy"
+msgstr "Skopiuj"
+
+#: crates/app/src/work_area.rs:255
+msgid "Details"
+msgstr "Szczegóły"
+
+#: data/me.bojanowski.Gpxfilm.desktop.in:4
+#: data/me.bojanowski.Gpxfilm.metainfo.xml.in:7
+msgid "Gpxfilm"
+msgstr "Gpxfilm"
+
+#: data/me.bojanowski.Gpxfilm.desktop.in:12
+msgid "gpx;track;route;map;film;video;hiking;"
+msgstr "gpx;ślad;trasa;mapa;film;wideo;wędrówka;"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:7
+msgid "Files opened last"
+msgstr "Ostatnio otwarte pliki"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:8
+msgid ""
+"The path of each GPX file, the title of its track, its length in metres and "
+"when it starts, in seconds since 1970."
+msgstr ""
+"Ścieżka każdego pliku GPX, tytuł trasy, jej długość w metrach i początek "
+"w sekundach od 1970 roku."
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:17
+msgid "Language of the texts on a new film"
+msgstr "Język napisów na nowym filmie"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:18
+msgid "The language of the app, or the code of another one."
+msgstr "Język aplikacji albo kod innego."
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:27
+msgid "Style of the labels of a new film"
+msgstr "Styl podpisów na nowym filmie"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:38
+msgid "Background of a new film"
+msgstr "Podkład nowego filmu"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:42
+msgid "Color of the route of a new film"
+msgstr "Kolor trasy nowego filmu"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:46
+msgid "File with the typeface of the title"
+msgstr "Plik z krojem tytułu"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:47
+msgid "Empty for the built-in one."
+msgstr "Puste oznacza wbudowany."
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:51
+msgid "File with the logo of new films"
+msgstr "Plik z logo nowych filmów"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:52
+msgid "Empty for none."
+msgstr "Puste oznacza brak."
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:56
+msgid "Address of the own map"
+msgstr "Adres własnej mapy"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:57
+msgid ""
+"Tiles with {z}, {x} and {y}, or a WMS with {bbox}, {width} and {height}. "
+"Empty for none."
+msgstr ""
+"Kafle z {z}, {x} i {y} albo WMS z {bbox}, {width} i {height}. Puste oznacza "
+"brak."
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:61
+msgid "Address of the server of Nominatim"
+msgstr "Adres serwera Nominatim"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:62
+msgid "It gives the names of places. Empty for the public one."
+msgstr "Podaje nazwy miejsc. Pusty oznacza serwer publiczny."
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:66
+msgid "Address of the server of Overpass"
+msgstr "Adres serwera Overpass"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:67
+msgid ""
+"It gives the roads, lakes and peaks of OpenStreetMap. Empty for the public "
+"ones."
+msgstr ""
+"Podaje drogi, jeziora i szczyty z OpenStreetMap. Pusty oznacza serwery "
+"publiczne."
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:77
+msgid "Size of an exported film"
+msgstr "Rozmiar eksportowanego filmu"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:85
+msgid "Format of an exported film"
+msgstr "Format eksportowanego filmu"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:89
+msgid "Window width"
+msgstr "Szerokość okna"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:93
+msgid "Window height"
+msgstr "Wysokość okna"
+
+#: data/me.bojanowski.Gpxfilm.gschema.xml:97
+msgid "Window maximized"
+msgstr "Okno zmaksymalizowane"
+
+#: data/me.bojanowski.Gpxfilm.metainfo.xml.in:10
+msgid ""
+"Gpxfilm makes a film of a hike, a ride or a run from its GPX track: the "
+"route grows on a map of the terrain, with the places and peaks along it, the "
+"stops, and the distance, ascent and time."
+msgstr ""
+"Gpxfilm robi film z wędrówki, przejażdżki lub biegu na podstawie śladu GPX: "
+"trasa rośnie na mapie terenu, a na niej widać miejsca i szczyty po drodze, "
+"postoje, dystans, sumę podejść i czas."
+
+#: data/me.bojanowski.Gpxfilm.metainfo.xml.in:11
+msgid ""
+"The film can start with a flight from the map of the whole country down to "
+"the route and end with a summary. Photos taken on the way appear where they "
+"were taken, and a counter can show the time, the elevation, the speed and "
+"the heart rate. The background is a relief of the terrain, a hiking map, "
+"satellite images or aerial photos."
+msgstr ""
+"Film może się zacząć dolotem od mapy całego kraju do trasy i skończyć "
+"podsumowaniem. Zdjęcia z trasy pojawiają się tam, gdzie je zrobiono, "
+"a liczniki mogą pokazywać godzinę, wysokość, prędkość i tętno. Tłem jest "
+"rzeźba terenu, mapa turystyczna, zdjęcia satelitarne albo lotnicze."
+
+#: data/me.bojanowski.Gpxfilm.metainfo.xml.in:12
+msgid ""
+"Films are up to 4K at 60 frames per second, as H.264 or HEVC, also encoded "
+"on the graphics card. Maps are downloaded as they are needed, so their "
+"services learn which area is asked for; the track and the photos are not "
+"sent anywhere."
+msgstr ""
+"Filmy mają do 4K i 60 klatek na sekundę, w formacie H.264 albo HEVC, także "
+"z kodowaniem na karcie graficznej. Mapy są pobierane w miarę potrzeb, więc "
+"ich serwisy wiedzą, o jaki obszar chodzi; trasa i zdjęcia nie są nigdzie "
+"wysyłane."
+
+#: data/me.bojanowski.Gpxfilm.metainfo.xml.in:35
+msgid "The route on the map, with a preview of the film"
+msgstr "Trasa na mapie i podgląd filmu"
+
+#: data/me.bojanowski.Gpxfilm.metainfo.xml.in:39
+msgid "Options of the intro, a flight over the region to the route"
+msgstr "Opcje intra, czyli dolotu nad regionem do trasy"
+
+#: data/me.bojanowski.Gpxfilm.metainfo.xml.in:43
+msgid "Size, format and quality of the film"
+msgstr "Rozmiar, format i jakość filmu"
+
+#: data/me.bojanowski.Gpxfilm.metainfo.xml.in:50
+msgid ""
+"Gpxfilm is now an app for GNOME, written anew in Rust, with a command beside "
+"it. The preview is the film itself, films are made faster, also on the "
+"graphics card, and the maps of the intro are sharper."
+msgstr ""
+"Gpxfilm to teraz aplikacja GNOME, napisana od nowa w Ruście, z poleceniem "
+"obok. Podgląd to sam film, filmy powstają szybciej, także na karcie "
+"graficznej, a mapy intra są ostrzejsze."

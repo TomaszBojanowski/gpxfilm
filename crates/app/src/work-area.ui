@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<interface domain="gpxfilm">
+  <requires lib="gtk" version="4.24"/>
+  <requires lib="libadwaita" version="1.10"/>
+  <template class="GpxfilmWorkArea" parent="AdwBin">
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">12</property>
+        <child>
+          <object class="GtkBox">
+            <property name="spacing">12</property>
+            <style>
+              <class name="card"/>
+            </style>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">6</property>
+                <property name="hexpand">True</property>
+                <property name="valign">center</property>
+                <property name="margin-start">12</property>
+                <property name="margin-top">12</property>
+                <property name="margin-bottom">12</property>
+                <child>
+                  <object class="GtkLabel" id="doing_label">
+                    <property name="xalign">0</property>
+                    <property name="wrap">True</property>
+                    <property name="accessible-role">status</property>
+                    <style>
+                      <class name="heading"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkProgressBar" id="progress_bar">
+                    <accessibility>
+                      <property name="label" translatable="yes">Progress</property>
+                    </accessibility>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="copy_button">
+                <property name="icon-name">edit-copy-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Copy All</property>
+                <property name="valign">center</property>
+                <property name="margin-end">12</property>
+                <signal name="clicked" handler="on_copy" swapped="yes"/>
+                <style>
+                  <class name="flat"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkListBox" id="warnings">
+            <property name="selection-mode">none</property>
+            <property name="visible">False</property>
+            <style>
+              <class name="boxed-list"/>
+            </style>
+          </object>
+        </child>
+        <child>
+          <object class="GtkScrolledWindow" id="list">
+            <property name="hscrollbar-policy">never</property>
+            <property name="vexpand">True</property>
+            <property name="overflow">hidden</property>
+            <!-- Eight lines. -->
+            <property name="min-content-height">216</property>
+            <style>
+              <class name="card"/>
+            </style>
+            <property name="child">
+              <object class="GtkListBox" id="events">
+                <property name="selection-mode">none</property>
+                <accessibility>
+                  <property name="label" translatable="yes">What was done</property>
+                </accessibility>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

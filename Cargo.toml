@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[workspace]
+members = ["crates/engine", "crates/cli", "crates/app"]
+resolver = "3"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+# The Rust of the Flatpak SDK that builds the app must be at least this.
+rust-version = "1.92"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+gpxfilm-engine = { path = "crates/engine" }
+# The options of the command and its --help.
+clap = { version = "4.6.10", features = ["derive"] }
+# Ctrl+C in the command stops the film and leaves no unfinished file
+# behind: the standard library knows no signals.
+ctrlc = { version = "3.5.4", features = ["termination"] }
+# The errors of the command, each with what it was doing.
+anyhow = "1.0.105"
+# The report of a film, and the answers of the map services, as JSON.
+serde_json = "1.0.157"
+# GPX as XML events: it reads what exporters write, where a strict GPX
+# reader gives up.
+quick-xml = "0.42.0"
+# The character encodings exporters write GPX in (Shift_JIS, Big5, GBK and
+# others), read as browsers read them.
+encoding_rs = "0.8.44"
+# GPX packed with gzip, as in a bulk export of Strava.
+flate2 = "1.1.11"
+# The frames of a film drawn on all cores.
+rayon = "1.12.0"
+# The answers of the map services as types.
+serde = { version = "1.0.230", features = ["derive"] }
+# The names of the files in the cache: the hash of an address or a query.
+sha2 = "0.11.3"
+# The terrain model (WebP), the map tiles (PNG, JPEG, WebP) and photos.
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "tiff", "webp"] }
+# When and where a photo was taken, as its file says.
+exif = { package = "kamadak-exif", version = "0.6.2" }
+# Downloads: a blocking client with the TLS and the certificates of the
+# system.
+ureq = { version = "3.6.0", default-features = false, features = ["native-tls-no-default"] }
+# The texts of the film: which glyphs a text takes and where they stand
+# (harfrust), and their outlines (skrifa).
+harfrust = "0.16.2"
+skrifa = "0.50.0"
+# The date under the title and the times on the map, in the time zone of
+# the route.
+jiff = { version = "1.1.1", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo"] }
+# The window. GNOME 51 (GTK 4.24, libadwaita 1.10) is the minimum. gtk4
+# 0.11.5 has no `gnome_51` feature: the set of GNOME 50 and GTK 4.24.
+gtk = { package = "gtk4", version = "0.11.5", features = ["gnome_50", "v4_24"] }
+adw = { package = "libadwaita", version = "0.9.2", features = ["v1_10"] }
+# What the engine tells, from its thread to the loop of the window.
+async-channel = "2.5.0"
+# The translations of the window, with the gettext of the system.
+gettextrs = { package = "gettext-rs", version = "0.8.0", features = ["gettext-system"] }
+# The resources of the window, compiled into the program.
+glib-build-tools = "0.22.8"
+# The error type of the engine.
+thiserror = "2.0.21"
+# Drawing on the CPU, the same pixel on every computer; it also writes PNG.
+tiny-skia = "0.12.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_qualifications = "warn"
+# Nothing is public without a need, so that the compiler finds the code
+# nothing uses.
+unreachable_pub = "warn"
+
+# Lints aimed at code nobody needs and at slips in the arithmetic of pixels
+# and metres, not at style; clippy runs with
+# `-D warnings`. A deliberate exception is an `#[expect(…, reason = "…")]`
+# next to the code.
+[workspace.lints.clippy]
+too_many_lines = "warn"
+unwrap_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+clone_on_ref_ptr = "warn"
+implicit_clone = "warn"
+needless_pass_by_value = "warn"
+unnecessary_wraps = "warn"
+unused_self = "warn"
+match_same_arms = "warn"
+redundant_else = "warn"
+option_option = "warn"
+ref_option = "warn"
+cast_lossless = "warn"
+float_cmp = "warn"
+fn_params_excessive_bools = "warn"
+wildcard_imports = "warn"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+
+# Drawing frames without optimization is many times slower, and the tests
+# draw frames.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"

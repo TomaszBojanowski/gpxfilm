@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# One build folder (build/cargo), as the other apps of the author have it.
+[build]
+target-dir = "build/cargo"
