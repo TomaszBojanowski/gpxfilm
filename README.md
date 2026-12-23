@@ -113,10 +113,10 @@ and Overpass, check all the servers and clear what was downloaded.
 | Borders of countries | [Natural Earth](https://www.naturalearthdata.com/), public domain |
 
 Aerial photos are there for Argentina, Austria, Belgium, Canada (Ontario),
-Czechia, Estonia, Finland, France, Germany (but for Saarland), Italy (South
-Tyrol and Trentino), Japan, Liechtenstein, Luxembourg, the Netherlands, Poland,
-Portugal, Spain, Switzerland and the United States. Elsewhere the satellite
-images take their place. Their licenses are in
+Czechia, Estonia, Finland, France, Germany, Italy (South Tyrol and Trentino),
+Japan, Liechtenstein, Luxembourg, the Netherlands, Poland, Portugal, Slovakia,
+Spain, Switzerland and the United States. Elsewhere the satellite images take
+their place. Their licenses are in
 [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
 
 **If you publish a film, keep the credit in its corner visible**: the licenses
@@ -126,7 +126,8 @@ itself.
 ## Building
 
 Gpxfilm needs GTK 4.24, libadwaita 1.10, Rust 1.92, Meson and, to make films,
-ffmpeg with libx264.
+ffmpeg with libx264. Photos in HEIC, the format of iPhones, need ffmpeg 8.1 with
+HEVC.
 
     meson setup build -Dprofile=development
     ninja -C build

@@ -154,7 +154,8 @@ pub enum Notice {
         /// The name of its file.
         name: String,
     },
-    /// A photo is in the HEIC format of phones, which cannot be read.
+    /// A photo is in the HEIC format of phones, which this ffmpeg cannot
+    /// read; the film leaves it out.
     HeicPhoto {
         /// The name of its file.
         name: String,
@@ -326,7 +327,7 @@ impl std::fmt::Display for Notice {
             ),
             Self::HeicPhoto { name } => write!(
                 f,
-                "Skipping the photo {name}: HEIC photos cannot be read, save it as JPEG."
+                "Skipping the photo {name}: this ffmpeg cannot read HEIC photos (it takes 8.1 or newer, with HEVC). Save it as JPEG."
             ),
             Self::NothingToColorBy => write!(
                 f,

@@ -5,7 +5,7 @@ members = ["crates/engine", "crates/cli", "crates/app"]
 resolver = "3"
 
 [workspace.package]
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 # The Rust of the Flatpak SDK that builds the app must be at least this.
 rust-version = "1.92"
@@ -37,8 +37,12 @@ rayon = "1.12.0"
 serde = { version = "1.0.230", features = ["derive"] }
 # The names of the files in the cache: the hash of an address or a query.
 sha2 = "0.11.3"
-# The terrain model (WebP), the map tiles (PNG, JPEG, WebP) and photos.
-image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "tiff", "webp"] }
+# The terrain model (WebP), the map tiles (PNG, JPEG, WebP) and photos;
+# PNM is how ffmpeg hands over those in HEIC.
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "pnm", "tiff", "webp"] }
+# The colours of a photo from the profile of its file to sRGB; image has it
+# in any case.
+moxcms = "0.8.2"
 # When and where a photo was taken, as its file says.
 exif = { package = "kamadak-exif", version = "0.6.2" }
 # Downloads: a blocking client with the TLS and the certificates of the

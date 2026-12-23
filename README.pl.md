@@ -116,7 +116,7 @@ i Overpass, sprawdzić wszystkie serwery i wyczyścić pobrane dane.
 
 Zdjęcia lotnicze obejmują te kraje: Argentyna, Austria, Belgia, Czechy,
 Estonia, Finlandia, Francja, Hiszpania, Holandia, Japonia, Kanada (Ontario),
-Liechtenstein, Luksemburg, Niemcy (bez Saary), Polska, Portugalia, Stany
+Liechtenstein, Luksemburg, Niemcy, Polska, Portugalia, Słowacja, Stany
 Zjednoczone, Szwajcaria i Włochy (Tyrol Południowy i Trydent). Gdzie indziej
 zastępują je zdjęcia satelitarne. Ich licencje są w
 [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
@@ -128,7 +128,8 @@ mapa.
 ## Budowanie
 
 Gpxfilm potrzebuje GTK 4.24, libadwaita 1.10, Rusta 1.92, Mesona, a do robienia
-filmów ffmpeg z libx264.
+filmów ffmpeg z libx264. Zdjęcia HEIC, czyli format iPhone'ów, wymagają ffmpeg 8.1
+z HEVC.
 
     meson setup build -Dprofile=development
     ninja -C build

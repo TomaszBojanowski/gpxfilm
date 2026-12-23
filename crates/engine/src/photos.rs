@@ -10,11 +10,12 @@ use std::path::{Path, PathBuf};
 use exif::{Exif, In, Reader, Tag, Value};
 
 use crate::clock::{Clock, LocalTime};
+use crate::picture::Picture;
 use crate::projection::MapPoint;
 use crate::{Error, Job, Notice, Settings, Track};
 
-const READABLE: [&str; 6] = ["jpg", "jpeg", "png", "webp", "tif", "tiff"];
-// Found only to say that they cannot be read.
+const COMMON: [&str; 6] = ["jpg", "jpeg", "png", "webp", "tif", "tiff"];
+// The format of phones, which needs an ffmpeg that can read it.
 const HEIC: [&str; 2] = ["heic", "heif"];
 // A photo taken this long before the start or after the end is still one
 // of the track.
@@ -66,9 +67,10 @@ impl Photos {
             job.check()?;
             match on_route(path, track, settings.photo_offset_s, clock) {
                 Some(photo) => found.push(photo),
-                None => job.notice(skipped(path)),
+                None => job.notice(Notice::PhotoOffRoute { name: name(path) }),
             }
         }
+        leave_out_unreadable_heic(&mut found, job)?;
         found.sort_by(|a, b| a.share.total_cmp(&b.share));
         let found = thinned(found, settings.photo_limit);
         let mut groups: Vec<Vec<Photo>> = Vec::new();
@@ -89,14 +91,27 @@ impl Photos {
     }
 }
 
-fn skipped(path: &Path) -> Notice {
-    let name = path.file_name().unwrap_or_default();
-    let name = name.to_string_lossy().into_owned();
-    if HEIC.contains(&extension(path).as_str()) {
-        Notice::HeicPhoto { name }
-    } else {
-        Notice::PhotoOffRoute { name }
+// An ffmpeg that reads one HEIC photo reads the others: opening each of them
+// here would take long.
+fn leave_out_unreadable_heic(photos: &mut Vec<Photo>, job: &Job) -> Result<(), Error> {
+    let is_heic = |photo: &Photo| HEIC.contains(&extension(&photo.path).as_str());
+    for photo in photos.iter().filter(|photo| is_heic(photo)) {
+        job.check()?;
+        if Picture::read(&photo.path).is_some() {
+            return Ok(());
+        }
     }
+    for photo in photos.extract_if(.., |photo| is_heic(photo)) {
+        job.notice(Notice::HeicPhoto {
+            name: name(&photo.path),
+        });
+    }
+    Ok(())
+}
+
+fn name(path: &Path) -> String {
+    let name = path.file_name().unwrap_or_default();
+    name.to_string_lossy().into_owned()
 }
 
 // In small letters.
@@ -117,11 +132,7 @@ fn files(folder: &Path) -> Result<Vec<PathBuf>, Error> {
     for entry in fs::read_dir(folder).map_err(unreadable)? {
         let path = entry.map_err(unreadable)?.path();
         let extension = extension(&path);
-        if READABLE
-            .iter()
-            .chain(&HEIC)
-            .any(|known| *known == extension)
-        {
+        if COMMON.iter().chain(&HEIC).any(|known| *known == extension) {
             files.push(path);
         }
     }

@@ -16,6 +16,7 @@ flate2.workspace = true
 harfrust.workspace = true
 image.workspace = true
 jiff.workspace = true
+moxcms.workspace = true
 quick-xml.workspace = true
 rayon.workspace = true
 serde.workspace = true

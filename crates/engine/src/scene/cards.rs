@@ -3,11 +3,10 @@
 // The photos as they are shown: each in a white border with a shadow, the
 // time and the distance below it.
 
-use std::path::Path;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use image::imageops::FilterType;
-use image::{DynamicImage, ImageDecoder, ImageReader, Rgb, RgbImage};
+use image::{Rgb, RgbImage};
 use rayon::prelude::*;
 use tiny_skia::{Pixmap, PremultipliedColorU8, Rect, Transform};
 
@@ -15,6 +14,7 @@ use super::pen::{Face, Pen};
 use super::series::Series;
 use crate::blur::blur;
 use crate::photos::Photo;
+use crate::picture::Picture;
 use crate::sprite::{Sprite, WHITE, paint};
 
 // The largest photo, as shares of the frame, and the height of its middle.
@@ -78,15 +78,18 @@ impl Card {
     ) -> Self {
         let k = pen.scale;
         let (width, height) = (f64::from(width), f64::from(height));
-        let picture = read(&photo.path)
-            .unwrap_or_else(|| DynamicImage::ImageRgb8(RgbImage::from_pixel(16, 9, UNREADABLE)));
-        let (across, down) = (f64::from(picture.width()), f64::from(picture.height()));
+        let opened = Picture::read(&photo.path).unwrap_or_else(|| Picture {
+            pixels: RgbImage::from_pixel(16, 9, UNREADABLE).into(),
+            profile: None,
+        });
+        let pixels = &opened.pixels;
+        let (across, down) = (f64::from(pixels.width()), f64::from(pixels.height()));
         let fit = (WIDTH_SHARE * width / across).min(HEIGHT_SHARE * height / down);
         let side = |length: f64| ((length * fit) as u32).max(1);
-        let picture = picture
+        let pixels = pixels
             .resize_exact(side(across), side(down), FilterType::Lanczos3)
             .into_rgb8();
-        let picture = framed(&picture, k);
+        let picture = framed(&opened.in_srgb(pixels), k);
 
         let mut caption = pen.texts.kilometres(series.shown_at(photo.along_m));
         if let Some(times) = &series.times {
@@ -112,16 +115,6 @@ impl Card {
         picture.lay(frame, (left(picture), self.top_px), visible);
         caption.lay(frame, (left(caption), self.caption_top_px), visible);
     }
-}
-
-// The photo the way up it was taken.
-fn read(path: &Path) -> Option<DynamicImage> {
-    let reader = ImageReader::open(path).ok()?.with_guessed_format().ok()?;
-    let mut decoder = reader.into_decoder().ok()?;
-    let orientation = decoder.orientation().ok()?;
-    let mut picture = DynamicImage::from_decoder(decoder).ok()?;
-    picture.apply_orientation(orientation);
-    Some(picture)
 }
 
 fn framed(picture: &RgbImage, scale: f64) -> Sprite {

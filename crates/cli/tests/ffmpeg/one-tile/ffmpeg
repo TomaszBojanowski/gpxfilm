@@ -1,0 +1,7 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Stands in for an ffmpeg older than 8.1, which gives one tile of a HEIC
+# photo as if it were the whole.
+printf 'P6\n64 64\n255\n'
+head -c 12288 /dev/zero

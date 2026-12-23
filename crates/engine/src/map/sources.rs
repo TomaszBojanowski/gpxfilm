@@ -235,6 +235,18 @@ pub(super) const AERIAL: &[Aerial] = &[
     Aerial {
         country: "DE",
         address: Address::Wms {
+            server: "https://geoportal.saarland.de/freewms/truedop",
+            layers: "sl_dop20_rgb",
+            style: "",
+        },
+        max_zoom: 19,
+        credit: "Luftbild: © GeoBasis DE/LVGL-SL ({year}), dl-de/by-2-0",
+        coverage: Some([6.35, 49.1, 7.43, 49.65]),
+        probe: (49.23, 7.0),
+    },
+    Aerial {
+        country: "DE",
+        address: Address::Wms {
             server: "https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest",
             layers: "sn_dop_020",
             style: "",
@@ -401,6 +413,18 @@ pub(super) const AERIAL: &[Aerial] = &[
         credit: "Ortofoto: ČÚZK, {year}, CC BY 4.0",
         coverage: None,
         probe: (50.74, 15.74),
+    },
+    Aerial {
+        country: "SK",
+        address: Address::Wms {
+            server: "https://zbgisws.skgeodesy.sk/zbgis_ortofoto_wms/service.svc/get",
+            layers: "1",
+            style: "",
+        },
+        max_zoom: 19,
+        credit: "Ortofotomozaika SR © GKÚ Bratislava, NLC, CC BY 4.0",
+        coverage: None,
+        probe: (49.16, 20.13),
     },
     Aerial {
         country: "LU",
@@ -571,6 +595,10 @@ mod tests {
         assert!(near("IT", 41.9, 12.5).is_empty());
         assert_eq!(near("LI", 47.14, 9.52), ["Orthofoto: © swisstopo, edited"]);
         assert!(near("NO", 60.0, 10.0).is_empty());
+        let saarland = near("DE", 49.23, 7.0);
+        assert!(saarland.iter().any(|credit| credit.contains("LVGL-SL")));
+        let slovakia = "Ortofotomozaika SR © GKÚ Bratislava, NLC, CC BY 4.0, edited";
+        assert_eq!(near("SK", 49.16, 20.13), [slovakia]);
     }
 
     #[test]

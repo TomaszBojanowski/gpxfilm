@@ -521,3 +521,28 @@ fn the_moments_of_the_intro_are_saved_without_ffmpeg() {
     let (json, _) = moments(&["--intro-duration", "2"], "short");
     assert_eq!(json["moments"]["intro_last"], 21);
 }
+
+#[test]
+fn heic_photos_are_left_out_when_ffmpeg_cannot_read_them() {
+    let photos = fixture("phone");
+    let slad = slad_gpx();
+    let mut args = vec![slad.as_str(), "--photos", photos.to_str().unwrap()];
+    args.extend(["--no-osm", "--size", "320x180"]);
+    args.extend(["--frame-only", "frame.png", "--report", "report.json"]);
+    for stand_in in ["one-tile", "no-decoder"] {
+        let folder = folder(stand_in);
+        let programs = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("tests/ffmpeg")
+            .join(stand_in);
+        let path = format!("{}:/usr/bin:/bin", programs.display());
+        let ran = command(&args, &folder).env("PATH", path).output().unwrap();
+        let said = String::from_utf8_lossy(&ran.stderr);
+        assert!(ran.status.success(), "{said}");
+        let skipped = "Skipping the photo 1-phone.heic: this ffmpeg cannot read HEIC photos";
+        assert!(said.contains(skipped), "{stand_in}: {said}");
+        let report = fs::read_to_string(folder.join("report.json")).unwrap();
+        let report: serde_json::Value = serde_json::from_str(&report).unwrap();
+        let expected = serde_json::json!({ "matched": 1, "total": 2 });
+        assert_eq!(report["photos"], expected);
+    }
+}

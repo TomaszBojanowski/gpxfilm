@@ -443,11 +443,11 @@ msgstr "Ani czas, ani pozycja zdjęcia {name} nie pasują do trasy."
 #: crates/app/src/notice_text.rs:132
 #, rust-format
 msgid ""
-"The photo {name} is in the HEIC format, which cannot be read. Save it as "
-"JPEG."
+"The photo {name} is left out: HEIC photos need ffmpeg 8.1 or newer with an "
+"HEVC decoder. Save it as JPEG."
 msgstr ""
-"Zdjęcie {name} jest w formacie HEIC, którego nie można odczytać. Należy "
-"zapisać je jako JPEG."
+"Zdjęcie {name} zostało pominięte: zdjęcia HEIC wymagają programu ffmpeg 8.1 "
+"lub nowszego z dekoderem HEVC. Można je zapisać jako JPEG."
 
 #: crates/app/src/notice_text.rs:137
 msgid "The file has nothing to color the route by, so it keeps one color."
@@ -1631,6 +1631,14 @@ msgid "Size, format and quality of the film"
 msgstr "Rozmiar, format i jakość filmu"
 
 #: data/me.bojanowski.Gpxfilm.metainfo.xml.in:50
+msgid ""
+"Photos of iPhones in HEIC appear in the film, photos have their right colors, "
+"and the aerial photos of Slovakia and Saarland are back."
+msgstr ""
+"W filmie pojawiają się zdjęcia HEIC z iPhone'a, zdjęcia mają właściwe "
+"kolory, a zdjęcia lotnicze Słowacji i Saary wróciły."
+
+#: data/me.bojanowski.Gpxfilm.metainfo.xml.in:56
 msgid ""
 "Gpxfilm is now an app for GNOME, written anew in Rust, with a command beside "
 "it. The preview is the film itself, films are made faster, also on the "

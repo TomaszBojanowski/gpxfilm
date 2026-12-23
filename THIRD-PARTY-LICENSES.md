@@ -40,6 +40,7 @@ draws the route and the names on them.
 | Germany, North Rhine-Westphalia | Geobasis NRW | dl-de/zero-2-0, <https://www.bezreg-koeln.nrw.de> |
 | Germany, Hesse | HVBG | free use, <https://hvbg.hessen.de> |
 | Germany, Rhineland-Palatinate | LVermGeoRP | dl-de/by-2-0, <https://www.lvermgeo.rlp.de> |
+| Germany, Saarland | LVGL-SL | dl-de/by-2-0, <https://geoportal.saarland.de> |
 | Germany, Saxony | GeoSN | dl-de/by-2-0, <https://www.landesvermessung.sachsen.de/allgemeine-nutzungsbedingungen-8954.html> |
 | Germany, Thuringia | GDI-Th | CC BY 4.0, <https://www.geoportal-th.de> |
 | Germany, Saxony-Anhalt | LVermGeo ST | dl-de/by-2-0, <https://www.geodatenportal.sachsen-anhalt.de> |
@@ -55,6 +56,7 @@ draws the route and the names on them.
 | Spain | PNOA, Sistema Cartográfico Nacional | CC BY 4.0, <https://www.scne.es> |
 | Portugal | Direção-Geral do Território | free use, <https://www.dgterritorio.gov.pt/dados-abertos> |
 | Czechia | ČÚZK | CC BY 4.0, <https://cuzk.gov.cz> |
+| Slovakia | GKÚ Bratislava, NLC | CC BY 4.0, <https://www.gku.sk/gku/produkty-sluzby/zbgis/wms.html> |
 | Luxembourg | Administration du cadastre et de la topographie | CC0, <https://data.public.lu> |
 | Netherlands | Beeldmateriaal.nl, Kadaster | CC BY, <https://www.pdok.nl> |
 | Belgium, Flanders | Digitaal Vlaanderen | free use with the source named, <https://www.vlaanderen.be/digitaal-vlaanderen> |

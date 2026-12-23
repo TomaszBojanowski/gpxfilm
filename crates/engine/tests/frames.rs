@@ -445,9 +445,38 @@ fn photos_are_limited_and_the_clock_of_the_camera_is_corrected() {
     );
 }
 
+// Whether the four quarters of the photo of tests/fixtures/phone have their
+// colours: red and green above, blue and yellow below. The numbers in its
+// file are of Display P3; these are the same colours in sRGB.
+fn assert_phone_photo(frame: &Frame) {
+    let quarters = [
+        (290, 100, [239, 33, 17]),
+        (350, 100, [0, 201, 58]),
+        (290, 240, [30, 70, 217]),
+        (350, 240, [233, 208, 0]),
+    ];
+    for (x, y, expected) in quarters {
+        let shown = &frame.rgba()[(y * 640 + x) * 4..][..3];
+        let apart = shown.iter().zip(expected).map(|(a, b)| a.abs_diff(b));
+        assert!(apart.max() < Some(6), "{shown:?} for {expected:?}");
+    }
+}
+
 #[test]
-fn photos_that_cannot_be_read_are_told_apart() {
-    let photos = folder("heic");
+fn photos_of_a_phone_are_upright_and_in_their_colours_in_heic_and_jpeg() {
+    let settings = Settings {
+        photos: Some(fixture("phone")),
+        ..film_with_everything()
+    };
+    let scene = scene("phone", "slad", &settings);
+    assert_eq!((scene.photo_count(), scene.photo_files()), (2, 2));
+    assert_phone_photo(&scene.frame(26));
+    assert_phone_photo(&scene.frame(36));
+}
+
+#[test]
+fn files_that_are_no_photos_are_left_out() {
+    let photos = folder("no-photos");
     for name in ["phone.HEIC", "empty.jpg", "notes.txt"] {
         fs::write(photos.join(name), "").unwrap();
     }
@@ -456,14 +485,10 @@ fn photos_that_cannot_be_read_are_told_apart() {
         ..of_size(640, 360)
     };
     let (scene, notices) = try_scene("unreadable", "slad", &settings);
-    let (off_route, heic) = ("empty.jpg".to_owned(), "phone.HEIC".to_owned());
-    assert_eq!(
-        notices,
-        [
-            Notice::PhotoOffRoute { name: off_route },
-            Notice::HeicPhoto { name: heic }
-        ]
-    );
+    let off_route = ["empty.jpg", "phone.HEIC"].map(|name| Notice::PhotoOffRoute {
+        name: name.to_owned(),
+    });
+    assert_eq!(notices, off_route);
     let scene = scene.unwrap();
     assert_eq!((scene.photo_count(), scene.photo_files()), (0, 2));
 }

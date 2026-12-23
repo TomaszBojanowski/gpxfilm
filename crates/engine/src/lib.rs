@@ -21,6 +21,7 @@ mod notice;
 mod numbers;
 mod own_labels;
 mod photos;
+mod picture;
 mod places;
 mod projection;
 mod scene;

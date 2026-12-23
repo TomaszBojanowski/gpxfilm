@@ -1,0 +1,6 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Stands in for an ffmpeg without a decoder of HEVC.
+echo "Decoding requested, but no decoder found for: hevc" >&2
+exit 1

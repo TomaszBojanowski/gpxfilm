@@ -129,8 +129,8 @@ fn notice_sentence(notice: &Notice) -> String {
         )
         .replace("{name}", name),
         Notice::HeicPhoto { name } => gettext(
-            "The photo {name} is in the HEIC format, \
-             which cannot be read. Save it as JPEG.",
+            "The photo {name} is left out: HEIC photos need ffmpeg 8.1 \
+             or newer with an HEVC decoder. Save it as JPEG.",
         )
         .replace("{name}", name),
         Notice::NothingToColorBy => {
