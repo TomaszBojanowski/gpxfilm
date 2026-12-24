@@ -107,6 +107,7 @@ fn tile(
         url: &url,
         query: None,
         timeout_s: ask.timeout_s,
+        longest_silence: None,
         tries: ask.tries,
     };
     let bytes = match net::fetch(&request, job)? {

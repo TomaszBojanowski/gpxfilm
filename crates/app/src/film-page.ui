@@ -109,7 +109,7 @@
                     </child>
                     <child type="end">
                       <object class="GtkButton" id="export_button">
-                        <property name="tooltip-text" translatable="yes">Make a File of the Film</property>
+                        <property name="tooltip-text" translatable="yes">Export the Film to a File</property>
                         <property name="sensitive">False</property>
                         <property name="action-name">win.export</property>
                         <style>
@@ -234,7 +234,7 @@
                         </child>
                         <child>
                           <object class="GtkLabel" id="intro_note">
-                            <property name="label" translatable="yes">The preview shows the moment of the intro that the changed option is about.</property>
+                            <property name="label" translatable="yes">The preview shows the part of the intro affected by the option you changed.</property>
                             <property name="visible">False</property>
                             <property name="wrap">True</property>
                             <property name="justify">center</property>

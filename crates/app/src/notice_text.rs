@@ -27,6 +27,7 @@ pub(crate) fn notice(notice: &Notice) -> Said {
         | Notice::NoTerrainModel { .. }
         | Notice::UnreadableLabel { .. }
         | Notice::HeicPhoto { .. }
+        | Notice::DamagedPhoto { .. }
         | Notice::NothingToColorBy
         | Notice::NoPlaceName { .. }
         | Notice::NoIntro => true,
@@ -42,7 +43,7 @@ pub(crate) fn notice(notice: &Notice) -> Said {
     }
 }
 
-// “Skipped 4 position spikes.”
+// “Skipped 4 GPS jumps.”
 fn counted(sentence: &dyn Fn(u32) -> String, count: usize) -> String {
     sentence(count as u32).replace("{n}", &count.to_string())
 }
@@ -62,8 +63,8 @@ fn notice_sentence(notice: &Notice) -> String {
         Notice::SkippedPointsBeyondMap { count } => counted(
             &|n| {
                 ngettext(
-                    "Skipped {n} point too near a pole.",
-                    "Skipped {n} points too near a pole.",
+                    "Skipped {n} point too close to a pole.",
+                    "Skipped {n} points too close to a pole.",
                     n,
                 )
             },
@@ -96,16 +97,10 @@ fn notice_sentence(notice: &Notice) -> String {
             *count,
         ),
         Notice::TimesStandStill => {
-            gettext("The times in the file do not move forward, so the film has no times.")
+            gettext("The times in the file do not increase, so the film has no times.")
         }
         Notice::SkippedSpikes { count } => counted(
-            &|n| {
-                ngettext(
-                    "Skipped {n} position spike.",
-                    "Skipped {n} position spikes.",
-                    n,
-                )
-            },
+            &|n| ngettext("Skipped {n} GPS jump.", "Skipped {n} GPS jumps.", n),
             *count,
         ),
         Notice::UnusableElevation(why) => unusable_elevation(why),
@@ -117,10 +112,11 @@ fn notice_sentence(notice: &Notice) -> String {
         }
         Notice::NoTerrainModel { .. } => gettext(
             "The terrain model along the route could not be \
-             downloaded. The ascent is that of the file.",
+             downloaded. The ascent comes from the file.",
         ),
         Notice::UnreadableLabel { line } => {
-            gettext("This line of the own labels could not be read: {line}").replace("{line}", line)
+            gettext("This line of the custom labels could not be read: {line}")
+                .replace("{line}", line)
         }
         Notice::OpenH264 => gettext("The film is encoded with OpenH264."),
         Notice::PhotoOffRoute { name } => gettext(
@@ -129,12 +125,15 @@ fn notice_sentence(notice: &Notice) -> String {
         )
         .replace("{name}", name),
         Notice::HeicPhoto { name } => gettext(
-            "The photo {name} is left out: HEIC photos need ffmpeg 8.1 \
-             or newer with an HEVC decoder. Save it as JPEG.",
+            "The photo {name} could not be read and is left out: its file is \
+             damaged or ffmpeg is too old. HEIC photos need ffmpeg 8.1 or newer.",
         )
         .replace("{name}", name),
+        Notice::DamagedPhoto { name } => {
+            gettext("The photo {name} is left out: its file is damaged.").replace("{name}", name)
+        }
         Notice::NothingToColorBy => {
-            gettext("The file has nothing to color the route by, so it keeps one color.")
+            gettext("The file has no data to color the route by, so the route has one color.")
         }
         Notice::NoPlaceName { .. } => gettext("The name of the place could not be downloaded."),
         Notice::NoIntro => {
@@ -149,8 +148,7 @@ fn several_tracks(count: usize) -> String {
         &|n| {
             ngettext(
                 "The file has {n} track.",
-                "The file has {n} tracks. One of them can \
-             be chosen in the options of the route.",
+                "The file has {n} tracks. You can choose one in the route options.",
                 n,
             )
         },
@@ -160,8 +158,8 @@ fn several_tracks(count: usize) -> String {
 
 fn longest_stretch(first: usize, last: usize, of: usize) -> String {
     let sentence = gettext(
-        "The tracks do not all touch. \
-         The film shows the longest stretch: {first}–{last} of {n}.",
+        "Not all of the tracks connect. \
+         The film shows the longest connected stretch: {first}–{last} of {n}.",
     );
     let sentence = sentence.replace("{first}", &first.to_string());
     let sentence = sentence.replace("{last}", &last.to_string());
@@ -174,10 +172,9 @@ fn unusable_elevation(why: &UnusableElevation) -> String {
             "The elevation in the file is the same \
              everywhere, so it is taken from the map.",
         ),
-        UnusableElevation::Sparse { .. } | UnusableElevation::Gap { .. } => gettext(
-            "Much of the elevation is missing in \
-             the file, so it is taken from the map.",
-        ),
+        UnusableElevation::Sparse { .. } | UnusableElevation::Gap { .. } => {
+            gettext("Much of the elevation is missing from the file, so it is taken from the map.")
+        }
     }
 }
 
@@ -195,7 +192,7 @@ fn made_up_times(why: &MadeUpTimes) -> String {
     };
     gettext(
         "The times in the file look made up ({why}), so the film \
-             has no times. They can be kept in the options of the route.",
+             has no times. You can keep them in the route options.",
     )
     .replace("{why}", &why)
 }
@@ -206,8 +203,7 @@ fn map_sentence(notice: &MapNotice) -> String {
             gettext("The OpenStreetMap server {server} did not answer.").replace("{server}", server)
         }
         MapNotice::NoFeatures => gettext(
-            "The data of OpenStreetMap could not be \
-             downloaded. The map has no roads, lakes and names.",
+            "OpenStreetMap data could not be downloaded. The map has no roads, lakes or names.",
         ),
         MapNotice::NoAerialPhotos { .. } => gettext(
             "There are no open aerial photos of this \
@@ -220,7 +216,7 @@ fn map_sentence(notice: &MapNotice) -> String {
         MapNotice::SatelliteForAerial {
             trouble: Some(trouble),
         } => with_trouble(
-            &gettext("The film shows satellite imagery in place of aerial photos."),
+            &gettext("The film shows satellite imagery instead of aerial photos."),
             trouble,
         ),
         MapNotice::TerrainForMap { trouble: None } => {
@@ -229,7 +225,7 @@ fn map_sentence(notice: &MapNotice) -> String {
         MapNotice::TerrainForMap {
             trouble: Some(trouble),
         } => with_trouble(
-            &gettext("The film shows the terrain in place of the map."),
+            &gettext("The film shows the terrain instead of the map."),
             trouble,
         ),
         MapNotice::SourcePassedOver { trouble, used } => with_trouble(
@@ -237,7 +233,7 @@ fn map_sentence(notice: &MapNotice) -> String {
             trouble,
         ),
         MapNotice::GapsFilledElsewhere { trouble } => with_trouble(
-            &gettext("Another source fills the gaps of the map."),
+            &gettext("Another source fills the gaps in the map."),
             trouble,
         ),
     }
@@ -258,10 +254,10 @@ fn with_trouble(sentence: &str, trouble: &SourceTrouble) -> String {
 pub(crate) fn progress(progress: &Progress) -> String {
     let doing = match progress.stage {
         Stage::Terrain => gettext("Downloading the terrain model: {done} of {total} tiles"),
-        Stage::MapFeatures => gettext("Downloading the data of OpenStreetMap"),
+        Stage::MapFeatures => gettext("Downloading OpenStreetMap data"),
         Stage::MapTiles => gettext("Downloading the map: {done} of {total} tiles"),
         Stage::Background => gettext("Drawing the map"),
-        Stage::Intro => gettext("Drawing the maps of the intro: {done} of {total}"),
+        Stage::Intro => gettext("Drawing the intro maps: {done} of {total}"),
         Stage::Frames => gettext("Encoding the film"),
         Stage::Saving => gettext("Saving the file"),
     };
@@ -291,7 +287,7 @@ pub(crate) fn error(error: &Error) -> String {
             gettext("The GPX file is damaged or incomplete.")
         }
         Error::TrackBeyondMap { .. } => {
-            gettext("The route lies too near a pole, where the map does not reach.")
+            gettext("The route is too close to a pole, where the map does not reach.")
         }
         Error::NoValidPosition | Error::TrackWithoutPoints => {
             gettext("The file has no positions. It may be a workout without GPS.")
@@ -305,20 +301,22 @@ pub(crate) fn error(error: &Error) -> String {
         Error::TimeZone { name } => {
             gettext("There is no time zone called {name}.").replace("{name}", name)
         }
-        Error::Typeface { path } => gettext("{path} is not a typeface that can be used.")
-            .replace("{path}", &path.display().to_string()),
-        Error::Logo { path } => gettext("{path} is not a picture that can be used.")
+        Error::Typeface { path } => {
+            gettext("{path} is not a usable font.").replace("{path}", &path.display().to_string())
+        }
+        Error::Logo { path } => gettext("{path} is not a usable picture.")
             .replace("{path}", &path.display().to_string()),
         Error::MapAddress => gettext("The address of the map needs {z}, {x} and {y}, or {bbox}."),
         Error::TerrainModel { .. } => gettext(
             "The terrain model could not be \
              downloaded. Check the network connection.",
         ),
-        Error::StartFfmpeg { .. } => gettext("The program ffmpeg could not be started."),
-        Error::NoEncoder { codec } => gettext("The program ffmpeg cannot make {codec} films.")
-            .replace("{codec}", &codec.to_string()),
+        Error::StartFfmpeg { .. } => gettext("ffmpeg could not be started."),
+        Error::NoEncoder { codec } => {
+            gettext("ffmpeg cannot make {codec} films.").replace("{codec}", &codec.to_string())
+        }
         Error::NoSuchEncoder { encoder } => {
-            gettext("The program ffmpeg has no encoder {name}.").replace("{name}", encoder)
+            gettext("ffmpeg has no encoder named {name}.").replace("{name}", encoder)
         }
         Error::EncoderOfOtherCodec { encoder, codec } => {
             gettext("The encoder {name} does not make {codec} films.")
@@ -326,7 +324,7 @@ pub(crate) fn error(error: &Error) -> String {
                 .replace("{codec}", &codec.to_string())
         }
         Error::NoHardware { .. } => gettext("The graphics card cannot encode the film."),
-        Error::Ffmpeg { .. } => gettext("The program ffmpeg could not make the film."),
+        Error::Ffmpeg { .. } => gettext("ffmpeg could not make the film."),
         // The rows of the window allow no such values.
         Error::FrameSize { .. }
         | Error::FrameAspect

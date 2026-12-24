@@ -538,7 +538,8 @@ fn heic_photos_are_left_out_when_ffmpeg_cannot_read_them() {
         let ran = command(&args, &folder).env("PATH", path).output().unwrap();
         let said = String::from_utf8_lossy(&ran.stderr);
         assert!(ran.status.success(), "{said}");
-        let skipped = "Skipping the photo 1-phone.heic: this ffmpeg cannot read HEIC photos";
+        let skipped =
+            "Skipping the photo 1-phone.heic: its file is damaged or this ffmpeg is too old";
         assert!(said.contains(skipped), "{stand_in}: {said}");
         let report = fs::read_to_string(folder.join("report.json")).unwrap();
         let report: serde_json::Value = serde_json::from_str(&report).unwrap();

@@ -36,9 +36,9 @@ pub(crate) fn is_development() -> bool {
 /// What a person calls the app.
 pub(crate) fn app_name() -> &'static str {
     if is_development() {
-        "Gpxfilm (Devel)"
+        "gpxfilm (Devel)"
     } else {
-        "Gpxfilm"
+        "gpxfilm"
     }
 }
 

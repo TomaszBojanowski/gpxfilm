@@ -20,6 +20,13 @@ const RIGHT: f64 = 1856.0;
 const NORTH_LEFT: f64 = 728.0;
 const NORTH_TOP: f64 = 106.0;
 const NORTH_LETTER_TOP: f64 = 170.0;
+// The arrow with its letter.
+const NORTH: Room = Room {
+    left: 734.0,
+    top: 106.0,
+    right: 754.0,
+    bottom: 194.0,
+};
 const BAR_TOP: f64 = 976.0;
 const BAR_NUMBER_TOP: f64 = 950.0;
 const BAR_HEIGHT: f64 = 10.0;
@@ -48,7 +55,7 @@ pub(super) fn draw(
 ) -> Vec<Room> {
     draw_north(base, pen);
     draw_credit(base, credit, pen);
-    let mut taken = vec![draw_scale_bar(base, view, pen)];
+    let mut taken = vec![NORTH, draw_scale_bar(base, view, pen)];
     taken.extend(logo.map(|logo| draw_logo(base, logo, pen.scale)));
     taken
 }
@@ -175,9 +182,12 @@ fn line(base: &mut Pixmap, points_px: &[(f64, f64)], scale: f64) {
 mod tests {
     use tiny_skia::Pixmap;
 
-    use super::{CREDIT_LINE, CREDIT_TOP, RIGHT, draw_credit};
+    use super::{CREDIT_LINE, CREDIT_TOP, NORTH, RIGHT, draw, draw_credit};
+    use crate::projection::Projection;
     use crate::scene::pen::Pen;
-    use crate::{FrameSize, Settings};
+    use crate::scene::placer::{APART, Placer, Search};
+    use crate::view::View;
+    use crate::{FrameSize, Language, Settings};
 
     #[test]
     fn the_credit_of_many_owners_goes_on_more_lines() {
@@ -208,5 +218,70 @@ mod tests {
         assert!(left > RIGHT / 2.0 && top > CREDIT_TOP - CREDIT_LINE / 2.0);
         let (left, top) = corner(9);
         assert!(left > 80.0 && top < CREDIT_TOP - CREDIT_LINE / 2.0);
+    }
+
+    #[test]
+    fn the_label_of_an_end_leaves_the_north_arrow_free() {
+        let settings = Settings {
+            size: FrameSize {
+                width: 1920,
+                height: 1080,
+            },
+            ..Settings::default()
+        };
+        let pen = Pen::new(&settings).expect("the fonts are in the program");
+        let projection = Projection::of_track(&[50.7, 50.75]);
+        let route = [projection.point(50.7, 15.7), projection.point(50.75, 15.7)];
+        let view = View::of_route(&route, projection, settings.size);
+        let mut frame = Pixmap::new(1920, 1080).expect("a frame has a size");
+        let taken = draw(&mut frame, &view, "Map", None, &pen);
+        // Nothing else is drawn in this half of the frame; the letter has a
+        // faint shadow.
+        let arrow: Vec<(f64, f64)> = (0..1920 * 1080)
+            .filter(|&at| at % 1920 < 960 && frame.pixels()[at].alpha() > 200)
+            .map(|at| ((at % 1920) as f64 + 0.5, (at / 1920) as f64 + 0.5))
+            .collect();
+        assert!(!arrow.is_empty() && arrow.iter().all(|pixel| NORTH.holds(*pixel)));
+
+        // The finish next to the arrow, and one away from it.
+        let place = |finish: (f64, f64), taken| {
+            let route = [finish, (1370.0, 393.0)];
+            let label = Placer::new(&route, taken).place(finish, (68.0, 58.0), &Search::WIDE);
+            label.expect("there is room").0
+        };
+        let label = |finish| (place(finish, taken.clone()), place(finish, Vec::new()));
+        let (near, without_arrow) = label((790.0, 133.0));
+        assert!(without_arrow.grown(APART).overlap(&NORTH) > 0.0);
+        assert!(near.grown(APART).overlap(&NORTH) <= 0.0);
+        let (far, without_arrow) = label((900.0, 300.0));
+        assert_eq!((far.left, far.top), (without_arrow.left, without_arrow.top));
+    }
+
+    #[test]
+    fn a_long_polish_credit_fits_a_small_frame() {
+        let pen = Pen::new(&Settings {
+            size: FrameSize {
+                width: 1280,
+                height: 720,
+            },
+            language: Language::Polish,
+            ..Settings::default()
+        })
+        .expect("the fonts are in the program");
+        let credit = "Ortofotomozaika SR © GKÚ Bratislava, NLC, CC BY 4.0, edited; \
+                      Orthophotomap: Główny Urząd Geodezji i Kartografii, geoportal.gov.pl, edited; \
+                      Imagery: EOxCloudless, cloudless.eox.at, EOX, CC BY 4.0 (modified Copernicus Sentinel data 2016), edited";
+        let mut frame = Pixmap::new(1280, 720).expect("a frame has a size");
+        draw_credit(&mut frame, &pen.texts.credit(credit), &pen);
+        let is_drawn = |at: usize| frame.pixels()[at].alpha() > 0;
+        let edge = (0..720).flat_map(|y| [y * 1280, y * 1280 + 1279]);
+        assert!(edge.chain(719 * 1280..720 * 1280).all(|at| !is_drawn(at)));
+        // Two lines: the first line starts one above the only one.
+        let first = (0..720 * 1280)
+            .find(|at| is_drawn(*at))
+            .expect("it is drawn")
+            / 1280;
+        let top = (CREDIT_TOP - CREDIT_LINE) * pen.scale;
+        assert!((first as f64) < top + CREDIT_LINE * pen.scale / 2.0);
     }
 }

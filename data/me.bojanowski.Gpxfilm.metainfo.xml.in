@@ -4,12 +4,12 @@
   <id>@app_id@</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
-  <name>Gpxfilm</name>
-  <summary>Make films of GPX tracks</summary>
+  <name>gpxfilm</name>
+  <summary>Make films from GPX tracks</summary>
   <description>
-    <p>Gpxfilm makes a film of a hike, a ride or a run from its GPX track: the route grows on a map of the terrain, with the places and peaks along it, the stops, and the distance, ascent and time.</p>
-    <p>The film can start with a flight from the map of the whole country down to the route and end with a summary. Photos taken on the way appear where they were taken, and a counter can show the time, the elevation, the speed and the heart rate. The background is a relief of the terrain, a hiking map, satellite images or aerial photos.</p>
-    <p>Films are up to 4K at 60 frames per second, as H.264 or HEVC, also encoded on the graphics card. Maps are downloaded as they are needed, so their services learn which area is asked for; the track and the photos are not sent anywhere.</p>
+    <p>gpxfilm turns the GPX track of a hike, a ride or a run into a film: the route draws itself on a terrain map, with the places and peaks along it, the stops, and the distance, ascent and time.</p>
+    <p>The film can start with a flight from the map of the whole country down to the route and end with a summary. Photos taken along the way appear where they were taken, and counters can show the time, elevation, speed and heart rate. The background can be a shaded relief map, a hiking map, satellite imagery or aerial photos.</p>
+    <p>Films can be up to 4K at 60 frames per second, as H.264 or HEVC, and can be encoded on the graphics card. Maps are downloaded as needed, so the map services see which area is requested; your GPX file and photos are not sent anywhere.</p>
   </description>
   <url type="homepage">https://gpxfilm.bojanowski.me</url>
   <url type="bugtracker">https://github.com/TomaszBojanowski/gpxfilm/issues</url>
@@ -33,18 +33,24 @@
   <screenshots>
     <screenshot type="default">
       <caption>The route on the map, with a preview of the film</caption>
-      <image>https://raw.githubusercontent.com/TomaszBojanowski/gpxfilm/v1.1.0/data/screenshots/film.png</image>
+      <image>https://raw.githubusercontent.com/TomaszBojanowski/gpxfilm/v1.2.0/data/screenshots/film.png</image>
     </screenshot>
     <screenshot>
-      <caption>Options of the intro, a flight over the region to the route</caption>
-      <image>https://raw.githubusercontent.com/TomaszBojanowski/gpxfilm/v1.1.0/data/screenshots/intro.png</image>
+      <caption>Options for the intro, a flight over the region to the route</caption>
+      <image>https://raw.githubusercontent.com/TomaszBojanowski/gpxfilm/v1.2.0/data/screenshots/intro.png</image>
     </screenshot>
     <screenshot>
       <caption>Size, format and quality of the film</caption>
-      <image>https://raw.githubusercontent.com/TomaszBojanowski/gpxfilm/v1.1.0/data/screenshots/export.png</image>
+      <image>https://raw.githubusercontent.com/TomaszBojanowski/gpxfilm/v1.2.0/data/screenshots/export.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.2.0" date="2026-12-24">
+      <description>
+        <p>Near a border, the map now shows aerial photos from both countries, with a clean edge where they end. If the neighboring country’s server is down, the film no longer waits long for it. Damaged photos are skipped and listed by name, and labels no longer cover the north arrow.</p>
+      </description>
+      <url type="details">https://github.com/TomaszBojanowski/gpxfilm/releases/tag/v1.2.0</url>
+    </release>
     <release version="1.1.0" date="2026-12-23">
       <description>
         <p>Photos of iPhones in HEIC appear in the film, photos have their right colors, and the aerial photos of Slovakia and Saarland are back.</p>
@@ -53,7 +59,7 @@
     </release>
     <release version="1.0.0" date="2026-12-22">
       <description>
-        <p>Gpxfilm is now an app for GNOME, written anew in Rust, with a command beside it. The preview is the film itself, films are made faster, also on the graphics card, and the maps of the intro are sharper.</p>
+        <p>gpxfilm is now an app for GNOME, written anew in Rust, with a command beside it. The preview is the film itself, films are made faster, also on the graphics card, and the maps of the intro are sharper.</p>
       </description>
       <url type="details">https://github.com/TomaszBojanowski/gpxfilm/releases/tag/v1.0.0</url>
     </release>

@@ -27,7 +27,7 @@
                         </child>
                         <child>
                           <object class="AdwEntryRow" id="subtitle_row">
-                            <property name="title" translatable="yes">Subtitle, the date when empty</property>
+                            <property name="title" translatable="yes">Subtitle (date if empty)</property>
                           </object>
                         </child>
                       </object>
@@ -57,14 +57,14 @@
                         </child>
                         <child>
                           <object class="AdwActionRow" id="color_row">
-                            <property name="title" translatable="yes">Color of the Route</property>
+                            <property name="title" translatable="yes">Route Color</property>
                             <property name="activatable-widget">color_button</property>
                             <child type="suffix">
                               <object class="GtkColorDialogButton" id="color_button">
                                 <property name="valign">center</property>
                                 <property name="dialog">
                                   <object class="GtkColorDialog">
-                                    <property name="title" translatable="yes">Color of the Route</property>
+                                    <property name="title" translatable="yes">Route Color</property>
                                     <property name="with-alpha">False</property>
                                   </object>
                                 </property>
@@ -182,7 +182,7 @@
                         </child>
                         <child>
                           <object class="AdwActionRow" id="way_link">
-                            <property name="title" translatable="yes">On the Way</property>
+                            <property name="title" translatable="yes">Along the Route</property>
                             <property name="subtitle" translatable="yes">Counters, stops, colors by data</property>
                             <property name="activatable">True</property>
                             <property name="action-name">navigation.push</property>
@@ -197,7 +197,7 @@
                         <child>
                           <object class="AdwActionRow" id="photos_more_link">
                             <property name="title" translatable="yes">Photos</property>
-                            <property name="subtitle" translatable="yes">Folder, clock of the camera</property>
+                            <property name="subtitle" translatable="yes">Folder, camera clock</property>
                             <property name="activatable">True</property>
                             <property name="action-name">navigation.push</property>
                             <property name="action-target">"photos"</property>
@@ -211,7 +211,7 @@
                         <child>
                           <object class="AdwActionRow" id="timing_link">
                             <property name="title" translatable="yes">Timing</property>
-                            <property name="subtitle" translatable="yes">Length of the route and of the outro</property>
+                            <property name="subtitle" translatable="yes">Duration of the route and the outro</property>
                             <property name="activatable">True</property>
                             <property name="action-name">navigation.push</property>
                             <property name="action-target">"timing"</property>
@@ -252,7 +252,7 @@
                         <child>
                           <object class="AdwSwitchRow" id="keep_times_row">
                             <property name="title" translatable="yes">Keep Suspicious Times</property>
-                            <property name="subtitle" translatable="yes">Even when they look made up by a route planner</property>
+                            <property name="subtitle" translatable="yes">Even if they look made up by a route planner</property>
                           </object>
                         </child>
                       </object>
@@ -263,7 +263,7 @@
                         <child>
                           <object class="AdwSpinRow" id="distance_row">
                             <property name="title" translatable="yes">Distance (km)</property>
-                            <property name="subtitle" translatable="yes">Auto for the measured one</property>
+                            <property name="subtitle" translatable="yes">Auto uses the measured value</property>
                             <property name="digits">1</property>
                             <property name="adjustment">
                               <object class="GtkAdjustment">
@@ -278,7 +278,7 @@
                         <child>
                           <object class="AdwSpinRow" id="ascent_row">
                             <property name="title" translatable="yes">Ascent (m)</property>
-                            <property name="subtitle" translatable="yes">Auto for the measured one</property>
+                            <property name="subtitle" translatable="yes">Auto uses the measured value</property>
                             <property name="adjustment">
                               <object class="GtkAdjustment">
                                 <property name="lower">0</property>
@@ -339,7 +339,7 @@
                         <child>
                           <object class="AdwSpinRow" id="region_label_row">
                             <property name="title" translatable="yes">Pause (s)</property>
-                            <property name="subtitle" translatable="yes">For all the labels</property>
+                            <property name="subtitle" translatable="yes">For all labels</property>
                             <property name="digits">1</property>
                             <property name="adjustment">
                               <object class="GtkAdjustment">
@@ -397,7 +397,7 @@
                         </child>
                         <child>
                           <object class="AdwSpinRow" id="route_label_row">
-                            <property name="title" translatable="yes">Time of Peaks (s)</property>
+                            <property name="title" translatable="yes">Peak Label Duration (s)</property>
                             <property name="subtitle" translatable="yes">After the flight</property>
                             <property name="digits">1</property>
                             <property name="adjustment">
@@ -475,7 +475,7 @@
                         </child>
                         <child>
                           <object class="AdwSwitchRow" id="background_names_row">
-                            <property name="title" translatable="yes">Names in the Background</property>
+                            <property name="title" translatable="yes">Background Names</property>
                             <property name="subtitle" translatable="yes">Lakes and towns in smaller type</property>
                           </object>
                         </child>
@@ -519,14 +519,14 @@
                         <property name="title" translatable="yes">Names</property>
                         <child>
                           <object class="AdwEntryRow" id="name_languages_row">
-                            <property name="title" translatable="yes">Languages of the Names, such as it, de</property>
+                            <property name="title" translatable="yes">Name Languages, such as it, de</property>
                             <property name="show-apply-button">True</property>
                           </object>
                         </child>
                         <child>
                           <object class="AdwActionRow" id="label_file_row">
-                            <property name="title" translatable="yes">Own Labels</property>
-                            <property name="subtitle" translatable="yes">A text file with a label on each line</property>
+                            <property name="title" translatable="yes">Custom Labels</property>
+                            <property name="subtitle" translatable="yes">A text file with one label per line</property>
                             <child type="suffix">
                               <object class="GtkButton" id="label_file_clear">
                                 <property name="icon-name">edit-clear-symbolic</property>
@@ -551,7 +551,7 @@
                     <child>
                       <object class="AdwPreferencesGroup" id="names_group">
                         <property name="title" translatable="yes">Labels of This Film</property>
-                        <property name="description" translatable="yes">Choose a label to rename it or to leave it out.</property>
+                        <property name="description" translatable="yes">Choose a label to rename it or leave it out.</property>
                         <child>
                           <object class="AdwWrapBox" id="names_box">
                             <property name="child-spacing">6</property>
@@ -569,7 +569,7 @@
         <child>
           <object class="AdwNavigationPage">
             <property name="tag">way</property>
-            <property name="title" translatable="yes">On the Way</property>
+            <property name="title" translatable="yes">Along the Route</property>
             <property name="child">
               <object class="AdwToolbarView">
                 <child type="top">
@@ -603,8 +603,8 @@
                         </child>
                         <child>
                           <object class="AdwSpinRow" id="stops_row">
-                            <property name="title" translatable="yes">Wait at Stops from (min)</property>
-                            <property name="subtitle" translatable="yes">0 for no waiting</property>
+                            <property name="title" translatable="yes">Pause at Stops of at Least (min)</property>
+                            <property name="subtitle" translatable="yes">0 for no pauses</property>
                             <property name="adjustment">
                               <object class="GtkAdjustment">
                                 <property name="lower">0</property>
@@ -639,13 +639,13 @@
                         <property name="title" translatable="yes">Map</property>
                         <child>
                           <object class="AdwSwitchRow" id="minimap_row">
-                            <property name="title" translatable="yes">Outline of the Country</property>
+                            <property name="title" translatable="yes">Country Outline</property>
                           </object>
                         </child>
                         <child>
                           <object class="AdwSwitchRow" id="sunlight_row">
-                            <property name="title" translatable="yes">Light of the Sun</property>
-                            <property name="subtitle" translatable="yes">From where it stood halfway along the route</property>
+                            <property name="title" translatable="yes">Sunlight</property>
+                            <property name="subtitle" translatable="yes">From the sun’s position halfway along the route</property>
                           </object>
                         </child>
                       </object>
@@ -696,10 +696,10 @@
                     </child>
                     <child>
                       <object class="AdwPreferencesGroup">
-                        <property name="title" translatable="yes">Show</property>
+                        <property name="title" translatable="yes">Display</property>
                         <child>
                           <object class="AdwSpinRow" id="photo_duration_row">
-                            <property name="title" translatable="yes">Each Photo (s)</property>
+                            <property name="title" translatable="yes">Time per Photo (s)</property>
                             <property name="digits">1</property>
                             <property name="adjustment">
                               <object class="GtkAdjustment">
@@ -713,7 +713,7 @@
                         </child>
                         <child>
                           <object class="AdwSpinRow" id="photo_limit_row">
-                            <property name="title" translatable="yes">Most Photos</property>
+                            <property name="title" translatable="yes">Maximum Photos</property>
                             <property name="subtitle" translatable="yes">0 for all</property>
                             <property name="adjustment">
                               <object class="GtkAdjustment">
@@ -732,8 +732,8 @@
                         <property name="title" translatable="yes">Camera</property>
                         <child>
                           <object class="AdwSpinRow" id="photo_offset_row">
-                            <property name="title" translatable="yes">Correction of the Clock (s)</property>
-                            <property name="subtitle" translatable="yes">Above 0 when the camera was late</property>
+                            <property name="title" translatable="yes">Clock Correction (s)</property>
+                            <property name="subtitle" translatable="yes">Above 0 if the camera clock was slow</property>
                             <property name="adjustment">
                               <object class="GtkAdjustment">
                                 <property name="lower">-86400</property>

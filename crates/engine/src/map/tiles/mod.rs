@@ -3,10 +3,14 @@
 // Map backgrounds from tile and WMS servers, the holes of one source
 // filled from the next ones.
 
+mod hole;
 mod layer;
 #[cfg(test)]
 mod tests;
 mod tile;
+
+use std::cell::Cell;
+use std::time::Duration;
 
 use super::sources::Source;
 use super::{Rgb, mixed};
@@ -23,6 +27,11 @@ const NEARLY_WHOLE: f64 = 0.03;
 // fills less than this is not used.
 const NO_HOLES: f64 = 0.003;
 const WORTH_FILLING: f64 = 0.005;
+// About this many places stand for all the pixels of the holes.
+const PLACES: usize = 500;
+// The servers beyond a border that do not answer keep the film waiting no
+// longer than this, all together.
+const PATIENCE_BEYOND_BORDER: Duration = Duration::from_secs(10);
 
 // The background from all the sources it took.
 pub(super) struct Tiled {
@@ -61,6 +70,8 @@ pub(super) fn tiled(
             view,
             network,
             job,
+            holes: None,
+            patience: None,
         };
         match asking.layer(probe) {
             Ok(layer) => Ok(Ok(layer)),
@@ -114,7 +125,7 @@ pub(super) fn tiled(
         }
         match ask(at, false)? {
             Ok(Some(layer)) => {
-                if tiled.fill(layer) {
+                if tiled.fill(&layer) {
                     tiled.credits.push(near[at].credit.clone());
                 }
             }
@@ -145,13 +156,74 @@ pub(super) fn tiled(
 }
 
 impl Tiled {
+    // Fills the holes from `sources`, asked only for the tiles over them. The
+    // rest of the frame stays as it is, whatever these servers answer.
+    pub(super) fn fill_from(
+        &mut self,
+        sources: &[Source],
+        view: &View,
+        network: &Network,
+        job: &Job,
+    ) -> Result<(), Error> {
+        let patience = Cell::new(PATIENCE_BEYOND_BORDER);
+        for source in sources.iter().filter(|source| source.reaches(view)) {
+            if patience.get().is_zero()
+                || self
+                    .hole
+                    .as_deref()
+                    .is_none_or(|hole| mean(hole) < WORTH_FILLING)
+            {
+                break;
+            }
+            let asking = Asking {
+                source,
+                view,
+                network,
+                job,
+                holes: self.hole.as_deref(),
+                patience: Some(&patience),
+            };
+            let is_down = match asking.layer(false) {
+                Ok(Some(layer)) => {
+                    if self.fill(&layer) {
+                        self.credits.push(source.credit.clone());
+                    }
+                    layer.missing > 0
+                }
+                Ok(None) => false,
+                Err(Stop::Down(_)) => true,
+                Err(Stop::Ended(error)) => return Err(error),
+            };
+            if is_down {
+                // How many tiles are missing says nothing: after the first
+                // failure the rest were not asked for.
+                let trouble = SourceTrouble::new(source, 0, 0);
+                job.map_notice(MapNotice::GapsFilledElsewhere { trouble });
+            }
+        }
+        Ok(())
+    }
+
+    // Latitudes and longitudes of places all over the holes.
+    pub(super) fn hole_places(&self, view: &View) -> Vec<(f64, f64)> {
+        let hole = self.hole.as_deref().unwrap_or_default();
+        let pixels: Vec<usize> = (0..hole.len()).filter(|&at| hole[at] > 0.5).collect();
+        let width = view.size.width as usize;
+        let place = |&at: &usize| {
+            let point = view.point((at % width) as f64, (at / width) as f64);
+            view.projection.position_deg(point)
+        };
+        let step = pixels.len().div_ceil(PLACES).max(1);
+        pixels.iter().step_by(step).map(place).collect()
+    }
+
     fn has_holes(&self) -> bool {
         self.hole.as_ref().is_some_and(|hole| mean(hole) > NO_HOLES)
     }
 
     // Fills the holes with what `layer` has there; false when that is next
     // to nothing.
-    fn fill(&mut self, layer: Layer) -> bool {
+    fn fill(&mut self, layer: &Layer) -> bool {
         let Some(hole) = &self.hole else {
             return false;
         };
@@ -166,15 +238,24 @@ impl Tiled {
         if mean(&fill) < WORTH_FILLING {
             return false;
         }
-        for ((pixel, &from), &share) in self.picture.iter_mut().zip(&layer.picture).zip(&fill) {
-            *pixel = mixed(*pixel, from, share);
+        let left: Vec<f32> = hole
+            .iter()
+            .zip(&fill)
+            .map(|(hole, fill)| hole - fill)
+            .collect();
+        for (((pixel, &from), &fill), &left) in self
+            .picture
+            .iter_mut()
+            .zip(&layer.picture)
+            .zip(&fill)
+            .zip(&left)
+        {
+            if fill > 0.0 {
+                // What is left of the hole is laid over both later.
+                *pixel = mixed(*pixel, from, fill / (1.0 - left));
+            }
         }
-        self.hole = layer.hole.map(|empty| {
-            hole.iter()
-                .zip(&empty)
-                .map(|(hole, empty)| hole * empty)
-                .collect()
-        });
+        self.hole = left.iter().any(|&left| left > 0.0).then_some(left);
         true
     }
 }

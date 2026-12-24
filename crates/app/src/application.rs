@@ -86,7 +86,7 @@ fn show_about(app: &adw::Application) {
         .application_icon(APP_ID)
         .developer_name("Tomasz Bojanowski")
         .version(VERSION)
-        .comments(gettext("Make films of GPX tracks"))
+        .comments(gettext("Make films from GPX tracks"))
         .copyright("© 2026 Tomasz Bojanowski")
         .license_type(gtk::License::Gpl30)
         // Translators: your name and email, one translator per line.
@@ -94,7 +94,7 @@ fn show_about(app: &adw::Application) {
         .build();
     let aerial = format!(
         "{} https://github.com/TomaszBojanowski/gpxfilm/blob/main/THIRD-PARTY-LICENSES.md",
-        gettext("Aerial photographs: the institution named on the film")
+        gettext("Aerial photos: the institution credited in the film")
     );
     dialog.add_acknowledgement_section(
         Some(&gettext("Maps and Data")),

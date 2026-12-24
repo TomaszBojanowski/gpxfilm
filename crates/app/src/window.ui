@@ -14,7 +14,7 @@
         <attribute name="action">app.shortcuts</attribute>
       </item>
       <item>
-        <attribute name="label" translatable="yes">_About Gpxfilm</attribute>
+        <attribute name="label" translatable="yes">_About gpxfilm</attribute>
         <attribute name="action">app.about</attribute>
       </item>
     </section>
@@ -44,8 +44,8 @@
                 </child>
                 <property name="content">
                   <object class="AdwStatusPage" id="status_page">
-                    <property name="title" translatable="yes">Make a Film of a Route</property>
-                    <property name="description" translatable="yes">Open a GPX file from a watch or an app. It can also be dropped on this window.</property>
+                    <property name="title" translatable="yes">Make a Film of Your Route</property>
+                    <property name="description" translatable="yes">Open a GPX file from a watch or an app, or drop one on this window.</property>
                     <property name="child">
                       <object class="AdwClamp">
                         <property name="maximum-size">420</property>

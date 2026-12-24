@@ -185,6 +185,7 @@ fn overpass(
             url: server,
             query: Some(query),
             timeout_s: OVERPASS_TIMEOUT_S,
+            longest_silence: None,
             tries: OVERPASS_TRIES,
         };
         let answer = net::fetch(&request, job)?
@@ -263,6 +264,7 @@ pub(crate) fn place_name(
             url: &url,
             query: None,
             timeout_s: NOMINATIM_TIMEOUT_S,
+            longest_silence: None,
             tries: NOMINATIM_TRIES,
         };
         let bytes = match net::fetch(&request, job)? {

@@ -3,9 +3,12 @@
 // The background from one source: the tiles that cover the frame, asked
 // for until the server has given what it can.
 
+use std::cell::Cell;
+use std::time::Duration;
+
+use super::hole::{EMPTY, soft_edge, widen};
 use super::mean;
 use super::tile::{Got, Tile, tile, tile_px};
-use crate::blur::blur;
 use crate::map::Rgb;
 use crate::map::sources::Source;
 use crate::map::tile_grid::{TileAt, TileGrid};
@@ -64,6 +67,11 @@ pub(super) struct Asking<'a> {
     pub(super) view: &'a View,
     pub(super) network: &'a Network,
     pub(super) job: &'a Job,
+    // The holes of another source to fill, one share for each pixel of the
+    // frame: only the tiles over them are asked for. None: the whole frame.
+    pub(super) holes: Option<&'a [f32]>,
+    // How long a server that may fail for good can keep the film waiting.
+    pub(super) patience: Option<&'a Cell<Duration>>,
 }
 
 impl Asking<'_> {
@@ -97,6 +105,11 @@ impl Asking<'_> {
         }
     }
 
+    fn tiles(&self, grid: &TileGrid) -> Vec<TileAt> {
+        self.holes
+            .map_or_else(|| grid.tiles(), |holes| grid.tiles_over(self.view, holes))
+    }
+
     // The background from this source, or None when a `probe` finds that
     // it does not cover the middle of the frame.
     pub(super) fn layer(&self, probe: bool) -> Result<Option<Layer>, Stop> {
@@ -123,19 +136,27 @@ impl Asking<'_> {
         let mut tiles = Round {
             asking: self,
             grid,
+            asked: self.tiles(&grid),
             got: Vec::new(),
             missing: 0,
             silent: 0,
         };
         let missing = tiles.all()?;
-        Ok(Some(self.drawn(&grid, &tiles.got, missing)))
+        Ok(Some(self.drawn(&tiles, missing)))
     }
 
-    // The tile in the middle of the frame, with all its tries.
+    // The tile in the middle of the frame, or of those over the holes, with
+    // all its tries.
     fn middle(&self, grid: &TileGrid) -> Result<Got, Stop> {
+        let at = if self.holes.is_some() {
+            let tiles = self.tiles(grid);
+            tiles[tiles.len() / 2]
+        } else {
+            grid.middle()
+        };
         let mut pause_s = self.try_pause_s();
         for tried in 1..=TRIES {
-            let failure = match self.tile(grid, grid.middle())? {
+            let failure = match self.tile(grid, at)? {
                 Got::Failed(failure) => failure,
                 got => return Ok(got),
             };
@@ -161,47 +182,55 @@ impl Asking<'_> {
             at,
             self.network,
             self.job,
+            self.patience,
         )
     }
 
     // The tiles put together and read at the pixels of the frame.
-    fn drawn(&self, grid: &TileGrid, tiles: &[(TileAt, Got)], missing: usize) -> Layer {
-        const EMPTY: [u8; 4] = [0, 0, 0, u8::MAX];
+    fn drawn(&self, tiles: &Round, missing: usize) -> Layer {
+        let grid = &tiles.grid;
         let side = grid.tile_px as usize;
         let width = grid.across * side;
         let mut mosaic = vec![EMPTY; width * grid.down * side];
-        for (at, got) in tiles {
+        for (at, got) in &tiles.got {
             let Got::Tile(tile) = got else { continue };
             let (left, top) = grid.place(*at);
             for (of, &[red, green, blue]) in tile.pixels.iter().enumerate() {
-                let empty = tile.empty.as_ref().is_some_and(|empty| empty[of]);
-                mosaic[(top + of / side) * width + left + of % side] =
-                    [red, green, blue, if empty { u8::MAX } else { 0 }];
+                if tile.empty.as_ref().is_some_and(|empty| empty[of]) {
+                    continue;
+                }
+                mosaic[(top + of / side) * width + left + of % side] = [red, green, blue, 0];
             }
         }
+        // A tile not asked for has nothing to fill, so it is no hole.
+        for at in grid.tiles() {
+            if !tiles.asked.contains(&at) {
+                let (left, top) = grid.place(at);
+                for row in top..top + side {
+                    mosaic[row * width + left..][..side].fill([0; 4]);
+                }
+            }
+        }
+        widen(&mut mosaic, width);
         let frame = grid.frame(self.view, &mosaic, |pixel: [u8; 4]| {
             pixel.map(|value| f32::from(value) / 255.0)
         });
-        let picture = frame
+        let mut picture: Vec<Rgb> = frame
             .iter()
             .map(|&[red, green, blue, _]| [red, green, blue])
             .collect();
         let empty: Vec<f32> = frame.iter().map(|pixel| pixel[3]).collect();
         let has_holes = mosaic.iter().any(|pixel| pixel[3] > 0);
         let hole = has_holes.then(|| {
-            // A soft edge, with the hole itself a little wider.
             let edge_px = HOLE_EDGE * pixels_per_design_unit(self.view.size);
-            blur(&empty, self.view.size.width as usize, edge_px)
-                .into_iter()
-                .map(|share| (share * 1.6 - 0.3).clamp(0.0, 1.0))
-                .collect()
+            soft_edge(&mut picture, &empty, self.view.size.width as usize, edge_px)
         });
         Layer {
             picture,
             hole,
             empty_share: mean(&empty),
             missing,
-            tiles: grid.count(),
+            tiles: tiles.asked.len(),
         }
     }
 }
@@ -211,6 +240,7 @@ impl Asking<'_> {
 struct Round<'a> {
     asking: &'a Asking<'a>,
     grid: TileGrid,
+    asked: Vec<TileAt>,
     got: Vec<(TileAt, Got)>,
     // Tiles that asking again will not bring.
     missing: usize,
@@ -221,7 +251,7 @@ struct Round<'a> {
 impl Round<'_> {
     // Asks for every tile; gives how many are missing in the end.
     fn all(&mut self) -> Result<usize, Stop> {
-        let mut left = self.grid.tiles();
+        let mut left = self.asked.clone();
         let mut pause_s = self.asking.try_pause_s();
         for tried in 1..=TRIES {
             left = self.ask(left)?;
@@ -238,7 +268,7 @@ impl Round<'_> {
             left = self.ask(left)?;
         }
         let missing = self.missing + left.len();
-        let tiles = self.grid.count();
+        let tiles = self.asked.len();
         if missing as f64 > MOST_MISSING * tiles as f64 {
             return Err(Stop::Down(SourceTrouble::new(
                 self.asking.source,
@@ -255,7 +285,7 @@ impl Round<'_> {
         let mut again = Vec::new();
         for at in tiles {
             let done = self.got.len() + self.missing;
-            job.progress(Stage::MapTiles, done as u32, self.grid.count() as u32);
+            job.progress(Stage::MapTiles, done as u32, self.asked.len() as u32);
             let failure = match self.asking.tile(&self.grid, at)? {
                 Got::Failed(failure) => failure,
                 got => {

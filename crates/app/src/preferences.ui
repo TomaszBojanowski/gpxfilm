@@ -9,18 +9,18 @@
         <property name="name">film</property>
         <property name="title" translatable="yes">New Film</property>
         <property name="icon-name">video-x-generic-symbolic</property>
-        <property name="description" translatable="yes">What each new film starts with. The options beside a film are about that film alone.</property>
+        <property name="description" translatable="yes">Defaults for new films. The options next to a film apply only to that film.</property>
         <child>
           <object class="AdwPreferencesGroup">
             <property name="title" translatable="yes">Film</property>
             <child>
               <object class="AdwComboRow" id="language_row">
-                <property name="title" translatable="yes">Language of the Texts on the Film</property>
+                <property name="title" translatable="yes">Language of the Text in the Film</property>
               </object>
             </child>
             <child>
               <object class="AdwComboRow" id="style_row">
-                <property name="title" translatable="yes">Style of the Labels</property>
+                <property name="title" translatable="yes">Label Style</property>
                 <property name="model">
                   <object class="GtkStringList">
                     <items>
@@ -72,14 +72,14 @@
             </child>
             <child>
               <object class="AdwActionRow" id="new_color_row">
-                <property name="title" translatable="yes">Color of the Route</property>
+                <property name="title" translatable="yes">Route Color</property>
                 <property name="activatable-widget">new_color_button</property>
                 <child type="suffix">
                   <object class="GtkColorDialogButton" id="new_color_button">
                     <property name="valign">center</property>
                     <property name="dialog">
                       <object class="GtkColorDialog">
-                        <property name="title" translatable="yes">Color of the Route</property>
+                        <property name="title" translatable="yes">Route Color</property>
                         <property name="with-alpha">False</property>
                       </object>
                     </property>
@@ -91,10 +91,10 @@
         </child>
         <child>
           <object class="AdwPreferencesGroup">
-            <property name="title" translatable="yes">Own Look</property>
+            <property name="title" translatable="yes">Custom Look</property>
             <child>
               <object class="AdwActionRow" id="font_row">
-                <property name="title" translatable="yes">Typeface of the Title</property>
+                <property name="title" translatable="yes">Title Font</property>
                 <child type="suffix">
                   <object class="GtkButton" id="font_clear">
                     <property name="icon-name">edit-clear-symbolic</property>
@@ -149,11 +149,11 @@
         <property name="icon-name">network-server-symbolic</property>
         <child>
           <object class="AdwPreferencesGroup">
-            <property name="title" translatable="yes">Own Map</property>
-            <property name="description" translatable="yes">An address of tiles with {z}, {x} and {y}, or of a WMS with {bbox}, {width} and {height}. It then is one of the backgrounds.</property>
+            <property name="title" translatable="yes">Custom Map</property>
+            <property name="description" translatable="yes">A tile address with {z}, {x} and {y}, or a WMS address with {bbox}, {width} and {height}. It then appears among the backgrounds.</property>
             <child>
               <object class="AdwEntryRow" id="address_row">
-                <property name="title" translatable="yes">Address of the Tiles</property>
+                <property name="title" translatable="yes">Tile Address</property>
                 <property name="show-apply-button">True</property>
                 <property name="input-purpose">url</property>
                 <signal name="apply" handler="on_address" swapped="yes"/>
@@ -163,11 +163,11 @@
         </child>
         <child>
           <object class="AdwPreferencesGroup">
-            <property name="title" translatable="yes">Servers of OpenStreetMap</property>
-            <property name="description" translatable="yes">For films opened from now on. Without an address the public servers are asked. The one of Overpass ends with /api/interpreter.</property>
+            <property name="title" translatable="yes">OpenStreetMap Servers</property>
+            <property name="description" translatable="yes">Used for films opened from now on. If empty, the public servers are used. The Overpass address ends with /api/interpreter.</property>
             <child>
               <object class="AdwEntryRow" id="nominatim_row">
-                <property name="title" translatable="yes">Address of Nominatim</property>
+                <property name="title" translatable="yes">Nominatim Address</property>
                 <property name="show-apply-button">True</property>
                 <property name="input-purpose">url</property>
                 <signal name="apply" handler="on_nominatim" swapped="yes"/>
@@ -175,7 +175,7 @@
             </child>
             <child>
               <object class="AdwEntryRow" id="overpass_row">
-                <property name="title" translatable="yes">Address of Overpass</property>
+                <property name="title" translatable="yes">Overpass Address</property>
                 <property name="show-apply-button">True</property>
                 <property name="input-purpose">url</property>
                 <signal name="apply" handler="on_overpass" swapped="yes"/>
@@ -188,7 +188,7 @@
             <property name="title" translatable="yes">Downloads</property>
             <child>
               <object class="AdwActionRow" id="cache_row">
-                <property name="title" translatable="yes">Kept Maps and Data</property>
+                <property name="title" translatable="yes">Downloaded Maps and Data</property>
                 <child type="suffix">
                   <object class="GtkButton" id="cache_button">
                     <property name="label" translatable="yes">Clear…</property>
@@ -200,8 +200,8 @@
             </child>
             <child>
               <object class="AdwActionRow" id="sources_row">
-                <property name="title" translatable="yes">Check the Sources of Data</property>
-                <property name="subtitle" translatable="yes">Asks every server of maps and data one small question. It takes a few minutes.</property>
+                <property name="title" translatable="yes">Check Data Sources</property>
+                <property name="subtitle" translatable="yes">Sends one small request to every map and data server. This takes a few minutes.</property>
                 <property name="activatable">True</property>
                 <signal name="activated" handler="on_sources" swapped="yes"/>
                 <child type="suffix">
@@ -217,7 +217,7 @@
     </child>
   </template>
   <object class="AdwNavigationPage" id="sources_page">
-    <property name="title" translatable="yes">Sources of Data</property>
+    <property name="title" translatable="yes">Data Sources</property>
     <property name="child">
       <object class="AdwToolbarView">
         <child type="top">

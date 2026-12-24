@@ -137,7 +137,7 @@ struct Options {
     /// of tiles with {z}, {x} and {y}, or of a WMS with {bbox}, {width} and {height}
     #[arg(long, value_name = "MAP", default_value = "terrain", value_parser = map_kind)]
     map: MapKind,
-    /// The colours of the map
+    /// The colors of the map
     #[arg(long, value_name = "STYLE", default_value = "natural")]
     map_style: Style,
     /// Do not download data of OpenStreetMap: no roads, lakes and names of places
@@ -173,13 +173,13 @@ struct Options {
     /// A logo for the top right corner of the frame
     #[arg(long, value_name = "PNG")]
     logo: Option<PathBuf>,
-    /// The colour of the route
+    /// The color of the route
     #[arg(long, value_name = "#RRGGBB", default_value = "#E5202E", value_parser = colour)]
     color: [u8; 3],
-    /// Colour the route by data of the track
+    /// Color the route by data of the track
     #[arg(long, value_name = "DATA")]
     color_by: Option<Quantity>,
-    /// Markers of the kilometres along the route
+    /// Markers of the kilometers along the route
     #[arg(long)]
     km_markers: bool,
     /// Show the time of day, the elevation, the speed and the heart rate as the route is drawn
@@ -362,7 +362,7 @@ fn colour(text: &str) -> Result<[u8; 3], String> {
     let is_colour = digits.len() == 6 && digits.bytes().all(|digit| digit.is_ascii_hexdigit());
     let value = u32::from_str_radix(digits, 16).ok().filter(|_| is_colour);
     let [_, red, green, blue] = value
-        .ok_or("a colour is written as #RRGGBB, for example #E5202E")?
+        .ok_or("a color is written as #RRGGBB, for example #E5202E")?
         .to_be_bytes();
     Ok([red, green, blue])
 }

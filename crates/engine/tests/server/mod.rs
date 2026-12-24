@@ -24,6 +24,8 @@ pub(crate) struct Reply {
     status: u16,
     body: Vec<u8>,
     delay: Duration,
+    // Before each part of the body.
+    part_delay: Duration,
 }
 
 impl Reply {
@@ -32,6 +34,7 @@ impl Reply {
             status: 200,
             body: body.into(),
             delay: Duration::ZERO,
+            part_delay: Duration::ZERO,
         }
     }
 
@@ -39,6 +42,14 @@ impl Reply {
         Self {
             status,
             ..Self::with("")
+        }
+    }
+
+    // An answer that comes in eight parts, each after a pause.
+    pub(crate) fn slow(body: impl Into<Vec<u8>>, part_delay: Duration) -> Self {
+        Self {
+            part_delay,
+            ..Self::with(body)
         }
     }
 
@@ -133,5 +144,13 @@ fn write(mut stream: TcpStream, reply: &Reply) {
         reply.body.len()
     );
     // A client that was stopped does not read its answer.
-    let _ = stream.write_all(&[head.as_bytes(), &reply.body].concat());
+    if reply.part_delay.is_zero() {
+        let _ = stream.write_all(&[head.as_bytes(), &reply.body].concat());
+        return;
+    }
+    let _ = stream.write_all(head.as_bytes());
+    for part in reply.body.chunks(reply.body.len().div_ceil(8).max(1)) {
+        thread::sleep(reply.part_delay);
+        let _ = stream.write_all(part);
+    }
 }

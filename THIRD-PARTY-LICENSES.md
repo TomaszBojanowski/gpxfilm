@@ -27,7 +27,7 @@ follows the terms of that source.
 
 The film names the owner in the words the owner asks for. dl-de/by-2-0 is the
 German data license, <https://www.govdata.de/dl-de/by-2-0>; CC BY 4.0 is at
-<https://creativecommons.org/licenses/by/4.0/>. Gpxfilm darkens the photos and
+<https://creativecommons.org/licenses/by/4.0/>. gpxfilm darkens the photos and
 draws the route and the names on them.
 
 | Where | Owner | License |

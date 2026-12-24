@@ -40,7 +40,7 @@
                 <child>
                   <object class="AdwActionRow" id="file_row">
                     <property name="title" translatable="yes">File</property>
-                    <property name="subtitle" translatable="yes">Asked for on export</property>
+                    <property name="subtitle" translatable="yes">Choose when exporting</property>
                     <child type="suffix">
                       <object class="GtkButton" id="file_button">
                         <property name="label" translatable="yes">Choose…</property>
@@ -199,7 +199,7 @@
                     <property name="title" translatable="yes">More Options</property>
                     <child>
                       <object class="AdwEntryRow" id="encoder_row">
-                        <property name="title" translatable="yes">Encoder of ffmpeg, such as libsvtav1</property>
+                        <property name="title" translatable="yes">ffmpeg Encoder, such as libsvtav1</property>
                       </object>
                     </child>
                     <child>

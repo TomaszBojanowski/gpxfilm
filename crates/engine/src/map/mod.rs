@@ -36,8 +36,8 @@ const SATELLITE_IN_HOLES_LIGHT: f32 = 0.95;
 const AERIAL_LIGHT: f32 = 0.76;
 const AERIAL_RELIEF: f32 = 0.16;
 const MAP_LIGHT: f32 = 0.80;
-// Holes of the satellite imagery over less of the frame than this show no
-// terrain drawing worth a credit.
+// What fills holes over less of the frame than this is not seen, so it gets
+// no credit.
 const CREDITED_HOLES: f64 = 0.001;
 
 const TERRAIN_MAP_CREDIT: &str = "Terrain: Mapterhorn. Map: © OpenStreetMap (ODbL)";
@@ -188,7 +188,13 @@ fn downloaded(
         return Ok(None);
     };
     let trouble = match tiles::tiled(&kind.sources(), view, network, job)? {
-        Ok(Some(tiled)) => return Ok(Some((kind, tiled))),
+        Ok(Some(mut tiled)) => {
+            if let TileMap::Aerial(own) = &kind {
+                let beyond_border = sources::aerial_near(&tiled.hole_places(view), own);
+                tiled.fill_from(&beyond_border, view, network, job)?;
+            }
+            return Ok(Some((kind, tiled)));
+        }
         Ok(None) => None,
         Err(trouble) => Some(trouble),
     };
@@ -231,19 +237,27 @@ fn laid_over(
             blend(&mut under, &drawing, &missing);
         }
     }
+    let credit = credit(&tiled, &under_credit);
     let mut picture = lit(tiled.picture, &light, |light| match kind {
         TileMap::Satellite => light * SATELLITE_LIGHT,
         TileMap::Aerial(_) => AERIAL_LIGHT + AERIAL_RELIEF * light,
         TileMap::Map(_) => MAP_LIGHT,
     });
-    let mut credit = tiled.credits.join("; ");
     if let Some(hole) = &tiled.hole {
         blend(&mut picture, &under, hole);
-        if !credit.contains(&under_credit) {
-            credit = format!("{credit}; {under_credit}");
-        }
     }
     Ok((picture, credit))
+}
+
+// Whom to credit for a map of tiles and for what is seen in its holes.
+fn credit(tiled: &Tiled, under: &str) -> String {
+    let credit = tiled.credits.join("; ");
+    let hole = tiled.hole.as_deref();
+    if hole.is_some_and(|hole| tiles::mean(hole) >= CREDITED_HOLES) && !credit.contains(under) {
+        format!("{credit}; {under}")
+    } else {
+        credit
+    }
 }
 
 // A picture under a light of 0 to 1 and more.
@@ -347,4 +361,25 @@ fn styled(pixel: Rgb, style: MapStyle) -> Rgb {
         MapStyle::Gray => [((grey(natural) - 0.4) * 1.2 + 0.42).clamp(0.0, 1.0); 3],
     }
     .map(|value| value.clamp(0.0, 1.0))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Tiled, credit};
+
+    #[test]
+    fn only_what_is_seen_in_the_holes_gets_a_credit() {
+        let with_hole_of = |pixels: usize| {
+            let mut hole = vec![0.0; 10_000];
+            hole[..pixels].fill(1.0);
+            let tiled = Tiled {
+                picture: Vec::new(),
+                hole: Some(hole),
+                credits: vec!["one".into(), "two".into()],
+            };
+            credit(&tiled, "under")
+        };
+        assert_eq!(with_hole_of(100), "one; two; under");
+        assert_eq!(with_hole_of(1), "one; two");
+    }
 }

@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 
 use adw::prelude::*;
 use adw::subclass::prelude::*;
-use gettextrs::{gettext, ngettext};
+use gettextrs::{gettext, ngettext, pgettext};
 use gpxfilm_engine::{
     ColorBy, LabelStyle, MapKind, MapStyle, Scene, Settings, TrackOptions, TrackSummary,
 };
@@ -354,14 +354,14 @@ impl OptionsPanel {
     }
 
     async fn choose_photos(&self) {
-        let title = gettext("Choose a Folder with Photos");
+        let title = gettext("Choose a Photo Folder");
         if let Some(folder) = choose::folder(self, &title).await {
             self.set_photos(Some(folder));
         }
     }
 
     async fn choose_label_file(&self) {
-        let title = gettext("Choose a File with Labels");
+        let title = gettext("Choose a Label File");
         if let Some(file) = choose::file(self, &title, None).await {
             self.set_label_file(Some(file));
         }
@@ -384,7 +384,7 @@ impl OptionsPanel {
 
     fn set_label_file(&self, file: Option<PathBuf>) {
         let imp = self.imp();
-        let without = gettext("A text file with a label on each line");
+        let without = gettext("A text file with one label per line");
         show_file(
             &imp.label_file_row,
             &imp.label_file_clear,
@@ -552,7 +552,7 @@ impl OptionsPanel {
         if row.model().is_some() {
             return;
         }
-        let names = gtk::StringList::new(&[&gettext("All That Touch")]);
+        let names = gtk::StringList::new(&[&gettext("All Connected")]);
         for (track, at) in tracks.iter().zip(1..) {
             let name = track.name.clone().unwrap_or_else(|| gettext("Unnamed"));
             let length = kilometres(track.length_km * 1000.0);
@@ -721,7 +721,7 @@ pub(crate) fn map_names(own_map: &str) -> gtk::StringList {
     let names = names.each_ref().map(String::as_str);
     let list = gtk::StringList::new(&names);
     if !own_map.is_empty() {
-        list.append(&gettext("Own Address"));
+        list.append(&pgettext("background", "Custom Map"));
     }
     list
 }

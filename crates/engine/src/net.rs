@@ -2,14 +2,14 @@
 
 // Downloads, and the folder where what came is kept.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::fs;
-use std::io;
+use std::io::{self, Read};
 use std::path::{Path, PathBuf};
-use std::sync::mpsc::{self, RecvTimeoutError};
+use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::sync::{Arc, LazyLock, Mutex, MutexGuard, PoisonError};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use sha2::{Digest, Sha256};
 use ureq::Agent;
@@ -30,6 +30,10 @@ const STOP_CHECK: Duration = Duration::from_millis(50);
 // The wait before a second try; twice as long before the third.
 const RETRY_PAUSE_S: f64 = 1.5;
 const NOT_FOUND: u16 = 404;
+// How much of an answer is read at a time.
+const PART_BYTES: usize = 64 << 10;
+// A server that failed is worth asking again after this long.
+const FAILURE_KEPT: Duration = Duration::from_mins(10);
 
 /// The services the engine downloads from, and the folder where it keeps
 /// what came. The maps have their addresses in the engine.
@@ -97,6 +101,8 @@ pub(crate) struct Request<'a> {
     // The field "data" of a form to post; without one the request is a GET.
     pub(crate) query: Option<&'a str>,
     pub(crate) timeout_s: u64,
+    // How long the server may send nothing; None is as long as `timeout_s`.
+    pub(crate) longest_silence: Option<Duration>,
     pub(crate) tries: u32,
 }
 
@@ -107,6 +113,25 @@ pub(crate) enum Refusal {
     Status { code: u16, retry_after_s: f64 },
     #[error("{reason}")]
     NoAnswer { reason: String },
+}
+
+// The servers that failed, each with the moment, until the program ends.
+static FAILED: LazyLock<Mutex<HashMap<String, Instant>>> = LazyLock::new(Mutex::default);
+
+pub(crate) fn has_failed(url: &str) -> bool {
+    let failed = FAILED.lock().unwrap_or_else(PoisonError::into_inner);
+    failed
+        .get(server(url))
+        .is_some_and(|at| at.elapsed() < FAILURE_KEPT)
+}
+
+pub(crate) fn remember_failure(url: &str, at: Instant) {
+    let mut failed = FAILED.lock().unwrap_or_else(PoisonError::into_inner);
+    failed.insert(server(url).to_owned(), at);
+}
+
+fn server(url: &str) -> &str {
+    url.split('/').nth(2).unwrap_or(url)
 }
 
 static AGENT: LazyLock<Agent> = LazyLock::new(|| {
@@ -133,13 +158,26 @@ pub(crate) fn fetch(request: &Request, job: &Job) -> Result<Result<Vec<u8>, Refu
         let timeout = Duration::from_secs(request.timeout_s);
         let (answer, answered) = mpsc::channel();
         thread::spawn(move || {
+            let got = ask(&url, query.as_deref(), timeout, &answer);
             // Nobody waits any more when the job was stopped.
-            let _ = answer.send(ask(&url, query.as_deref(), timeout));
+            let _ = answer.send(Heard::All(got));
         });
+        let mut heard_at = Instant::now();
         let got = loop {
+            job.check()?;
             match answered.recv_timeout(STOP_CHECK) {
-                Ok(got) => break got,
-                Err(RecvTimeoutError::Timeout) => job.check()?,
+                Ok(Heard::Part) => heard_at = Instant::now(),
+                Ok(Heard::All(got)) => break got,
+                Err(RecvTimeoutError::Timeout) => {
+                    if request
+                        .longest_silence
+                        .is_some_and(|longest| heard_at.elapsed() >= longest)
+                    {
+                        break Err(Refusal::NoAnswer {
+                            reason: "the server is silent".into(),
+                        });
+                    }
+                }
                 Err(RecvTimeoutError::Disconnected) => {
                     break Err(Refusal::NoAnswer {
                         reason: "the download broke off".into(),
@@ -162,7 +200,19 @@ pub(crate) fn fetch(request: &Request, job: &Job) -> Result<Result<Vec<u8>, Refu
     }
 }
 
-fn ask(url: &str, query: Option<&str>, timeout: Duration) -> Result<Vec<u8>, Refusal> {
+// What comes from the thread of a download.
+enum Heard {
+    // The server sent something: it is slow, not silent.
+    Part,
+    All(Result<Vec<u8>, Refusal>),
+}
+
+fn ask(
+    url: &str,
+    query: Option<&str>,
+    timeout: Duration,
+    heard: &Sender<Heard>,
+) -> Result<Vec<u8>, Refusal> {
     let no_answer = |error: ureq::Error| Refusal::NoAnswer {
         reason: error.to_string(),
     };
@@ -192,12 +242,21 @@ fn ask(url: &str, query: Option<&str>, timeout: Duration) -> Result<Vec<u8>, Ref
             retry_after_s,
         });
     }
-    answer
+    let mut body = answer
         .body_mut()
         .with_config()
         .limit(LARGEST_ANSWER_BYTES)
-        .read_to_vec()
-        .map_err(no_answer)
+        .reader();
+    let (mut bytes, mut part) = (Vec::new(), vec![0; PART_BYTES]);
+    loop {
+        // Nobody listens any more when the job was stopped.
+        let _ = heard.send(Heard::Part);
+        match body.read(&mut part) {
+            Ok(0) => return Ok(bytes),
+            Ok(length) => bytes.extend_from_slice(&part[..length]),
+            Err(error) => return Err(no_answer(error.into())),
+        }
+    }
 }
 
 // Waits, unless the job is stopped first. Every pause between questions

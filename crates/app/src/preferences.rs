@@ -169,8 +169,8 @@ impl Preferences {
 
     #[template_callback]
     async fn on_font(&self) {
-        let title = gettext("Choose a Typeface");
-        let kinds = (gettext("Typefaces"), FONTS);
+        let title = gettext("Choose a Font");
+        let kinds = (gettext("Fonts"), FONTS);
         if let Some(font) = choose::file(self, &title, Some(kinds)).await {
             keep_path("title-font", Some(&font));
             self.show_font(Some(&font));
@@ -262,9 +262,9 @@ impl Preferences {
     #[template_callback]
     async fn on_clear(&self) {
         let question = adw::AlertDialog::new(
-            Some(&gettext("Clear the Downloads?")),
+            Some(&gettext("Clear Downloads?")),
             Some(&gettext(
-                "The maps and data are downloaded again when a film needs them.",
+                "Maps and data will be downloaded again when a film needs them.",
             )),
         );
         question.add_response("cancel", &gettext("_Cancel"));
@@ -306,9 +306,9 @@ impl Preferences {
         while let Ok(asked) = told.recv().await {
             count += 1;
             failed += u32::from(asked.failure.is_some());
-            let all = ngettext("{n} server asked", "{n} servers asked", count);
+            let all = ngettext("{n} server checked", "{n} servers checked", count);
             let all = all.replace("{n}", &count.to_string());
-            let silent = gettext("{n} without an answer").replace("{n}", &failed.to_string());
+            let silent = gettext("{n} did not respond").replace("{n}", &failed.to_string());
             imp.sources_group.set_title(&format!("{all}, {silent}"));
             self.add_asked(&asked);
         }

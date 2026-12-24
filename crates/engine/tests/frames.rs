@@ -494,6 +494,32 @@ fn files_that_are_no_photos_are_left_out() {
 }
 
 #[test]
+fn damaged_photos_are_left_out_and_named() {
+    let photos = folder("damaged-photos");
+    let copied = |name: &str| {
+        fs::copy(fixture("phone").join(name), photos.join(name)).unwrap();
+        fs::read(photos.join(name)).unwrap()
+    };
+    let mut heic = copied("1-phone.heic");
+    let middle = heic.len() / 2;
+    heic[middle..middle + 200].fill(0);
+    fs::write(photos.join("3-damaged.heic"), heic).unwrap();
+    let jpeg = copied("2-phone.jpg");
+    fs::write(photos.join("4-cut.jpg"), &jpeg[..jpeg.len() * 9 / 10]).unwrap();
+    let settings = Settings {
+        photos: Some(photos),
+        ..film_with_everything()
+    };
+    let (scene, notices) = try_scene("damaged", "slad", &settings);
+    let damaged = ["3-damaged.heic", "4-cut.jpg"].map(|name| Notice::DamagedPhoto {
+        name: name.to_owned(),
+    });
+    assert_eq!(notices, damaged);
+    let scene = scene.unwrap();
+    assert_eq!((scene.photo_count(), scene.photo_files()), (2, 4));
+}
+
+#[test]
 fn pictures_for_slides_have_names_in_the_language_of_the_film() {
     let scene = scene("slides", "slad", &of_size(640, 360));
     let slides = folder("slides-saved");

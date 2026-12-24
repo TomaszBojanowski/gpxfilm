@@ -154,9 +154,15 @@ pub enum Notice {
         /// The name of its file.
         name: String,
     },
-    /// A photo is in the HEIC format of phones, which this ffmpeg cannot
-    /// read; the film leaves it out.
+    /// A photo in the HEIC format of phones could not be read: its file is
+    /// damaged or this ffmpeg is too old; the film leaves it out.
     HeicPhoto {
+        /// The name of its file.
+        name: String,
+    },
+    /// The picture in the file of a photo is damaged; the film leaves it
+    /// out.
+    DamagedPhoto {
         /// The name of its file.
         name: String,
     },
@@ -327,8 +333,9 @@ impl std::fmt::Display for Notice {
             ),
             Self::HeicPhoto { name } => write!(
                 f,
-                "Skipping the photo {name}: this ffmpeg cannot read HEIC photos (it takes 8.1 or newer, with HEVC). Save it as JPEG."
+                "Skipping the photo {name}: its file is damaged or this ffmpeg is too old for HEIC (it takes 8.1 or newer, with HEVC)."
             ),
+            Self::DamagedPhoto { name } => write!(f, "Skipping the damaged photo {name}."),
             Self::NothingToColorBy => write!(
                 f,
                 "The track has no data to color the route by – keeping one color."

@@ -77,6 +77,23 @@ impl TileGrid {
             .collect()
     }
 
+    // Those of them that the pixels of a frame with a share above 0 are read
+    // from.
+    pub(super) fn tiles_over(&self, view: &View, shares: &[f32]) -> Vec<TileAt> {
+        let side = self.tile_px as usize;
+        let (columns, rows) = self.samples(view);
+        let mut read = vec![false; self.count()];
+        for (line, (row, _)) in shares.chunks_exact(columns.len()).zip(rows) {
+            for (_, (column, _)) in line.iter().zip(&columns).filter(|(share, _)| **share > 0.0) {
+                for (x, y) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
+                    read[(column + x) / side * self.down + (row + y) / side] = true;
+                }
+            }
+        }
+        let tiles = self.tiles().into_iter().zip(read);
+        tiles.filter(|(_, read)| *read).map(|(at, _)| at).collect()
+    }
+
     pub(super) fn middle(&self) -> TileAt {
         (
             self.left + (self.across as i64 - 1) / 2,

@@ -8,6 +8,7 @@ use std::io::BufReader;
 use std::path::{Path, PathBuf};
 
 use exif::{Exif, In, Reader, Tag, Value};
+use rayon::prelude::*;
 
 use crate::clock::{Clock, LocalTime};
 use crate::picture::Picture;
@@ -25,6 +26,8 @@ const FARTHEST_M: f64 = 300.0;
 // Photos nearer to each other than this share of the route are shown one
 // after another.
 const SAME_PLACE: f64 = 0.004;
+// A large photo takes a few hundred megabytes while it is read.
+const READ_AT_ONCE: usize = 4;
 
 // A photo on the route.
 pub(crate) struct Photo {
@@ -70,9 +73,8 @@ impl Photos {
                 None => job.notice(Notice::PhotoOffRoute { name: name(path) }),
             }
         }
-        leave_out_unreadable_heic(&mut found, job)?;
         found.sort_by(|a, b| a.share.total_cmp(&b.share));
-        let found = thinned(found, settings.photo_limit);
+        let found = readable(thinned(found, settings.photo_limit), job)?;
         let mut groups: Vec<Vec<Photo>> = Vec::new();
         for photo in found {
             let last = groups.last_mut();
@@ -91,22 +93,34 @@ impl Photos {
     }
 }
 
-// An ffmpeg that reads one HEIC photo reads the others: opening each of them
-// here would take long.
-fn leave_out_unreadable_heic(photos: &mut Vec<Photo>, job: &Job) -> Result<(), Error> {
-    let is_heic = |photo: &Photo| HEIC.contains(&extension(&photo.path).as_str());
-    for photo in photos.iter().filter(|photo| is_heic(photo)) {
+// The photos without those whose picture cannot be read.
+fn readable(photos: Vec<Photo>, job: &Job) -> Result<Vec<Photo>, Error> {
+    let mut can_read = Vec::new();
+    for some in photos.chunks(READ_AT_ONCE) {
         job.check()?;
-        if Picture::read(&photo.path).is_some() {
-            return Ok(());
+        can_read.par_extend(
+            some.par_iter()
+                .map(|photo| Picture::read(&photo.path).is_some()),
+        );
+    }
+    let is_heic = |photo: &Photo| HEIC.contains(&extension(&photo.path).as_str());
+    // An ffmpeg that reads one HEIC photo can read the others.
+    let reads_heic = photos
+        .iter()
+        .zip(&can_read)
+        .any(|(photo, can_read)| *can_read && is_heic(photo));
+    let mut kept = Vec::new();
+    for (photo, can_read) in photos.into_iter().zip(can_read) {
+        let name = name(&photo.path);
+        if can_read {
+            kept.push(photo);
+        } else if is_heic(&photo) && !reads_heic {
+            job.notice(Notice::HeicPhoto { name });
+        } else {
+            job.notice(Notice::DamagedPhoto { name });
         }
     }
-    for photo in photos.extract_if(.., |photo| is_heic(photo)) {
-        job.notice(Notice::HeicPhoto {
-            name: name(&photo.path),
-        });
-    }
-    Ok(())
+    Ok(kept)
 }
 
 fn name(path: &Path) -> String {

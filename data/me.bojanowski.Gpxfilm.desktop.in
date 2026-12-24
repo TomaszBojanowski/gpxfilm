@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 [Desktop Entry]
-Name=Gpxfilm
-Comment=Make films of GPX tracks
+Name=gpxfilm
+Comment=Make films from GPX tracks
 Exec=gpxfilm %U
 Icon=@app_id@
 Terminal=false

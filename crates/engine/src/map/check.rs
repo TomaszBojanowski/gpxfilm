@@ -179,7 +179,7 @@ fn tile(
         ((longitude + 180.0) / 360.0 * across_world) as i64,
         ((1.0 - down) / 2.0 * across_world) as i64,
     );
-    let ask = |tile_px| tiles::tile(source, zoom, tile_px, at, network, job);
+    let ask = |tile_px| tiles::tile(source, zoom, tile_px, at, network, job, None);
     let mut tile_px = tiles::tile_px(source);
     let mut got = ask(tile_px)?;
     if let Got::OtherSize(other_px) = got {

@@ -5,8 +5,8 @@
 of_profile = [
   find_program('sed'),
   '-e', 's|@app_id@|@0@|'.format(app_id),
-  '-e', 's|^Name=Gpxfilm$|Name=@0@|'.format(app_name),
-  '-e', 's|<name>Gpxfilm</name>|<name>@0@</name>|'.format(app_name),
+  '-e', 's|^Name=gpxfilm$|Name=@0@|'.format(app_name),
+  '-e', 's|<name>gpxfilm</name>|<name>@0@</name>|'.format(app_name),
   '@INPUT@',
 ]
 

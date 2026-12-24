@@ -4,16 +4,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gpxfilm: make films of GPX tracks</title>
-<meta name="description" content="A GNOME app that makes a film of a hike, a ride or a run from its GPX track: the route draws itself on a map, with places, peaks, photos and an elevation profile, up to 4K.">
+<title>gpxfilm: make films from GPX tracks</title>
+<meta name="description" content="A GNOME app that turns the GPX track of a hike, a ride or a run into a film: the route draws itself on a map, with places, peaks, photos and an elevation profile, up to 4K.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gpxfilm.bojanowski.me/">
-<meta property="og:title" content="gpxfilm: make films of GPX tracks">
-<meta property="og:description" content="A GNOME app that makes a film of a hike, a ride or a run from its GPX track: the route draws itself on a map, with places, peaks, photos and an elevation profile, up to 4K.">
+<meta property="og:title" content="gpxfilm: make films from GPX tracks">
+<meta property="og:description" content="A GNOME app that turns the GPX track of a hike, a ride or a run into a film: the route draws itself on a map, with places, peaks, photos and an elevation profile, up to 4K.">
 <meta property="og:image" content="https://gpxfilm.bojanowski.me/card.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="The last frame of a film: the route of a loop around Tre Cime di Lavaredo on a relief of the terrain, with the names of huts and peaks, the elevation profile and the distance, ascent and time.">
+<meta property="og:image:alt" content="The last frame of a film: a loop route around Tre Cime di Lavaredo on a shaded relief map, with the names of huts and peaks, the elevation profile and the distance, ascent and time.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta name="color-scheme" content="light dark">
@@ -39,7 +39,7 @@
 </div>
 <div class="intro">
 <div class="icon"><img src="icon.svg" alt="" width="128" height="128"></div>
-<p class="badge">Version 1.1.0</p>
+<p class="badge">Version 1.2.0</p>
 <h1>gpxfilm</h1>
 <p class="lead">gpxfilm turns a GPX track into a film: the route draws itself on a map, with the places you passed and the photos you took.</p>
 <p class="lead-note">For GNOME on Linux, in English and Polish. Films up to 4K at 60 frames per second.</p>
@@ -47,7 +47,7 @@
 <a class="button install" href="https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref">Install</a>
 <a class="button source" href="https://github.com/TomaszBojanowski/gpxfilm">Source on GitHub</a>
 </div>
-<p class="hint">Install downloads a file that opens in GNOME Software. Or in a terminal:</p>
+<p class="hint">The Install button downloads a file that opens in GNOME Software. Or use a terminal:</p>
 <pre class="command" tabindex="0"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
 <details class="repository">
 <summary>Or add the repository</summary>
@@ -64,7 +64,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <div class="zoomable">
 <picture>
 <source srcset="screenshots/film-dark.webp" media="(prefers-color-scheme: dark)">
-<img src="screenshots/film.webp" width="1400" height="929" alt="The window: a frame of the film with the route on a map, the slider of its time, what was done with the file, and the options beside it.">
+<img src="screenshots/film.webp" width="1400" height="929" alt="The window: a frame of the film with the route on a map, the time slider, the activity log, and the options next to it.">
 </picture>
 <a class="zoom-file" href="screenshots/film.webp" aria-labelledby="caption-film"></a>
 <button class="zoom" type="button" popovertarget="zoom-film" aria-labelledby="caption-film"></button>
@@ -75,7 +75,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <button class="zoom-shade" type="button" popovertarget="zoom-film" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
 <picture>
 <source srcset="screenshots/film-dark.webp" media="(prefers-color-scheme: dark)">
-<img src="screenshots/film.webp" width="1400" height="929" loading="lazy" alt="The window: a frame of the film with the route on a map, the slider of its time, what was done with the file, and the options beside it.">
+<img src="screenshots/film.webp" width="1400" height="929" loading="lazy" alt="The window: a frame of the film with the route on a map, the time slider, the activity log, and the options next to it.">
 </picture>
 <p id="zoom-caption-film">The preview is the film itself, not a sketch of it</p>
 </dialog>
@@ -85,7 +85,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <div class="zoomable">
 <picture>
 <source srcset="screenshots/intro-dark.webp" media="(prefers-color-scheme: dark)">
-<img src="screenshots/intro.webp" width="1400" height="929" loading="lazy" alt="The options of the intro: how long the flight takes, how many peaks and towns to name and how far from the start.">
+<img src="screenshots/intro.webp" width="1400" height="929" loading="lazy" alt="The intro options: how long the flight takes, how many peaks and towns to name and how far from the start.">
 </picture>
 <a class="zoom-file" href="screenshots/intro.webp" aria-labelledby="caption-intro"></a>
 <button class="zoom" type="button" popovertarget="zoom-intro" aria-labelledby="caption-intro"></button>
@@ -96,7 +96,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <button class="zoom-shade" type="button" popovertarget="zoom-intro" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
 <picture>
 <source srcset="screenshots/intro-dark.webp" media="(prefers-color-scheme: dark)">
-<img src="screenshots/intro.webp" width="1400" height="929" loading="lazy" alt="The options of the intro: how long the flight takes, how many peaks and towns to name and how far from the start.">
+<img src="screenshots/intro.webp" width="1400" height="929" loading="lazy" alt="The intro options: how long the flight takes, how many peaks and towns to name and how far from the start.">
 </picture>
 <p id="zoom-caption-intro">The intro names the peaks and towns around the route</p>
 </dialog>
@@ -105,7 +105,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <div class="zoomable">
 <picture>
 <source srcset="screenshots/labels-dark.webp" media="(prefers-color-scheme: dark)">
-<img src="screenshots/labels.webp" width="1400" height="929" loading="lazy" alt="The options of the labels: how many places and peaks to name, their style and size, and the labels of this film, each of which can be renamed or left out.">
+<img src="screenshots/labels.webp" width="1400" height="929" loading="lazy" alt="The label options: how many places and peaks to name, their style and size, and the labels of this film, each of which can be renamed or left out.">
 </picture>
 <a class="zoom-file" href="screenshots/labels.webp" aria-labelledby="caption-labels"></a>
 <button class="zoom" type="button" popovertarget="zoom-labels" aria-labelledby="caption-labels"></button>
@@ -116,7 +116,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <button class="zoom-shade" type="button" popovertarget="zoom-labels" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
 <picture>
 <source srcset="screenshots/labels-dark.webp" media="(prefers-color-scheme: dark)">
-<img src="screenshots/labels.webp" width="1400" height="929" loading="lazy" alt="The options of the labels: how many places and peaks to name, their style and size, and the labels of this film, each of which can be renamed or left out.">
+<img src="screenshots/labels.webp" width="1400" height="929" loading="lazy" alt="The label options: how many places and peaks to name, their style and size, and the labels of this film, each of which can be renamed or left out.">
 </picture>
 <p id="zoom-caption-labels">Every label can be renamed or left out</p>
 </dialog>
@@ -148,7 +148,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <nav class="toc" aria-label="Contents">
 <ul>
 <li><a href="#how">From a track to a film</a></li>
-<li><a href="#what">What can be on a film</a></li>
+<li><a href="#what">What a film can show</a></li>
 <li><a href="#maps">Maps</a></li>
 <li><a href="#install">Install</a></li>
 <li><a href="#terminal">In the terminal</a></li>
@@ -157,44 +157,44 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <main id="main">
 <section id="how" aria-labelledby="how-title">
 <h2 id="how-title">From a track to a film</h2>
-<p>Open a GPX file from your watch, phone or a website. gpxfilm reads the route, downloads the map of its area and shows the finished film at once: move the slider to see any moment of it, or play it.</p>
-<p>The options are beside the film, and each change is shown in the preview. The intro flies from the map of the whole country down to the route and names the towns and the highest peaks around.</p>
-<p>Then choose the size and the format. A film is made in the background of the window, and it says how long it still takes.</p>
+<p>Open a GPX file from a watch, a phone or a website. gpxfilm reads the route, downloads the map of the area and shows you the finished film: move the slider to any moment, or play it.</p>
+<p>The options are next to the film, and the preview shows every change. The intro flies from the map of the whole country down to the route and names the towns and the highest peaks nearby.</p>
+<p>Then choose the size and the format. The window shows the progress of the export and how much time is left.</p>
 <figure class="film">
-<video src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="The last frame of a film: the route of a loop around Tre Cime di Lavaredo on a relief of the terrain, with the names of huts and peaks, the elevation profile and the distance, ascent and time."></video>
+<video src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="The last frame of a film: a loop route around Tre Cime di Lavaredo on a shaded relief map, with the names of huts and peaks, the elevation profile and the distance, ascent and time."></video>
 <figcaption>A film made with gpxfilm, with the intro and the outro. The track is made up.</figcaption>
 </figure>
 </section>
 
 <section id="what" aria-labelledby="what-title">
-<h2 id="what-title">What can be on a film</h2>
+<h2 id="what-title">What a film can show</h2>
 <ul>
-<li>Huts, passes, peaks and villages along the route, with their elevation and when you were there. Rename them, leave some out or add your own.</li>
-<li>Photos, shown where they were taken, by their time or GPS position.</li>
-<li>The stops: the film waits at the longer ones.</li>
+<li>Huts, passes, peaks and villages along the route, with their elevation and the time you were there. You can rename them, leave some out or add your own.</li>
+<li>Photos, shown where they were taken, matched by time or GPS position.</li>
+<li>Stops: the film pauses at the longer ones.</li>
 <li>The elevation profile, and counters with the time, elevation, speed and heart rate.</li>
 <li>The route colored by slope, speed, heart rate or elevation.</li>
-<li>The intro, a closing card with the numbers of the track, your logo and music.</li>
-<li>Texts in English or in Polish.</li>
+<li>The intro, a closing summary card, your logo and music.</li>
+<li>Text in English or Polish.</li>
 </ul>
 </section>
 
 <section id="maps" aria-labelledby="maps-title">
-<h2 id="maps-title">Maps, and what they learn</h2>
-<p>Your GPX file and your photos are not sent anywhere. gpxfilm downloads maps from public servers, so they see which area is asked for; with the intro, that includes the start of the track. What was downloaded is kept for the next film. In Preferences you can name your own servers of Nominatim and Overpass.</p>
+<h2 id="maps-title">Maps and privacy</h2>
+<p>Your GPX file and your photos are not sent anywhere. gpxfilm downloads maps from public servers, so they see which area is requested; with the intro, that includes the start of the track. Downloads are kept for later films. In Preferences you can set your own Nominatim and Overpass servers.</p>
 <div class="table">
 <table>
 <thead><tr><th scope="col">Background</th><th scope="col">Source</th></tr></thead>
 <tbody>
-<tr><th scope="row">Relief of the terrain</th><td data-label="Source"><a href="https://mapterhorn.com/attribution/">Mapterhorn</a>, with roads, water and names from © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL)</td></tr>
+<tr><th scope="row">Shaded relief</th><td data-label="Source"><a href="https://mapterhorn.com/attribution/">Mapterhorn</a>, with roads, water and names from © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL)</td></tr>
 <tr><th scope="row">Hiking map</th><td data-label="Source"><a href="https://opentopomap.org/about">OpenTopoMap</a> (CC BY-SA)</td></tr>
-<tr><th scope="row">Satellite images</th><td data-label="Source"><a href="https://cloudless.eox.at/">EOxCloudless</a> 2016 by EOX (CC BY 4.0), with modified Copernicus Sentinel data</td></tr>
-<tr><th scope="row">Aerial photos</th><td data-label="Source">public institutions of 20 countries, named on the film</td></tr>
-<tr><th scope="row">Your own map</th><td data-label="Source">an address of tiles or of a WMS</td></tr>
+<tr><th scope="row">Satellite imagery</th><td data-label="Source"><a href="https://cloudless.eox.at/">EOxCloudless</a> 2016 by EOX (CC BY 4.0), with modified Copernicus Sentinel data</td></tr>
+<tr><th scope="row">Aerial photos</th><td data-label="Source">public institutions in 20 countries, credited in the film</td></tr>
+<tr><th scope="row">Custom map</th><td data-label="Source">a tile or WMS address</td></tr>
 </tbody>
 </table>
 </div>
-<p>The film has the credit of its map in the corner. Keep it visible when you publish the film: the licenses of the maps ask for it.</p>
+<p>The map credit is in the corner of the film. Keep it visible when you publish the film: the map licenses require it.</p>
 </section>
 
 <section id="install" aria-labelledby="install-title">
@@ -206,10 +206,10 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
 flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <h3 id="terminal">In the terminal</h3>
-<p>The Flatpak also has the command <code>gpxfilm-cli</code>, with the same engine and more options. Let it see the folder with your files:</p>
+<p>The Flatpak also includes the command <code>gpxfilm-cli</code>, with the same engine and more options. Give it access to the folder with your files:</p>
 <pre><code>flatpak run --command=gpxfilm-cli --filesystem="$PWD" me.bojanowski.Gpxfilm track.gpx -o film.mp4</code></pre>
 <h3>On a Mac</h3>
-<p>The older version 0.2, in Python, also runs on macOS. It gets no new features and is on the branch <a href="https://github.com/TomaszBojanowski/gpxfilm/tree/python">python</a>.</p>
+<p>The older version 0.2, in Python, also runs on macOS. It gets no new features and lives on the <a href="https://github.com/TomaszBojanowski/gpxfilm/tree/python">python</a> branch.</p>
 </section>
 </main>
 
@@ -221,7 +221,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <li><a href="https://flatpak.bojanowski.me/">Flatpak repository</a></li>
 <li><a href="https://buymeacoffee.com/sojer2005">Buy me a coffee</a></li>
 </ul>
-<p>This website is part of gpxfilm and is licensed under GPL-3.0-or-later. It uses no cookies, no tracking and no scripts. The maps in the pictures and in the film: © OpenStreetMap contributors (ODbL), Mapterhorn.</p>
+<p>This website is part of gpxfilm and is licensed under GPL-3.0-or-later. It uses no cookies, no tracking and no scripts. Maps in the screenshots and the film: © OpenStreetMap contributors (ODbL), Mapterhorn.</p>
 <p>gpxfilm was made with the help of AI.</p>
 </footer>
 </div>

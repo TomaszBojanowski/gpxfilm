@@ -4,6 +4,7 @@
 // colours. HEIC, the format of phones, is read by ffmpeg.
 
 use std::fs;
+use std::io::Cursor;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
@@ -21,9 +22,15 @@ pub(crate) struct Picture {
 
 impl Picture {
     pub(crate) fn read(path: &Path) -> Option<Self> {
-        let reader = ImageReader::open(path).ok()?.with_guessed_format().ok()?;
-        if reader.format().is_none() {
-            return Self::read_heic(path);
+        let file = fs::read(path).ok()?;
+        let reader = ImageReader::new(Cursor::new(&file))
+            .with_guessed_format()
+            .ok()?;
+        match reader.format() {
+            None => return Self::read_heic(path, &file),
+            // It would be read with grey in place of the rest.
+            Some(ImageFormat::Jpeg) if is_cut_short(&file) => return None,
+            Some(_) => {}
         }
         let mut decoder = reader.into_decoder().ok()?;
         let orientation = decoder.orientation().ok()?;
@@ -37,9 +44,8 @@ impl Picture {
     // ffmpeg turns the photo the right way up, but drops its profile. An
     // ffmpeg older than 8.1 gives one tile of the many a phone makes a photo
     // of, and no error.
-    fn read_heic(path: &Path) -> Option<Self> {
-        let file = fs::read(path).ok()?;
-        let header = HeicHeader::read(&file)?;
+    fn read_heic(path: &Path, file: &[u8]) -> Option<Self> {
+        let header = HeicHeader::read(file)?;
         let made = Command::new("ffmpeg")
             .args(["-loglevel", "error", "-i"])
             .arg(path)
@@ -77,6 +83,26 @@ impl Picture {
         to_srgb.transform(pixels, &mut converted).ok()?;
         Some(converted)
     }
+}
+
+// Whether a JPEG file ends before its picture does. The picture comes after
+// segments, each with its marker and its length in 2 bytes each, and has the
+// marker of the end behind it.
+fn is_cut_short(jpeg: &[u8]) -> bool {
+    const PICTURE: [u8; 2] = [0xff, 0xda];
+    const END: [u8; 2] = [0xff, 0xd9];
+    let mut rest = jpeg.get(2..).unwrap_or_default();
+    while let Some((marker, segment)) = rest.split_first_chunk::<2>() {
+        if *marker == PICTURE {
+            return !segment.windows(2).any(|pair| pair == END);
+        }
+        let Some(length) = segment.first_chunk::<2>() else {
+            break;
+        };
+        let length = usize::from(u16::from_be_bytes(*length));
+        rest = segment.get(length..).unwrap_or_default();
+    }
+    true
 }
 
 struct HeicHeader {

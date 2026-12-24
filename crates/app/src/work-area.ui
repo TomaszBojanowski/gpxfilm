@@ -79,7 +79,7 @@
               <object class="GtkListBox" id="events">
                 <property name="selection-mode">none</property>
                 <accessibility>
-                  <property name="label" translatable="yes">What was done</property>
+                  <property name="label" translatable="yes">Activity log</property>
                 </accessibility>
               </object>
             </property>

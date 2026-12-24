@@ -3,6 +3,7 @@
 // The map backgrounds made of tiles: where they come from, how deep they
 // go and whom to credit.
 
+use super::countries::countries;
 use crate::view::View;
 
 pub(super) const TERRAIN_CREDIT: &str = "Terrain: Mapterhorn";
@@ -79,6 +80,24 @@ pub(super) fn aerial(country: &str) -> Vec<Source> {
         .filter(|source| source.country == country)
         .map(Aerial::source)
         .collect()
+}
+
+// The aerial photos of the countries at some of the places, without those
+// of `own`.
+pub(super) fn aerial_near(places: &[(f64, f64)], own: &[Source]) -> Vec<Source> {
+    let mut near: Vec<Source> = Vec::new();
+    if places.is_empty() {
+        return near;
+    }
+    for country in countries() {
+        let mut photos = aerial(&country.code);
+        // Two countries can be on the same photos.
+        photos.retain(|photo| own.iter().chain(&near).all(|other| other.url != photo.url));
+        if !photos.is_empty() && places.iter().any(|place| country.is_near(*place)) {
+            near.extend(photos);
+        }
+    }
+    near
 }
 
 impl Aerial {
@@ -564,7 +583,7 @@ pub(super) const AERIAL: &[Aerial] = &[
 
 #[cfg(test)]
 mod tests {
-    use super::{SATELLITE_CREDIT, aerial};
+    use super::{SATELLITE_CREDIT, aerial, aerial_near};
     use crate::projection::Projection;
     use crate::texts::Texts;
     use crate::view::View;
@@ -599,6 +618,30 @@ mod tests {
         assert!(saarland.iter().any(|credit| credit.contains("LVGL-SL")));
         let slovakia = "Ortofotomozaika SR © GKÚ Bratislava, NLC, CC BY 4.0, edited";
         assert_eq!(near("SK", 49.16, 20.13), [slovakia]);
+    }
+
+    #[test]
+    fn the_photos_beyond_a_border_are_those_of_the_countries_there() {
+        let beyond = |country: &str, place: (f64, f64)| -> Vec<String> {
+            let photos = aerial_near(&[place], &aerial(country));
+            photos.into_iter().map(|source| source.credit).collect()
+        };
+        let has = |credits: &[String], owner: &str| {
+            assert_eq!(credits.len(), 1, "{credits:?}");
+            assert!(credits[0].contains(owner), "{credits:?}");
+        };
+        // Morskie Oko and the lake Štrbské pleso.
+        has(&beyond("SK", (49.197, 20.07)), "geoportal.gov.pl");
+        has(&beyond("PL", (49.121, 20.06)), "GKÚ");
+        // The summit of Rysy, 2 km inside Slovakia on the borders the
+        // program has.
+        has(&beyond("SK", (49.1795, 20.0881)), "geoportal.gov.pl");
+        // Liechtenstein is on the photos of Switzerland.
+        has(&beyond("AT", (47.14, 9.52)), "swisstopo");
+        has(&beyond("CH", (47.14, 9.52)), "basemap.at");
+        // Warsaw, and a country without photos.
+        assert!(beyond("PL", (52.23, 21.01)).is_empty());
+        assert!(beyond("PL", (53.9, 27.56)).is_empty());
     }
 
     #[test]

@@ -109,8 +109,8 @@ impl WorkArea {
     pub(crate) fn tell_track(&self, track: &Track) {
         let points = track.point_count();
         let read = ngettext(
-            "Read the route: {n} point, {distance}",
-            "Read the route: {n} points, {distance}",
+            "Route loaded: {n} point, {distance}",
+            "Route loaded: {n} points, {distance}",
             points as u32,
         );
         let read = read.replace("{n}", &points.to_string());

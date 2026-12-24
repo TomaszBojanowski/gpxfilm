@@ -192,9 +192,9 @@ impl ExportDialog {
         let able = imp.able.get();
         let has_codec = able.is_none_or(|able| able.codec[codec]);
         let about = if !has_codec {
-            gettext("The ffmpeg of this computer cannot make this format")
+            gettext("ffmpeg on this computer does not support this format")
         } else if codec == 0 {
-            gettext("Every device plays it")
+            gettext("Plays on every device")
         } else {
             gettext("For newer phones, computers and TVs")
         };

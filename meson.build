@@ -2,7 +2,7 @@
 
 project(
   'gpxfilm',
-  version: '1.1.0',
+  version: '1.2.0',
   license: 'GPL-3.0-or-later',
   meson_version: '>= 1.6.0',
 )
@@ -21,10 +21,10 @@ base_id = 'me.bojanowski.Gpxfilm'
 # settings stay shared.
 if get_option('profile') == 'development'
   app_id = base_id + '.Devel'
-  app_name = 'Gpxfilm (Devel)'
+  app_name = 'gpxfilm (Devel)'
 else
   app_id = base_id
-  app_name = 'Gpxfilm'
+  app_name = 'gpxfilm'
 endif
 
 # GNOME 51 is the minimum.

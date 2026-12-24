@@ -14,6 +14,8 @@ const COAST_DEG: f64 = 0.5;
 // Parts of a country farther from its main one than this many times its
 // size are left out (French Guiana, the Canary Islands).
 const FAR: f64 = 1.2;
+// The borders lie up to 4 km off the real ones.
+const BORDER_OFF_DEG: f64 = 0.04;
 // The map has no poles.
 const NEAREST_POLE_DEG: f64 = 84.0;
 
@@ -77,6 +79,25 @@ impl Country {
             Language::English => &self.name,
             Language::Polish => &self.polish_name,
         }
+    }
+
+    // Whether a place lies in it, as far as its borders can tell.
+    pub(super) fn is_near(&self, (latitude, longitude): (f64, f64)) -> bool {
+        let east = latitude.to_radians().cos();
+        // From the place, in degrees of latitude.
+        let away = |(x, y): &(f64, f64)| ((x - longitude) * east, y - latitude);
+        let is_close = |(from, to): (&(f64, f64), &(f64, f64))| {
+            let ((x, y), (to_x, to_y)) = (away(from), away(to));
+            let (across, up) = (to_x - x, to_y - y);
+            let length = across.hypot(up).max(f64::MIN_POSITIVE);
+            // How far along the line its nearest point lies.
+            let along = (-(x * across + y * up) / length).clamp(0.0, length) / length;
+            (x + along * across).hypot(y + along * up) < BORDER_OFF_DEG
+        };
+        self.borders.iter().any(|ring| {
+            let next = ring.iter().cycle().skip(1);
+            inside(ring, latitude, longitude) || ring.iter().zip(next).any(is_close)
+        })
     }
 
     pub(crate) fn label_at(&self, projection: Projection) -> MapPoint {

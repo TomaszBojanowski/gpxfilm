@@ -2,7 +2,9 @@
 
 // One tile: asked for, kept in the cache, and read as a picture.
 
+use std::cell::Cell;
 use std::fs;
+use std::time::{Duration, Instant};
 
 use image::imageops::{self, FilterType};
 
@@ -18,6 +20,8 @@ use crate::{Error, Job, Network};
 const TILE_PX: u32 = 256;
 const WMS_TILE_PX: u32 = 512;
 const TILE_TIMEOUT_S: u64 = 20;
+// A tile that comes slowly may take longer when only silence ends the wait.
+const SLOW_TILE_TIMEOUT_S: u64 = 120;
 // After each download: tile servers, and the slower WMS servers.
 const PAUSE_S: f64 = 0.1;
 const WMS_PAUSE_S: f64 = 0.5;
@@ -36,7 +40,7 @@ const OPAQUE: u8 = 128;
 const WHITE: u8 = 252;
 const BLACK: u8 = 3;
 const EVEN_SHARE: f64 = 0.01;
-const EVEN_PATCH_PX: usize = 33;
+pub(super) const EVEN_PATCH_PX: usize = 33;
 
 pub(in crate::map) struct Tile {
     pub(in crate::map) pixels: Vec<[u8; 3]>,
@@ -61,6 +65,14 @@ pub(in crate::map) struct Failure {
     pub(in crate::map) silent: bool,
 }
 
+impl Failure {
+    const LAST: Self = Self {
+        wait_s: 0.0,
+        ask_again: false,
+        silent: false,
+    };
+}
+
 // The size of the tiles a source is first asked for.
 pub(in crate::map) fn tile_px(source: &Source) -> u32 {
     if source.is_wms() {
@@ -70,7 +82,9 @@ pub(in crate::map) fn tile_px(source: &Source) -> u32 {
     }
 }
 
-// One try for a tile, or the tile from the cache.
+// One try for a tile, or the tile from the cache. With `patience`, how long
+// servers may still keep the film waiting for nothing, a failure is the last
+// one of its server: nobody asks that server again for some time.
 pub(in crate::map) fn tile(
     source: &Source,
     zoom: u8,
@@ -78,6 +92,7 @@ pub(in crate::map) fn tile(
     at: TileAt,
     network: &Network,
     job: &Job,
+    patience: Option<&Cell<Duration>>,
 ) -> Result<Got, Error> {
     job.check()?;
     let (x, y) = on_map(zoom, at);
@@ -90,13 +105,30 @@ pub(in crate::map) fn tile(
     ));
     let kept = net::kept(&path, None);
     let fresh = kept.is_none();
+    let asked_at = Instant::now();
+    let failed = |failure| {
+        let Some(patience) = patience else {
+            return Got::Failed(failure);
+        };
+        net::remember_failure(&source.url, asked_at);
+        patience.set(patience.get().saturating_sub(asked_at.elapsed()));
+        Got::Failed(Failure::LAST)
+    };
     let bytes = if let Some(bytes) = kept {
         bytes
     } else {
+        if patience.is_some() && net::has_failed(&source.url) {
+            return Ok(Got::Failed(Failure::LAST));
+        }
         let request = Request {
             url: &tile_url(&source.url, zoom, x, y, tile_px),
             query: None,
-            timeout_s: TILE_TIMEOUT_S,
+            timeout_s: if patience.is_some() {
+                SLOW_TILE_TIMEOUT_S
+            } else {
+                TILE_TIMEOUT_S
+            },
+            longest_silence: patience.map(Cell::get),
             tries: 1,
         };
         let answer = net::fetch(&request, job)?;
@@ -108,7 +140,12 @@ pub(in crate::map) fn tile(
         net::rest(pause_s, job)?;
         match answer {
             Ok(bytes) => bytes,
-            Err(refusal) => return Ok(refused(&refusal)),
+            Err(refusal) => {
+                return Ok(match refused(&refusal) {
+                    Got::Failed(failure) => failed(failure),
+                    got => got,
+                });
+            }
         }
     };
     let Ok(picture) = image::load_from_memory(&bytes) else {
@@ -117,21 +154,9 @@ pub(in crate::map) fn tile(
             // When it cannot be removed, the next film finds it again.
             let _ = fs::remove_file(&path);
         }
-        let blank = bytes.iter().all(u8::is_ascii_whitespace);
-        let start = &bytes[..bytes.len().min(4096)];
-        let out_of_range = start
-            .windows(OUT_OF_RANGE.len())
-            .any(|text| text == OUT_OF_RANGE);
-        return Ok(if blank || out_of_range {
-            Got::NoData
-        } else {
-            // A page or an error report instead of the picture, or one
-            // cut short.
-            Got::Failed(Failure {
-                wait_s: 0.0,
-                ask_again: true,
-                silent: false,
-            })
+        return Ok(match not_a_picture(&bytes) {
+            Got::Failed(failure) if fresh => failed(failure),
+            got => got,
         });
     };
     if fresh {
@@ -176,6 +201,26 @@ fn refused(refusal: &Refusal) -> Got {
             ask_again: true,
             silent: true,
         }),
+    }
+}
+
+// What an answer without a picture means.
+fn not_a_picture(bytes: &[u8]) -> Got {
+    let blank = bytes.iter().all(u8::is_ascii_whitespace);
+    let start = &bytes[..bytes.len().min(4096)];
+    let out_of_range = start
+        .windows(OUT_OF_RANGE.len())
+        .any(|text| text == OUT_OF_RANGE);
+    if blank || out_of_range {
+        Got::NoData
+    } else {
+        // A page or an error report instead of the picture, or one cut
+        // short.
+        Got::Failed(Failure {
+            wait_s: 0.0,
+            ask_again: true,
+            silent: false,
+        })
     }
 }
 

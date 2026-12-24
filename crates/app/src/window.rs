@@ -229,7 +229,7 @@ impl GpxfilmWindow {
         let dialog = adw::AlertDialog::new(
             Some(&gettext("Stop the Export?")),
             Some(&gettext(
-                "The film is not finished. Closing the app stops it.",
+                "The film is not finished. Closing the app stops the export.",
             )),
         );
         dialog.add_response("go-on", &gettext("_Keep Exporting"));
