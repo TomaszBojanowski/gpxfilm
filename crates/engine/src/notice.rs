@@ -200,21 +200,12 @@ impl std::fmt::Display for SourceTrouble {
             tiles,
         } = self;
         if *tiles == 0 {
-            write!(f, "the server does not answer or returns errors ({source})")
+            write!(f, "The server does not answer ({source}).")
         } else {
             write!(
                 f,
-                "the server did not return {missing} of {tiles} tiles even after retries ({source})"
+                "The server did not return {missing} of {tiles} tiles ({source})."
             )
-        }
-    }
-}
-
-impl TrackKind {
-    fn one(self) -> &'static str {
-        match self {
-            Self::Track => "track",
-            Self::Route => "route",
         }
     }
 }
@@ -222,11 +213,9 @@ impl TrackKind {
 impl std::fmt::Display for MadeUpTimes {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::StartsIn { year } => write!(f, "start in {year}"),
-            Self::Gap { days } => write!(f, "a gap of {days:.0} days between points"),
-            Self::Speed { km_per_h } => {
-                write!(f, "{km_per_h:.0} km/h on average between points")
-            }
+            Self::StartsIn { year } => write!(f, "they start in {year}"),
+            Self::Gap { days } => write!(f, "{days:.0} days between points"),
+            Self::Speed { km_per_h } => write!(f, "{km_per_h:.0} km/h on average"),
         }
     }
 }
@@ -234,115 +223,127 @@ impl std::fmt::Display for MadeUpTimes {
 impl std::fmt::Display for UnusableElevation {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Flat { elevation_m } => write!(f, "{elevation_m} m everywhere"),
-            Self::Sparse { percent } => {
-                write!(f, "only {percent}% of the points have an elevation")
-            }
+            Self::Flat { elevation_m } => write!(
+                f,
+                "The elevation in the file is the same everywhere ({elevation_m} m), so it is taken from the map."
+            ),
+            Self::Sparse { percent } => write!(
+                f,
+                "Much of the elevation is missing from the file (only {percent}% of the points have it), so it is taken from the map."
+            ),
             Self::Gap { length_m } => write!(
                 f,
-                "a gap in the elevation over {length_m:.0} m of the track"
+                "Much of the elevation is missing from the file (a gap of {length_m:.0} m), so it is taken from the map."
             ),
         }
     }
 }
 
+// The ending of a noun after a number.
+fn plural(count: usize) -> &'static str {
+    if count == 1 { "" } else { "s" }
+}
+
+// The sentences are those of the window, with the details it leaves out.
 impl std::fmt::Display for Notice {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::SkippedPointsWithoutPosition { count } => {
+            Self::SkippedPointsWithoutPosition { count } => write!(
+                f,
+                "Skipped {count} point{} with wrong or missing coordinates.",
+                plural(*count)
+            ),
+            Self::SkippedPointsBeyondMap { count } => write!(
+                f,
+                "Skipped {count} point{} too close to a pole.",
+                plural(*count)
+            ),
+            Self::SeveralTracks { tracks, .. } => {
                 write!(
                     f,
-                    "Skipped points with wrong or missing coordinates: {count}."
-                )
-            }
-            Self::SkippedPointsBeyondMap { count } => {
-                write!(f, "Skipped points off the map, too near a pole: {count}.")
-            }
-            Self::SeveralTracks { kind, tracks } => {
-                write!(f, "The file has {} {}s:", tracks.len(), kind.one())?;
+                    "The file has {} tracks. You can choose one with --track N:",
+                    tracks.len()
+                )?;
                 for (number, track) in (1..).zip(tracks) {
-                    let name = track.name.as_deref().unwrap_or("unnamed");
+                    let name = track.name.as_deref().unwrap_or("Unnamed");
                     write!(f, "\n  {number}. {name} – {:.1} km", track.length_km)?;
                 }
                 Ok(())
             }
-            Self::JoinedTracks { kind } => write!(
+            Self::JoinedTracks { .. } => write!(
                 f,
-                "Each {0} starts where the previous one ends – joining them into one. Choose one of them with --track N.",
-                kind.one()
+                "Each track starts where the previous one ends, so they are joined into one."
             ),
             Self::LongestStretch {
-                kind, first, last, ..
-            } if first == last => write!(
-                f,
-                "The {0}s do not all touch – drawing the longest stretch: {0} {first}. Choose another with --track N.",
-                kind.one()
-            ),
-            Self::LongestStretch {
-                kind, first, last, ..
+                first, last, of, ..
             } => write!(
                 f,
-                "The {0}s do not all touch – drawing the longest stretch: {0}s {first}–{last}. Choose another with --track N.",
-                kind.one()
+                "Not all of the tracks connect. The film shows the longest connected stretch: {first}–{last} of {of}."
             ),
-            Self::ChosenTrack { kind, number } => write!(f, "Drawing {} {number}.", kind.one()),
-            Self::FewTimes { percent } => {
-                write!(
-                    f,
-                    "Only {percent}% of the points have a time – drawing the track without times."
-                )
-            }
+            Self::ChosenTrack { number, .. } => write!(f, "The film shows track number {number}."),
+            Self::FewTimes { percent } => write!(
+                f,
+                "Only {percent}% of the points have a time, so the film has no times."
+            ),
             Self::MadeUpTimes(why) => write!(
                 f,
-                "The times in the file look made up ({why}) – drawing the track as a route without times. If they are real, use --keep-times."
+                "The times in the file look made up ({why}), so the film has no times. You can keep them with --keep-times."
             ),
-            Self::SkippedPointsWithoutTime { count } => {
-                write!(
-                    f,
-                    "Skipped points without a time or with a wrong time: {count}."
-                )
-            }
+            Self::SkippedPointsWithoutTime { count } => write!(
+                f,
+                "Skipped {count} point{} without a time or with a wrong one.",
+                plural(*count)
+            ),
             Self::TimesStandStill => write!(
                 f,
-                "The times in the file do not move forward – drawing the track without them."
+                "The times in the file do not increase, so the film has no times."
             ),
             Self::SkippedSpikes { count } => {
-                write!(f, "Skipped GPS jumps (points far off the track): {count}.")
+                write!(f, "Skipped {count} GPS jump{}.", plural(*count))
             }
-            Self::UnusableElevation(why) => {
-                write!(f, "The elevation in the file is not usable ({why}).")
-            }
+            Self::UnusableElevation(why) => write!(f, "{why}"),
             Self::SparseHeartRate => write!(
                 f,
-                "The heart rate reading covers less than 20% of the route – leaving it out."
+                "The heart rate covers too little of the route (less than 20%) and is left out."
             ),
             Self::NoisyElevation { file_m, model_m } => write!(
                 f,
-                "The elevation in the file is very noisy (total ascent {file_m:.0} m, {model_m:.0} m by the terrain model) – taking it from the terrain model."
+                "The elevation in the file is very noisy (ascent {file_m:.0} m, {model_m:.0} m by the terrain model), so it is taken from the map."
             ),
             Self::NoTerrainModel { reason } => write!(
                 f,
-                "Could not download the terrain model along the track ({reason}) – taking the ascent from the file alone."
+                "The terrain model along the route could not be downloaded ({reason}). The ascent comes from the file."
             ),
-            Self::UnreadableLabel { line } => write!(f, "Label line not understood: {line}"),
-            Self::OpenH264 => write!(f, "This ffmpeg has no libx264 – encoding with libopenh264."),
+            Self::UnreadableLabel { line } => write!(
+                f,
+                "This line of the custom labels could not be read: {line}"
+            ),
+            Self::OpenH264 => write!(
+                f,
+                "The film is encoded with OpenH264 (this ffmpeg has no libx264)."
+            ),
             Self::PhotoOffRoute { name } => write!(
                 f,
-                "Skipping the photo {name}: neither its time nor its position matches the route."
+                "Neither the time nor the position of the photo {name} matches the route."
             ),
             Self::HeicPhoto { name } => write!(
                 f,
-                "Skipping the photo {name}: its file is damaged or this ffmpeg is too old for HEIC (it takes 8.1 or newer, with HEVC)."
+                "The photo {name} could not be read and is left out: its file is damaged or ffmpeg is too old. HEIC photos need ffmpeg 8.1 or newer (with HEVC)."
             ),
-            Self::DamagedPhoto { name } => write!(f, "Skipping the damaged photo {name}."),
+            Self::DamagedPhoto { name } => {
+                write!(f, "The photo {name} is left out: its file is damaged.")
+            }
             Self::NothingToColorBy => write!(
                 f,
-                "The track has no data to color the route by – keeping one color."
+                "The file has no data to color the route by, so the route has one color."
             ),
-            Self::NoPlaceName { reason } => write!(f, "Could not get the place name: {reason}"),
+            Self::NoPlaceName { reason } => write!(
+                f,
+                "The name of the place could not be downloaded ({reason})."
+            ),
             Self::NoIntro => write!(
                 f,
-                "The route takes up too much of its country – leaving out the intro."
+                "The route takes up too much of its country, so there is no intro."
             ),
             Self::Map(notice) => write!(f, "{notice}"),
         }
@@ -395,40 +396,44 @@ pub enum MapNotice {
 impl std::fmt::Display for MapNotice {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::OverpassFailed { server, reason } => {
-                write!(f, "OpenStreetMap: {server} failed: {reason}")
-            }
+            Self::OverpassFailed { server, reason } => write!(
+                f,
+                "The OpenStreetMap server {server} did not answer ({reason})."
+            ),
             Self::NoFeatures => write!(
                 f,
-                "No OpenStreetMap data – the map will have no roads and lakes."
+                "OpenStreetMap data could not be downloaded. The map has no roads, lakes or names."
             ),
             Self::NoAerialPhotos { country } => write!(
                 f,
-                "No open aerial photos are known for this country ({}) – using Sentinel-2 satellite imagery.",
+                "There are no open aerial photos of this country ({}). The film shows satellite imagery.",
                 country.as_deref().unwrap_or("it could not be determined")
             ),
             Self::SatelliteForAerial { trouble: None } => write!(
                 f,
-                "Aerial photos do not cover this place – using Sentinel-2 satellite imagery."
+                "There are no aerial photos of this place. The film shows satellite imagery."
             ),
             Self::SatelliteForAerial {
                 trouble: Some(trouble),
             } => write!(
                 f,
-                "Aerial photos: {trouble} – using Sentinel-2 satellite imagery for the whole frame."
+                "The film shows satellite imagery instead of aerial photos. {trouble}"
             ),
             Self::TerrainForMap { trouble: None } => write!(
                 f,
-                "The map does not cover this place – keeping the terrain map."
+                "The map does not cover this place. The film shows the terrain."
             ),
             Self::TerrainForMap {
                 trouble: Some(trouble),
-            } => write!(f, "Map: {trouble} – keeping the terrain map."),
+            } => write!(
+                f,
+                "The film shows the terrain instead of the map. {trouble}"
+            ),
             Self::SourcePassedOver { trouble, used } => {
-                write!(f, "Map: {trouble} – using the next source ({used}).")
+                write!(f, "The map comes from another source: {used}. {trouble}")
             }
             Self::GapsFilledElsewhere { trouble } => {
-                write!(f, "Map: {trouble} – another source fills the gaps.")
+                write!(f, "Another source fills the gaps in the map. {trouble}")
             }
         }
     }

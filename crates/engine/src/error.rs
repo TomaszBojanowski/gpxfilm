@@ -9,7 +9,7 @@ use crate::{Codec, TrackKind};
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     /// A file could not be opened or read.
-    #[error("cannot read {path}")]
+    #[error("The file {path} could not be read.")]
     ReadFile {
         /// The file.
         path: PathBuf,
@@ -17,7 +17,7 @@ pub enum Error {
         source: io::Error,
     },
     /// A file could not be written or given its name.
-    #[error("cannot write {path}")]
+    #[error("The file {path} could not be written.")]
     WriteFile {
         /// The file.
         path: PathBuf,
@@ -25,69 +25,71 @@ pub enum Error {
         source: io::Error,
     },
     /// The file is a gzip archive that cannot be unpacked.
-    #[error("the file is a damaged gzip archive")]
+    #[error("The file is a damaged archive (gzip).")]
     DamagedGzip,
     /// The file is a ZIP archive, such as an export of Garmin Connect or a KMZ file.
-    #[error("the file is a ZIP archive: unpack it and choose the .gpx file")]
+    #[error("The file is a ZIP archive. Unpack it and choose the GPX file inside.")]
     ZipArchive,
     /// The file is a FIT file straight from a watch or a bike computer.
-    #[error("the file is a FIT file: export the activity as GPX")]
+    #[error("The file is a FIT file. Export the activity as GPX.")]
     FitFile,
     /// The file is a TCX file.
-    #[error("the file is a TCX file: export the activity as GPX")]
+    #[error("The file is a TCX file. Export the activity as GPX.")]
     TcxFile,
     /// The file is a KML file, such as one from Google Earth.
-    #[error("the file is a KML file: save or convert the route as GPX")]
+    #[error("The file is a KML file. Save the route as GPX.")]
     KmlFile,
     /// The file is XML of another kind.
-    #[error("the file is not a GPX file: its root element is <{root}>")]
+    #[error("The file is not a GPX file (its root element is <{root}>).")]
     NotGpx {
         /// The name of the root element.
         root: String,
     },
     /// The file has nothing in it.
-    #[error("the file is empty")]
+    #[error("The file is empty.")]
     EmptyFile,
     /// The file is not well-formed XML, or it is cut short.
-    #[error("the file is not valid GPX: the XML is damaged or incomplete ({reason})")]
+    #[error("The GPX file is damaged or incomplete ({reason}).")]
     DamagedXml {
         /// What is wrong with the XML.
         reason: String,
     },
     /// The file names a character encoding the program does not know.
-    #[error("the file uses a character encoding the program cannot read ({encoding})")]
+    #[error("The GPX file is damaged or incomplete (unknown character encoding {encoding}).")]
     UnknownEncoding {
         /// The encoding as the file names it.
         encoding: String,
     },
     /// The bytes of the file are not text in the encoding it names.
-    #[error("the file is not valid GPX: its characters do not match the encoding {encoding}")]
+    #[error(
+        "The GPX file is damaged or incomplete (its characters do not match the encoding {encoding})."
+    )]
     WrongEncoding {
         /// The encoding as the file names it.
         encoding: String,
     },
     /// The whole track lies nearer a pole than the map reaches.
     #[error(
-        "the track lies beyond {latitude_deg:.0}° north or south, where the map does not reach"
+        "The route is too close to a pole, where the map does not reach (beyond {latitude_deg:.0}° north or south)."
     )]
     TrackBeyondMap {
         /// The latitude the map reaches to, in degrees.
         latitude_deg: f64,
     },
     /// No point of the track has coordinates: probably a workout without GPS.
-    #[error("no point of the track has valid coordinates: probably a workout without GPS")]
+    #[error("The file has no positions. It may be a workout without GPS.")]
     NoValidPosition,
     /// The track has no points at all: probably a workout without GPS.
-    #[error("the track has no GPS points: probably a workout without GPS")]
+    #[error("The file has no positions. It may be a workout without GPS.")]
     TrackWithoutPoints,
     /// The file has waypoints and no track or route.
-    #[error("the file has only single points (wpt), no track or route")]
+    #[error("The file has only single points and no route.")]
     OnlyWaypoints,
     /// The file has no track and no route.
-    #[error("the file has no track (trkpt) and no route (rtept)")]
+    #[error("The file has no route.")]
     NoTrack,
     /// The track asked for by its number is not in the file.
-    #[error("there is no number {number}: the file has {count}")]
+    #[error("The file has no track with this number ({number}, the last one is {count}).")]
     NoSuchTrack {
         /// The number asked for.
         number: usize,
@@ -97,19 +99,23 @@ pub enum Error {
         kind: TrackKind,
     },
     /// The track has a single usable point.
-    #[error("the file has only one track point, too few to draw a route")]
+    #[error(
+        "There is no movement in the file, so there is no route to draw (it has only one point)."
+    )]
     OnePoint,
     /// All the points of the track lie in one place.
-    #[error("all track points lie in one place, so there is no route to draw")]
+    #[error(
+        "There is no movement in the file, so there is no route to draw (all points lie in one place)."
+    )]
     OnePlace,
     /// The whole recording is one stop.
-    #[error("there is no movement on the track: the whole recording is one stop")]
+    #[error(
+        "There is no movement in the file, so there is no route to draw (the whole recording is one stop)."
+    )]
     NoMovement,
     /// The frame has a side that is zero, odd (the film format needs even
     /// sides) or longer than 8192 pixels.
-    #[error(
-        "the frame size {width}x{height} is not usable: both sides must be even, from 2 to 8192"
-    )]
+    #[error("The size {width}x{height} cannot be used: both sides must be even, from 2 to 8192.")]
     FrameSize {
         /// The width asked for, in pixels.
         width: u32,
@@ -117,49 +123,49 @@ pub enum Error {
         height: u32,
     },
     /// The distance from the watch is not a number of kilometres above 0, up to 100000.
-    #[error("the distance must be a number greater than zero (in km, at most 100000)")]
+    #[error("The distance must be a number greater than zero (in km, at most 100000).")]
     DistanceOption,
     /// The ascent from the watch is not a number of metres from 0 to 1000000.
-    #[error("the ascent must be a non-negative number (in m, at most 1000000)")]
+    #[error("The ascent must be a non-negative number (in m, at most 1000000).")]
     AscentOption,
     /// The frame rate is zero.
-    #[error("the frame rate must be at least 1 frame per second")]
+    #[error("The frame rate must be at least 1 frame per second.")]
     FrameRate,
     /// The time for drawing the route is not a positive number of seconds.
-    #[error("the route duration must be a positive number of seconds")]
+    #[error("The route duration must be a positive number of seconds.")]
     RouteDuration,
     /// The duration of a photo is out of range.
-    #[error("the photo duration must be a positive number of seconds")]
+    #[error("The photo duration must be a positive number of seconds.")]
     PhotoDuration,
     /// The duration of the card at the end is out of range.
-    #[error("the outro duration must be a number of seconds, at least 0")]
+    #[error("The outro duration must be a number of seconds, at least 0.")]
     OutroDuration,
     /// The duration of the flight of the intro is out of range.
-    #[error("the intro duration must be a positive number of seconds")]
+    #[error("The intro duration must be a positive number of seconds.")]
     IntroDuration,
     /// The radius of the region of the intro is out of range.
-    #[error("the intro radius must be a number greater than zero (in km, at most 100)")]
+    #[error("The intro radius must be a number greater than zero (in km, at most 100).")]
     IntroRadius,
     /// The time the labels of the intro stay is out of range.
-    #[error("the intro label duration must be a number from 0.5 to 20 (in seconds)")]
+    #[error("The intro label duration must be a number from 0.5 to 20 (in seconds).")]
     IntroLabelDuration,
     /// The shortest stop to wait at is out of range.
-    #[error("the shortest stop must be a number of minutes, at least 0")]
+    #[error("The shortest stop must be a number of minutes, at least 0.")]
     StopMinutes,
     /// This ffmpeg has no encoder of the codec.
-    #[error("this ffmpeg has no encoder for {codec}")]
+    #[error("ffmpeg cannot make {codec} films.")]
     NoEncoder {
         /// The codec.
         codec: Codec,
     },
     /// This ffmpeg does not have the encoder asked for.
-    #[error("this ffmpeg has no encoder {encoder}")]
+    #[error("ffmpeg has no encoder named {encoder}.")]
     NoSuchEncoder {
         /// Its name.
         encoder: String,
     },
     /// The encoder asked for does not make the codec asked for.
-    #[error("the encoder {encoder} does not make {codec} films")]
+    #[error("The encoder {encoder} does not make {codec} films.")]
     EncoderOfOtherCodec {
         /// The encoder.
         encoder: String,
@@ -167,46 +173,46 @@ pub enum Error {
         codec: Codec,
     },
     /// The graphics card cannot encode the film.
-    #[error("the graphics card cannot encode the film: {message}")]
+    #[error("The graphics card cannot encode the film: {message}")]
     NoHardware {
         /// What ffmpeg said.
         message: String,
     },
     /// The frame is not 16:9.
-    #[error("the frame must be 16:9")]
+    #[error("The frame must be 16:9.")]
     FrameAspect,
     /// The size of the labels is out of range.
-    #[error("the size of the labels must be a number from 0.7 to 2")]
+    #[error("The size of the labels must be a number from 0.7 to 2.")]
     LabelSize,
     /// The system does not know the time zone.
-    #[error("there is no time zone called {name}")]
+    #[error("There is no time zone called {name}.")]
     TimeZone {
         /// Its name as it was given.
         name: String,
     },
     /// A file is not a typeface the program can use.
-    #[error("{path} is not a font the program can use (TTF or OTF)")]
+    #[error("{path} is not a usable font (TTF or OTF).")]
     Typeface {
         /// The file.
         path: PathBuf,
     },
     /// The logo is not a picture the program can read.
-    #[error("{path} is not a picture the program can read (PNG, JPEG or WebP)")]
+    #[error("{path} is not a usable picture (PNG, JPEG or WebP).")]
     Logo {
         /// The file.
         path: PathBuf,
     },
     /// The address of the map names no tile and no piece of the map.
-    #[error("the address of the map needs {{z}}, {{x}} and {{y}}, or {{bbox}}")]
+    #[error("The address of the map needs {{z}}, {{x}} and {{y}}, or {{bbox}}.")]
     MapAddress,
     /// The terrain model could not be downloaded.
-    #[error("cannot download the terrain model: {reason}")]
+    #[error("The terrain model could not be downloaded ({reason}). Check the network connection.")]
     TerrainModel {
         /// What went wrong.
         reason: String,
     },
     /// The ffmpeg program could not be started.
-    #[error("cannot start {program}")]
+    #[error("ffmpeg could not be started.")]
     StartFfmpeg {
         /// The program that was to run.
         program: PathBuf,
@@ -214,12 +220,12 @@ pub enum Error {
         source: io::Error,
     },
     /// ffmpeg ended with an error.
-    #[error("ffmpeg failed: {message}")]
+    #[error("ffmpeg could not make the film: {message}")]
     Ffmpeg {
         /// What ffmpeg wrote about it.
         message: String,
     },
     /// The work was stopped on request.
-    #[error("stopped")]
+    #[error("Stopped.")]
     Cancelled,
 }

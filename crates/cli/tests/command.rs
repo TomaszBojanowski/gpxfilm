@@ -180,7 +180,7 @@ fn a_file_that_is_not_a_track_is_an_error_with_its_name() {
     assert_eq!(ran.status.code(), Some(1));
     let said = String::from_utf8(ran.stderr).unwrap();
     assert!(
-        said.contains("notes.gpx") && said.contains("the file has no track"),
+        said.contains("notes.gpx") && said.contains("The file has no route."),
         "{said}"
     );
     assert_eq!(fs::read_dir(&folder).unwrap().count(), 1);
@@ -338,8 +338,8 @@ fn the_report_has_the_numbers_of_the_track_and_notices_go_to_the_standard_error(
     let (said, report) = reported(&folder("report"), &[&slad_gpx()]);
     assert_eq!(
         said,
-        "Skipped GPS jumps (points far off the track): 4.\n\
-         Terrain model: 2 tiles\n\
+        "Skipped 4 GPS jumps.\n\
+         Downloading the terrain model: 2 tiles\n\
          Drawing the map\n"
     );
     assert_has(
@@ -378,7 +378,7 @@ fn the_numbers_of_the_watch_and_the_choice_of_a_track_reach_the_report() {
         "310",
     ];
     let (said, report) = reported(&folder, &args);
-    assert!(said.contains("Drawing track 2.\n"), "{said}");
+    assert!(said.contains("The film shows track number 2.\n"), "{said}");
     // 7.25 km is shown as 7.3: halves go up.
     assert_has(
         &report,
@@ -486,7 +486,7 @@ fn check_maps_names_every_source_and_says_which_do_not_work() {
         .count();
     assert!(
         said.contains(&format!(
-            "Sources: {failed}, working: 0, not working: {failed}."
+            "{failed} servers checked, {failed} did not respond."
         )),
         "{said}"
     );
@@ -513,7 +513,7 @@ fn the_moments_of_the_intro_are_saved_without_ffmpeg() {
     let (json, said) = moments(&[], "usual");
     let expected = serde_json::json!({ "intro_last": 43, "route_first": 49 });
     assert_eq!(json["moments"], expected);
-    assert!(said.contains("Maps for the intro: 9"), "{said}");
+    assert!(said.contains("Drawing the intro maps: 9"), "{said}");
     for name in ["intro_last", "route_first"] {
         let png = fs::read(folder.join(format!("usual/{name}.png"))).unwrap();
         assert!(png.starts_with(PNG_SIGNATURE));
@@ -538,8 +538,7 @@ fn heic_photos_are_left_out_when_ffmpeg_cannot_read_them() {
         let ran = command(&args, &folder).env("PATH", path).output().unwrap();
         let said = String::from_utf8_lossy(&ran.stderr);
         assert!(ran.status.success(), "{said}");
-        let skipped =
-            "Skipping the photo 1-phone.heic: its file is damaged or this ffmpeg is too old";
+        let skipped = "The photo 1-phone.heic could not be read and is left out: its file is damaged or ffmpeg is too old.";
         assert!(said.contains(skipped), "{stand_in}: {said}");
         let report = fs::read_to_string(folder.join("report.json")).unwrap();
         let report: serde_json::Value = serde_json::from_str(&report).unwrap();

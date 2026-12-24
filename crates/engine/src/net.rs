@@ -109,7 +109,7 @@ pub(crate) struct Request<'a> {
 // Why there is no answer to use.
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub(crate) enum Refusal {
-    #[error("the server answered with status {code}")]
+    #[error("HTTP status {code}")]
     Status { code: u16, retry_after_s: f64 },
     #[error("{reason}")]
     NoAnswer { reason: String },

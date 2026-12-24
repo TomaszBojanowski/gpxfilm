@@ -29,7 +29,7 @@ const DRAFT_FPS: u32 = 30;
 // The exit status of a command stopped with Ctrl+C.
 const STOPPED: u8 = 130;
 
-/// Makes a film of a GPX track drawn on a map.
+/// Make films from GPX tracks
 #[derive(Parser)]
 #[command(
     version,
@@ -57,13 +57,14 @@ struct Options {
     /// The quality of the film: 0 is lossless, 51 the worst
     #[arg(long, default_value_t = 16, value_parser = clap::value_parser!(u8).range(0..=51))]
     crf: u8,
-    /// The codec: h264 plays everywhere, hevc makes a smaller file for newer devices [default: h264]
+    /// The format: h264 plays on every device, hevc makes a smaller file for
+    /// newer phones, computers and TVs [default: h264]
     #[arg(long, value_name = "CODEC")]
     codec: Option<FilmCodec>,
     /// Encode on the graphics card (VAAPI)
     #[arg(long)]
     hardware: bool,
-    /// The encoder of ffmpeg to use, such as libx264
+    /// The ffmpeg encoder to use, such as libsvtav1
     #[arg(long, value_name = "NAME")]
     encoder: Option<String>,
     /// Music for the background, played until the film ends
@@ -72,16 +73,16 @@ struct Options {
     /// A quick draft: 1280x720 at 30 frames per second
     #[arg(long, conflicts_with_all = ["size", "fps"])]
     draft: bool,
-    /// Start with the whole country, from which the camera flies down to the route
+    /// Start with an intro: a flight from the map of the whole country down to the route
     #[arg(long)]
     intro: bool,
-    /// How long the flight of the camera takes
+    /// How long the flight of the intro takes
     #[arg(long, value_name = "SECONDS", default_value_t = 6.5)]
     intro_duration: f64,
     /// The most peaks the intro shows, over the region and over the route, 0 for none
     #[arg(long, value_name = "N", default_value_t = 5)]
     intro_peaks: usize,
-    /// The most cities, towns and villages of the region the intro shows, 0 for none
+    /// The most towns and villages the intro shows, 0 for none
     #[arg(long, value_name = "N", default_value_t = 4)]
     intro_places: usize,
     /// How far from the start the intro looks for peaks and places
@@ -100,7 +101,7 @@ struct Options {
     /// How long each photo is shown
     #[arg(long, value_name = "SECONDS", default_value_t = 2.5)]
     photo_duration: f64,
-    /// The correction of the clock of the camera, above 0 when it was late
+    /// The clock correction of the camera, above 0 if the camera clock was slow
     #[arg(
         long,
         value_name = "SECONDS",
@@ -108,81 +109,81 @@ struct Options {
         allow_negative_numbers = true
     )]
     photo_offset: f64,
-    /// The most photos in the film, 0 for all
+    /// The maximum number of photos, 0 for all
     #[arg(long, value_name = "N", default_value_t = 15)]
     photo_limit: usize,
-    /// Wait at the stops of at least this many minutes, 0 for none
+    /// Pause at stops of at least this many minutes, 0 for no pauses
     #[arg(long, value_name = "MINUTES", default_value_t = 5.0)]
     stop_minutes: f64,
-    /// End with a card with the numbers of the track
+    /// End with an outro: a card with the numbers of the track
     #[arg(long)]
     outro: bool,
-    /// How long that card lasts
+    /// How long the outro lasts
     #[arg(long, value_name = "SECONDS", default_value_t = 5.0)]
     outro_duration: f64,
     /// The number of the track or route to draw, when the file has several
     #[arg(long, value_name = "N")]
     track: Option<usize>,
-    /// Keep the times of the file even when they look made up
+    /// Keep suspicious times, even if they look made up by a route planner
     #[arg(long)]
     keep_times: bool,
-    /// The distance from the watch, shown in place of the one measured on the track
+    /// The distance from the watch, instead of the measured value
     #[arg(long, value_name = "KM")]
     distance: Option<f64>,
-    /// The total ascent from the watch, shown in place of the one measured on the track
+    /// The ascent from the watch, instead of the measured value
     #[arg(long, value_name = "M")]
     ascent: Option<f64>,
-    /// The map: terrain, topo (OpenTopoMap), satellite (Sentinel-2), aerial
-    /// (official aerial photos of the country of the route) or an address
-    /// of tiles with {z}, {x} and {y}, or of a WMS with {bbox}, {width} and {height}
+    /// The background: terrain, topo (hiking map, OpenTopoMap), satellite
+    /// (satellite imagery, Sentinel-2), aerial (official aerial photos of
+    /// the country of the route) or a custom map: an address of tiles with {z}, {x} and {y}, or of a WMS with {bbox}, {width} and {height}
     #[arg(long, value_name = "MAP", default_value = "terrain", value_parser = map_kind)]
     map: MapKind,
-    /// The colors of the map
+    /// The color style of the map; natural is that of the day, gray is black and white
     #[arg(long, value_name = "STYLE", default_value = "natural")]
     map_style: Style,
-    /// Do not download data of OpenStreetMap: no roads, lakes and names of places
+    /// Do not download OpenStreetMap data: the map has no roads, lakes or names
     #[arg(long)]
     no_osm: bool,
-    /// The server of Overpass to ask, in place of the public ones
+    /// The Overpass address to use instead of the public servers
     #[arg(long, value_name = "URL", global = true)]
     overpass: Option<String>,
-    /// The server of Nominatim to ask, in place of the public one
+    /// The Nominatim address to use instead of the public server
     #[arg(long, value_name = "URL", global = true)]
     nominatim: Option<String>,
-    /// Light the map from where the sun stood halfway along the route
+    /// Sunlight from the sun's position halfway along the route
     #[arg(long)]
     sunlight: bool,
     /// The title, its lines separated with "\n" [default: the name of the track]
     #[arg(long, value_name = "TEXT")]
     title: Option<String>,
-    /// The line under the title [default: the date of the track]
+    /// The subtitle, under the title [default: the date of the track]
     #[arg(long, value_name = "TEXT")]
     subtitle: Option<String>,
     /// Without --title, take the name of the town and of the region from the map
     #[arg(long)]
     auto_title: bool,
-    /// The language of the texts on the film [default: that of the system]
+    /// The language of the text in the film [default: that of the system]
     #[arg(long, value_name = "LANGUAGE")]
     language: Option<FilmLanguage>,
-    /// The time zone of the times on the film, such as Europe/Rome [default: that of the system]
+    /// The time zone of the times in the film, such as Europe/Rome [default: that of the system]
     #[arg(long, value_name = "ZONE")]
     timezone: Option<String>,
     /// A font for the title and the numbers
     #[arg(long, value_name = "TTF")]
     font: Option<PathBuf>,
-    /// A logo for the top right corner of the frame
+    /// A logo in the top right corner of the film
     #[arg(long, value_name = "PNG")]
     logo: Option<PathBuf>,
     /// The color of the route
     #[arg(long, value_name = "#RRGGBB", default_value = "#E5202E", value_parser = colour)]
     color: [u8; 3],
-    /// Color the route by data of the track
+    /// Color the route by data in the file
     #[arg(long, value_name = "DATA")]
     color_by: Option<Quantity>,
-    /// Markers of the kilometers along the route
+    /// Kilometer markers along the route
     #[arg(long)]
     km_markers: bool,
-    /// Show the time of day, the elevation, the speed and the heart rate as the route is drawn
+    /// Live counters: time, elevation, speed and heart rate
     #[arg(long)]
     counters: bool,
     /// Leave out the heart rate, even if the file has it
@@ -191,40 +192,40 @@ struct Options {
     /// Leave the elevation out of the labels of the start and of the finish
     #[arg(long)]
     no_end_elevation: bool,
-    /// Do not name the start and the finish after a hut or another place near by
+    /// Do not name the start and the finish after the nearest hut or place
     #[arg(long)]
     no_end_names: bool,
-    /// The most places to label along the route
+    /// The most places on the route to label
     #[arg(long, value_name = "N", default_value_t = 6)]
     places: usize,
     /// The most peaks to label off the route
     #[arg(long, value_name = "N", default_value_t = 3)]
     peaks: usize,
-    /// How the labels of the map look: with an outline, plain or on badges
+    /// The label style: strong is outlined, badges is on badges
     #[arg(long, value_name = "STYLE", default_value = "strong")]
     label_style: Labels,
     /// How large the labels of the map are, from 0.7 to 2
     #[arg(long, value_name = "X", default_value_t = 1.0)]
     label_size: f64,
-    /// Languages to take the names from the map in, such as it or de,it
+    /// Name languages for the places on the map, such as it or de,it
     #[arg(long, value_name = "CODES", value_delimiter = ',')]
     name_language: Vec<String>,
-    /// Change the name of a place (can be given more than once)
+    /// Rename a place (can be given more than once)
     #[arg(long, value_name = "OLD=NEW", value_parser = renaming)]
     rename: Vec<(String, String)>,
-    /// Do not label places whose name has this text in it (can be given more than once)
+    /// Leave out places whose name has this text in it (can be given more than once)
     #[arg(long, value_name = "NAME")]
     skip: Vec<String>,
     /// Custom labels, one per line: "46.6187, 12.3085 Name", "3.2 km Name" or "12:39 Name"
     #[arg(long, value_name = "FILE")]
     label_file: Option<PathBuf>,
-    /// Name lakes and towns in the background of the map
+    /// Background names: lakes and towns in smaller type
     #[arg(long)]
     background_names: bool,
-    /// A small outline of the country in a corner of the map
+    /// The country outline in a corner of the film
     #[arg(long)]
     minimap: bool,
-    /// Check which sources of aerial photos (--map aerial) answer now, and exit
+    /// Check which servers of aerial photos (--map aerial) respond now, and exit
     #[arg(long)]
     check_maps: bool,
     /// Write a description of the film as a JSON file: its numbers, places and peaks
@@ -236,7 +237,7 @@ struct Options {
     /// Also write the frame with the whole route as a PNG file
     #[arg(long, value_name = "PNG")]
     frame: Option<PathBuf>,
-    /// Also write pictures for slides: the map, the frame at each place and the last one
+    /// Also write pictures for slides: the map, each place and the whole route
     #[arg(long, value_name = "FOLDER")]
     slides: Option<PathBuf>,
     /// Write the frames of the named moments of the film as PNG files, with
@@ -250,7 +251,7 @@ struct Options {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Ask every service the program downloads from one small question, live
+    /// Check data sources: send one small request to every map and data server
     CheckSources,
 }
 
@@ -412,7 +413,7 @@ fn main() -> anyhow::Result<ExitCode> {
 
 // Makes what the options ask for: the film, or a picture of it.
 fn make(options: Options) -> anyhow::Result<()> {
-    let gpx = options.gpx.clone().context("no GPX file was named")?;
+    let gpx = options.gpx.clone().context("No GPX file was named.")?;
     let network = network(cache_folder()?, &options);
     let console = Mutex::new(Console::default());
     // A panic in a print leaves nothing half done: the next line is printed.
@@ -423,7 +424,8 @@ fn make(options: Options) -> anyhow::Result<()> {
             .print(&event);
     }));
     let stopped = Arc::clone(&job);
-    ctrlc::set_handler(move || stopped.cancel()).context("listening for Ctrl+C")?;
+    ctrlc::set_handler(move || stopped.cancel())
+        .context("Ctrl+C could not be set up to stop the film.")?;
 
     // Before any work, so that a missing encoder is told at once.
     let only_pictures =
@@ -441,7 +443,7 @@ fn make(options: Options) -> anyhow::Result<()> {
     };
     let music = options.music.clone();
     if let Some(music) = &music {
-        fs::File::open(music).with_context(|| format!("reading {}", music.display()))?;
+        fs::File::open(music).with_context(|| not_read(music))?;
     }
     let track_options = TrackOptions {
         keep_times: options.keep_times,
@@ -451,7 +453,7 @@ fn make(options: Options) -> anyhow::Result<()> {
         no_heart_rate: options.no_heart_rate,
     };
     let track = read_track(&gpx, &track_options, Some(&network), &job)
-        .with_context(|| format!("reading {}", gpx.display()))?;
+        .with_context(|| format!("The film could not be prepared from {}.", gpx.display()))?;
     let (report_file, slides) = (options.report.clone(), options.slides.clone());
     let pictures = [options.frame.clone(), options.frame_only.clone()];
     let (map_only, moments) = (options.map_only.clone(), options.moments.clone());
@@ -459,11 +461,11 @@ fn make(options: Options) -> anyhow::Result<()> {
         .output
         .clone()
         .unwrap_or_else(|| gpx.with_extension("mp4"));
-    let scene =
-        Scene::new(&track, &settings(options), &network, &job).context("preparing the film")?;
+    let scene = Scene::new(&track, &settings(options), &network, &job)
+        .context("The film could not be prepared.")?;
     if let Some(json) = report_file {
         fs::write(&json, format!("{:#}\n", report(&track, &scene)))
-            .with_context(|| format!("writing {}", json.display()))?;
+            .with_context(|| not_written(&json))?;
     }
     if let Some(folder) = slides {
         scene.save_slides(&folder)?;
@@ -479,14 +481,22 @@ fn make(options: Options) -> anyhow::Result<()> {
     }
     if let Some(encoder) = encoder {
         export(&scene, &encoder, music.as_deref(), &output, &job)
-            .with_context(|| format!("making {}", output.display()))?;
+            .with_context(|| format!("The film could not be exported to {}.", output.display()))?;
         writeln!(io::stdout(), "{}", output.display())?;
     }
     Ok(())
 }
 
+fn not_read(path: &Path) -> String {
+    format!("The file {} could not be read.", path.display())
+}
+
+fn not_written(path: &Path) -> String {
+    format!("The file {} could not be written.", path.display())
+}
+
 fn save_moments(scene: &Scene, folder: &Path) -> anyhow::Result<()> {
-    fs::create_dir_all(folder).with_context(|| format!("writing {}", folder.display()))?;
+    fs::create_dir_all(folder).with_context(|| not_written(folder))?;
     let mut numbers = serde_json::Map::new();
     for (name, frame) in scene.moments() {
         let png = folder.join(format!("{name}.png"));
@@ -495,7 +505,7 @@ fn save_moments(scene: &Scene, folder: &Path) -> anyhow::Result<()> {
     }
     let json = serde_json::json!({ "frames": scene.frame_count(), "moments": numbers });
     let file = folder.join("moments.json");
-    fs::write(&file, format!("{json:#}\n")).with_context(|| format!("writing {}", file.display()))
+    fs::write(&file, format!("{json:#}\n")).with_context(|| not_written(&file))
 }
 
 // What the options say of the look of the film.
@@ -600,7 +610,8 @@ fn cache_folder() -> anyhow::Result<PathBuf> {
     } else {
         named("XDG_CACHE_HOME").or_else(|| named("HOME").map(|home| home.join(".cache")))
     };
-    let caches = caches.context("no folder for the cache: set HOME or GPXFILM_CACHE_DIR")?;
+    let caches =
+        caches.context("There is no folder for downloads. Set HOME or GPXFILM_CACHE_DIR.")?;
     Ok(caches.join("gpxfilm"))
 }
 
@@ -634,11 +645,11 @@ impl Console {
         if self.stage != Some(stage) {
             self.stage = Some(stage);
             return match stage {
-                Stage::Terrain => Some(format!("Terrain model: {total} tiles")),
-                Stage::MapFeatures => Some("OpenStreetMap data".into()),
-                Stage::MapTiles => Some(format!("Map: {total} tiles")),
+                Stage::Terrain => Some(format!("Downloading the terrain model: {total} tiles")),
+                Stage::MapFeatures => Some("Downloading OpenStreetMap data".into()),
+                Stage::MapTiles => Some(format!("Downloading the map: {total} tiles")),
                 Stage::Background => Some("Drawing the map".into()),
-                Stage::Intro => Some(format!("Maps for the intro: {total}")),
+                Stage::Intro => Some(format!("Drawing the intro maps: {total}")),
                 Stage::Frames | Stage::Saving => None,
             };
         }
@@ -665,9 +676,10 @@ fn network(cache: PathBuf, options: &Options) -> Network {
 // An empty folder for the answers of a check, removed after it.
 fn with_empty_cache<T>(options: &Options, check: impl FnOnce(&Network) -> T) -> anyhow::Result<T> {
     let folder = env::temp_dir().join(format!("gpxfilm-check-{}", std::process::id()));
-    fs::create_dir_all(&folder).with_context(|| format!("writing {}", folder.display()))?;
+    fs::create_dir_all(&folder).with_context(|| not_written(&folder))?;
     let checked = check(&network(folder.clone(), options));
-    fs::remove_dir_all(&folder).with_context(|| format!("removing {}", folder.display()))?;
+    fs::remove_dir_all(&folder)
+        .with_context(|| format!("The folder {} could not be removed.", folder.display()))?;
     Ok(checked)
 }
 
@@ -682,9 +694,12 @@ fn print_source_checks(options: &Options) -> anyhow::Result<()> {
             ControlFlow::Continue(())
         });
     })?;
-    writeln!(io::stdout(), "\nSources: {asked}, failing: {failed}")?;
+    writeln!(
+        io::stdout(),
+        "\n{asked} servers checked, {failed} did not respond"
+    )?;
     if failed > 0 {
-        bail!("{failed} of {asked} sources failed");
+        bail!("{failed} of {asked} servers did not respond.");
     }
     Ok(())
 }
@@ -694,13 +709,13 @@ fn print_aerial_checks(options: &Options) -> anyhow::Result<()> {
     for check in &checks {
         print_check(check)?;
     }
-    let working = checks.iter().filter(|check| check.result.is_ok()).count();
+    let failed = checks.iter().filter(|check| check.result.is_err()).count();
     writeln!(
         io::stdout(),
-        "\nSources: {}, working: {working}, not working: {}. Where a source does not work, \
-         the program takes the next one or satellite imagery.",
+        "\n{} servers checked, {} did not respond. Where a server does not respond, the map \
+         comes from another source or the film shows satellite imagery.",
         checks.len(),
-        checks.len() - working
+        failed
     )?;
     Ok(())
 }
