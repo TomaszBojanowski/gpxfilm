@@ -306,10 +306,9 @@ impl std::fmt::Display for Notice {
                 f,
                 "The times in the file do not move forward – drawing the track without them."
             ),
-            Self::SkippedSpikes { count } => write!(
-                f,
-                "Skipped position spikes (points far off the track): {count}."
-            ),
+            Self::SkippedSpikes { count } => {
+                write!(f, "Skipped GPS jumps (points far off the track): {count}.")
+            }
             Self::UnusableElevation(why) => {
                 write!(f, "The elevation in the file is not usable ({why}).")
             }

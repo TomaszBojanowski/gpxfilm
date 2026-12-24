@@ -167,7 +167,7 @@ struct Options {
     /// The time zone of the times on the film, such as Europe/Rome [default: that of the system]
     #[arg(long, value_name = "ZONE")]
     timezone: Option<String>,
-    /// A typeface for the title and the numbers
+    /// A font for the title and the numbers
     #[arg(long, value_name = "TTF")]
     font: Option<PathBuf>,
     /// A logo for the top right corner of the frame
@@ -215,7 +215,7 @@ struct Options {
     /// Do not label places whose name has this text in it (can be given more than once)
     #[arg(long, value_name = "NAME")]
     skip: Vec<String>,
-    /// Your own labels, one a line: "46.6187, 12.3085 Name", "3.2 km Name" or "12:39 Name"
+    /// Custom labels, one per line: "46.6187, 12.3085 Name", "3.2 km Name" or "12:39 Name"
     #[arg(long, value_name = "FILE")]
     label_file: Option<PathBuf>,
     /// Name lakes and towns in the background of the map

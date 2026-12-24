@@ -185,7 +185,7 @@ pub enum Error {
         name: String,
     },
     /// A file is not a typeface the program can use.
-    #[error("{path} is not a typeface the program can use (TTF or OTF)")]
+    #[error("{path} is not a font the program can use (TTF or OTF)")]
     Typeface {
         /// The file.
         path: PathBuf,

@@ -338,7 +338,7 @@ fn the_report_has_the_numbers_of_the_track_and_notices_go_to_the_standard_error(
     let (said, report) = reported(&folder("report"), &[&slad_gpx()]);
     assert_eq!(
         said,
-        "Skipped position spikes (points far off the track): 4.\n\
+        "Skipped GPS jumps (points far off the track): 4.\n\
          Terrain model: 2 tiles\n\
          Drawing the map\n"
     );
