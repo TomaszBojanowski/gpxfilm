@@ -351,6 +351,19 @@ fn the_ends_of_the_route_have_what_the_settings_ask_for() {
 }
 
 #[test]
+fn a_title_of_the_user_keeps_its_date() {
+    let titled = |title: &str| {
+        let settings = Settings {
+            title: Some(title.into()),
+            ..of_size(320, 180)
+        };
+        scene("own-title", "slad", &settings).last_frame()
+    };
+    let (dated, plain) = (titled("14.06.2025 Loop"), titled("Loop"));
+    assert!(dated.rgba() != plain.rgba());
+}
+
+#[test]
 fn a_rough_frame_has_the_route_in_its_place() {
     let gpx = fixture("SLAD.gpx");
     let track = read_track(&gpx, &TrackOptions::default(), None, &Job::new(|_| {})).unwrap();

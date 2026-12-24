@@ -136,10 +136,11 @@ impl Track {
     }
 
     /// What the film is called when nothing else names it: the name of the
-    /// track without the kind of activity, or of its file.
+    /// track without the dates at its ends and the kind of activity, or of
+    /// its file.
     #[must_use]
     pub fn title(&self) -> &str {
-        title::without_activity(self.name().unwrap_or(&self.file))
+        title::title(self.name(), &self.file)
     }
 
     // The latitude and the longitude of the middle of the recording.
