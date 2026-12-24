@@ -2,9 +2,9 @@
   <img src="data/icons/hicolor/scalable/apps/me.bojanowski.Gpxfilm.svg" width="128" height="128" alt="">
 </p>
 
-<h1 align="center">Gpxfilm</h1>
+<h1 align="center">gpxfilm</h1>
 
-<p align="center">Gpxfilm turns the GPX track of a hike, a ride or a run into a film.</p>
+<p align="center">gpxfilm turns the GPX track of a hike, a ride or a run into a film.</p>
 
 <p align="center">
   <a href="https://gpxfilm.bojanowski.me">Website</a> ·
@@ -15,13 +15,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="website/screenshots/film-dark.webp">
-    <img src="website/screenshots/film.webp" width="800" alt="The window of Gpxfilm: a frame of the film with the route on a map of the mountains, the slider of its time, and the options beside it.">
+    <img src="website/screenshots/film.webp" width="800" alt="The window of gpxfilm: a frame of the film with the route on a map of the mountains, the slider of its time, and the options beside it.">
   </picture>
 </p>
 
 ## What it does
 
-Gpxfilm makes a film of a hike, a ride or a run from its GPX track. The route
+gpxfilm makes a film of a hike, a ride or a run from its GPX track. The route
 draws itself on a map of the terrain, with the huts, passes, peaks and villages
 along it, an elevation profile, and the distance, ascent and time counting up.
 
@@ -44,7 +44,7 @@ There are two programs: the app `gpxfilm` for GNOME, and the command
 
 ## Install
 
-Gpxfilm is available as a Flatpak from the bojanowski.me repository, which is
+gpxfilm is available as a Flatpak from the bojanowski.me repository, which is
 signed and shared with the author's other apps:
 
     flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref
@@ -94,7 +94,7 @@ map service one small question and says which of them answer.
 
 ## Maps and data
 
-Gpxfilm downloads the terrain, the map and the photos of the area of your track
+gpxfilm downloads the terrain, the map and the photos of the area of your track
 from public servers, and keeps them for the next film. **Your GPX file and your
 photos are not sent anywhere**, but the servers see which area is asked for, and
 with the intro the questions about the peaks and towns around name the start of
@@ -125,7 +125,7 @@ itself.
 
 ## Building
 
-Gpxfilm needs GTK 4.24, libadwaita 1.10, Rust 1.92, Meson and, to make films,
+gpxfilm needs GTK 4.24, libadwaita 1.10, Rust 1.92, Meson and, to make films,
 ffmpeg with libx264. Photos in HEIC, the format of iPhones, need ffmpeg 8.1 with
 HEVC.
 
@@ -133,7 +133,7 @@ HEVC.
     ninja -C build
     meson devenv -C build ./crates/gpxfilm
 
-That is a debug build of Gpxfilm Devel. For use, set up the build with
+That is a debug build of gpxfilm Devel. For use, set up the build with
 `--buildtype=release`. The command alone needs neither GTK nor Meson:
 
     cargo install --git https://github.com/TomaszBojanowski/gpxfilm gpxfilm-cli
@@ -155,13 +155,13 @@ the network and the graphics card, and no files but those you choose.
 reference pictures and need no network, a tour through the whole window on an
 invisible screen, and the checks of the source tree.
 
-## How Gpxfilm was made
+## How gpxfilm was made
 
-Gpxfilm was made with the help of AI.
+gpxfilm was made with the help of AI.
 
 ## License
 
-© 2026 Tomasz Bojanowski. Gpxfilm is free software under the GNU General Public
+© 2026 Tomasz Bojanowski. gpxfilm is free software under the GNU General Public
 License, version 3 or later; see [LICENSE](LICENSE). The crates, typefaces and
 data in it are listed with their licenses in
 [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md), and those of the test data

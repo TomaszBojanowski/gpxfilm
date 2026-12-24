@@ -2,9 +2,9 @@
   <img src="data/icons/hicolor/scalable/apps/me.bojanowski.Gpxfilm.svg" width="128" height="128" alt="">
 </p>
 
-<h1 align="center">Gpxfilm</h1>
+<h1 align="center">gpxfilm</h1>
 
-<p align="center">Gpxfilm zamienia trasę GPX z wycieczki, przejażdżki albo biegu w film.</p>
+<p align="center">gpxfilm zamienia trasę GPX z wycieczki, przejażdżki albo biegu w film.</p>
 
 <p align="center">
   <a href="https://gpxfilm.bojanowski.me/pl/">Strona</a> ·
@@ -15,13 +15,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="website/screenshots/film-dark-pl.webp">
-    <img src="website/screenshots/film-pl.webp" width="800" alt="Okno Gpxfilm: klatka filmu z trasą na mapie gór, suwak czasu, a obok opcje.">
+    <img src="website/screenshots/film-pl.webp" width="800" alt="Okno gpxfilm: klatka filmu z trasą na mapie gór, suwak czasu, a obok opcje.">
   </picture>
 </p>
 
 ## Co robi
 
-Gpxfilm robi film z wycieczki, przejażdżki albo biegu na podstawie trasy GPX.
+gpxfilm robi film z wycieczki, przejażdżki albo biegu na podstawie trasy GPX.
 Trasa rysuje się na mapie terenu, z mijanymi schroniskami, przełęczami,
 szczytami i wsiami, z profilem wysokości oraz rosnącym dystansem, sumą podejść
 i czasem.
@@ -45,7 +45,7 @@ samym silnikiem i większą liczbą opcji.
 
 ## Instalacja
 
-Gpxfilm jest dostępny jako Flatpak w repozytorium bojanowski.me, podpisanym
+gpxfilm jest dostępny jako Flatpak w repozytorium bojanowski.me, podpisanym
 i wspólnym z innymi aplikacjami autora:
 
     flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref
@@ -96,7 +96,7 @@ i mówi, które odpowiadają.
 
 ## Mapy i dane
 
-Gpxfilm pobiera teren, mapę i zdjęcia okolicy trasy z publicznych serwerów
+gpxfilm pobiera teren, mapę i zdjęcia okolicy trasy z publicznych serwerów
 i zachowuje je dla następnych filmów. **Plik GPX i Twoje zdjęcia nie są nigdzie
 wysyłane**, ale serwery widzą, o jaki obszar chodzi, a przy intrze pytania
 o szczyty i miejscowości w okolicy zawierają początek trasy. Każde zapytanie
@@ -127,7 +127,7 @@ mapa.
 
 ## Budowanie
 
-Gpxfilm potrzebuje GTK 4.24, libadwaita 1.10, Rusta 1.92, Mesona, a do robienia
+gpxfilm potrzebuje GTK 4.24, libadwaita 1.10, Rusta 1.92, Mesona, a do robienia
 filmów ffmpeg z libx264. Zdjęcia HEIC, czyli format iPhone'ów, wymagają ffmpeg 8.1
 z HEVC.
 
@@ -135,20 +135,20 @@ z HEVC.
     ninja -C build
     meson devenv -C build ./crates/gpxfilm
 
-To wersja do prób, Gpxfilm Devel. Do używania skonfiguruj budowanie
+To wersja do prób, gpxfilm Devel. Do używania skonfiguruj budowanie
 z `--buildtype=release`. Samo polecenie nie potrzebuje ani GTK, ani Mesona:
 
     cargo install --git https://github.com/TomaszBojanowski/gpxfilm gpxfilm-cli
 
 O budowaniu Flatpaka i sprawdzeniach mówi [README.md](README.md#building).
 
-## Jak powstał Gpxfilm
+## Jak powstał gpxfilm
 
-Gpxfilm powstał z pomocą AI.
+gpxfilm powstał z pomocą AI.
 
 ## Licencja
 
-© 2026 Tomasz Bojanowski. Gpxfilm jest wolnym oprogramowaniem na licencji GNU
+© 2026 Tomasz Bojanowski. gpxfilm jest wolnym oprogramowaniem na licencji GNU
 General Public License w wersji 3 lub nowszej; zobacz [LICENSE](LICENSE).
 Biblioteki, kroje i dane, które zawiera, są wymienione z licencjami
 w [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md), a dane testowe
