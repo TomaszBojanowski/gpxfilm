@@ -121,9 +121,9 @@ Spain, Switzerland and the United States. Elsewhere, satellite imagery is used
 instead. Their licenses are in
 [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
 
-**If you publish a film, keep the credit in its corner visible**: the map
-licenses require it. A film that uses the hiking map is under CC BY-SA, like the
-map itself.
+The map credit is in the corner of the film. **Keep it visible when you publish
+the film**: the map licenses require it. A film that uses the hiking map is under
+CC BY-SA, like the map itself.
 
 ## Building
 
@@ -150,7 +150,7 @@ the release:
 The crates come from `cargo-sources.yml`, so the build needs no network access.
 When `Cargo.lock` changes, `cargo-sources.py` regenerates that file and
 `build-aux/third-party-licenses.py` the license list. The sandbox can use the
-network and the graphics card, but only the files you choose.
+network and the graphics card, but it can only access the files you choose.
 
 `build-aux/check.sh` runs every check: the tests, which compare frames with
 reference pictures and need no network, a tour of the whole window on a virtual
