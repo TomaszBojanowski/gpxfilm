@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* The website of gpxfilm, in the layout and the style of those of Baseboard
    and Harvest: one column, GNOME colours, light and dark from the system
-   setting, no web fonts and no scripts. The band at the top is a tint of
-   the green of the icon. */
+   setting and no web fonts. The band at the top is a tint of the green
+   of the icon. */
 
 :root {
     color-scheme: light dark;

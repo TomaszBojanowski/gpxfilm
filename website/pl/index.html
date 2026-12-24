@@ -25,6 +25,7 @@
 <link rel="alternate" hreflang="x-default" href="https://gpxfilm.bojanowski.me/">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
+<script defer src="https://licznik.bojanowski.me/licz.js" data-website-id="31432005-50fd-436c-a2b7-9fd3ea9e93f8" data-domains="gpxfilm.bojanowski.me"></script>
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -44,14 +45,14 @@
 <p class="lead">gpxfilm zamienia trasę GPX z&nbsp;wycieczki, przejażdżki albo biegu w&nbsp;film: trasa rysuje się na mapie, z&nbsp;mijanymi miejscami i&nbsp;Twoimi zdjęciami.</p>
 <p class="lead-note">Dla GNOME na Linuksie, po&nbsp;polsku i&nbsp;po&nbsp;angielsku. Filmy do 4K i&nbsp;60 klatek na sekundę.</p>
 <div class="actions">
-<a class="button install" href="https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref">Zainstaluj</a>
-<a class="button source" href="https://github.com/TomaszBojanowski/gpxfilm">Kod na GitHubie</a>
+<a class="button install" data-licz="instalacja" href="https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref">Zainstaluj</a>
+<a class="button source" href="https://github.com/TomaszBojanowski/gpxfilm" data-licz="github">Kod na GitHubie</a>
 </div>
 <p class="hint">Przycisk pobiera plik, który otwiera się w&nbsp;Oprogramowaniu GNOME. Albo w&nbsp;terminalu:</p>
-<pre class="command" tabindex="0"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
+<pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
 <details class="repository">
 <summary>Albo dodaj repozytorium</summary>
-<pre class="command" tabindex="0"><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+<pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
 flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 </details>
@@ -66,8 +67,8 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <source srcset="../screenshots/film-dark-pl.webp" media="(prefers-color-scheme: dark)">
 <img src="../screenshots/film-pl.webp" width="1400" height="929" alt="Okno: klatka filmu z&nbsp;trasą na mapie, suwak czasu, lista tego, co zrobiono z&nbsp;plikiem, a&nbsp;obok opcje.">
 </picture>
-<a class="zoom-file" href="../screenshots/film-pl.webp" aria-labelledby="caption-film"></a>
-<button class="zoom" type="button" popovertarget="zoom-film" aria-labelledby="caption-film"></button>
+<a class="zoom-file" data-licz="obrazek-podglad" href="../screenshots/film-pl.webp" aria-labelledby="caption-film"></a>
+<button class="zoom" data-licz="obrazek-podglad" type="button" popovertarget="zoom-film" aria-labelledby="caption-film"></button>
 </div>
 <figcaption id="caption-film">Podgląd to sam film, a&nbsp;nie jego szkic</figcaption>
 <dialog class="zoom-view" id="zoom-film" popover aria-labelledby="zoom-caption-film">
@@ -87,8 +88,8 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <source srcset="../screenshots/intro-dark-pl.webp" media="(prefers-color-scheme: dark)">
 <img src="../screenshots/intro-pl.webp" width="1400" height="929" loading="lazy" alt="Opcje intra: czas dolotu, liczba podpisanych szczytów i&nbsp;miejscowości oraz odległość od startu.">
 </picture>
-<a class="zoom-file" href="../screenshots/intro-pl.webp" aria-labelledby="caption-intro"></a>
-<button class="zoom" type="button" popovertarget="zoom-intro" aria-labelledby="caption-intro"></button>
+<a class="zoom-file" data-licz="obrazek-intro" href="../screenshots/intro-pl.webp" aria-labelledby="caption-intro"></a>
+<button class="zoom" data-licz="obrazek-intro" type="button" popovertarget="zoom-intro" aria-labelledby="caption-intro"></button>
 </div>
 <figcaption id="caption-intro">Intro podpisuje szczyty i&nbsp;miejscowości wokół trasy</figcaption>
 <dialog class="zoom-view" id="zoom-intro" popover aria-labelledby="zoom-caption-intro">
@@ -107,8 +108,8 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <source srcset="../screenshots/labels-dark-pl.webp" media="(prefers-color-scheme: dark)">
 <img src="../screenshots/labels-pl.webp" width="1400" height="929" loading="lazy" alt="Opcje podpisów: liczba miejsc i&nbsp;szczytów, styl i&nbsp;rozmiar oraz podpisy tego filmu, które można zmienić albo pominąć.">
 </picture>
-<a class="zoom-file" href="../screenshots/labels-pl.webp" aria-labelledby="caption-labels"></a>
-<button class="zoom" type="button" popovertarget="zoom-labels" aria-labelledby="caption-labels"></button>
+<a class="zoom-file" data-licz="obrazek-podpisy" href="../screenshots/labels-pl.webp" aria-labelledby="caption-labels"></a>
+<button class="zoom" data-licz="obrazek-podpisy" type="button" popovertarget="zoom-labels" aria-labelledby="caption-labels"></button>
 </div>
 <figcaption id="caption-labels">Każdy podpis można zmienić albo pominąć</figcaption>
 <dialog class="zoom-view" id="zoom-labels" popover aria-labelledby="zoom-caption-labels">
@@ -127,8 +128,8 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <source srcset="../screenshots/export-dark-pl.webp" media="(prefers-color-scheme: dark)">
 <img src="../screenshots/export-pl.webp" width="1400" height="929" loading="lazy" alt="Okno eksportu: plik, rozmiar do 4K, liczba klatek na sekundę, format, jakość i&nbsp;muzyka.">
 </picture>
-<a class="zoom-file" href="../screenshots/export-pl.webp" aria-labelledby="caption-export"></a>
-<button class="zoom" type="button" popovertarget="zoom-export" aria-labelledby="caption-export"></button>
+<a class="zoom-file" data-licz="obrazek-eksport" href="../screenshots/export-pl.webp" aria-labelledby="caption-export"></a>
+<button class="zoom" data-licz="obrazek-eksport" type="button" popovertarget="zoom-export" aria-labelledby="caption-export"></button>
 </div>
 <figcaption id="caption-export">Do 4K i&nbsp;60 klatek na sekundę, H.264 albo HEVC</figcaption>
 <dialog class="zoom-view" id="zoom-export" popover aria-labelledby="zoom-caption-export">
@@ -161,7 +162,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <p>Opcje są obok filmu, a&nbsp;każdą zmianę widać w&nbsp;podglądzie. Intro to dolot od mapy całego kraju do trasy, z&nbsp;nazwami miejscowości i&nbsp;najwyższych szczytów w&nbsp;okolicy.</p>
 <p>Potem wybierz rozmiar i&nbsp;format. Podczas eksportu okno pokazuje, ile czasu jeszcze zostało.</p>
 <figure class="film">
-<video src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem."></video>
+<video onplay="if (window.umami) { umami.track('film'); this.onplay = null; }" src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem."></video>
 <figcaption>Film zrobiony w&nbsp;gpxfilm, z&nbsp;intrem i&nbsp;outrem. Trasa jest zmyślona.</figcaption>
 </figure>
 </section>
@@ -200,30 +201,36 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <section id="install" aria-labelledby="install-title">
 <h2 id="install-title">Instalacja</h2>
 <p>gpxfilm to Flatpak z&nbsp;repozytorium bojanowski.me, podpisanego i&nbsp;wspólnego z&nbsp;innymi aplikacjami autora. Przycisk „Zainstaluj” na górze pobiera plik, który otwiera się w&nbsp;Oprogramowaniu GNOME. Możesz też użyć terminala:</p>
-<pre><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
+<pre data-licz="instalacja"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
 <p>Albo raz dodać repozytorium i&nbsp;instalować z&nbsp;niego. Aktualizacje przychodzą z&nbsp;<code>flatpak update</code>; środowisko GNOME i&nbsp;ffmpeg pochodzą z&nbsp;Flathuba.</p>
-<pre><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+<pre data-licz="instalacja"><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
 flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <h3 id="terminal">W&nbsp;terminalu</h3>
 <p>We Flatpaku jest też polecenie <code>gpxfilm-cli</code>, z&nbsp;tym samym silnikiem i&nbsp;większą liczbą opcji. Pozwól mu widzieć katalog z&nbsp;plikami:</p>
 <pre><code>flatpak run --command=gpxfilm-cli --filesystem="$PWD" me.bojanowski.Gpxfilm trasa.gpx -o&nbsp;film.mp4</code></pre>
 <h3>Na Macu</h3>
-<p>Starsza wersja 0.2 w&nbsp;Pythonie działa też na macOS. Nie dostaje nowych funkcji i&nbsp;jest na gałęzi <a href="https://github.com/TomaszBojanowski/gpxfilm/tree/python">python</a>.</p>
+<p>Starsza wersja 0.2 w&nbsp;Pythonie działa też na macOS. Nie dostaje nowych funkcji i&nbsp;jest na gałęzi <a href="https://github.com/TomaszBojanowski/gpxfilm/tree/python" data-licz="github">python</a>.</p>
 </section>
 </main>
 
 <footer>
 <ul>
-<li><a href="https://github.com/TomaszBojanowski/gpxfilm">Kod źródłowy na GitHubie</a></li>
-<li><a href="https://github.com/TomaszBojanowski/gpxfilm/issues">Zgłoś problem</a></li>
-<li><a href="https://github.com/TomaszBojanowski/gpxfilm/blob/main/LICENSE">Licencja: GPL-3.0-or-later</a></li>
+<li><a href="https://github.com/TomaszBojanowski/gpxfilm" data-licz="github">Kod źródłowy na GitHubie</a></li>
+<li><a href="https://github.com/TomaszBojanowski/gpxfilm/issues" data-licz="github">Zgłoś problem</a></li>
+<li><a href="https://github.com/TomaszBojanowski/gpxfilm/blob/main/LICENSE" data-licz="github">Licencja: GPL-3.0-or-later</a></li>
 <li><a href="https://flatpak.bojanowski.me/">Repozytorium Flatpak</a></li>
 <li><a href="https://buymeacoffee.com/sojer2005">Postaw mi kawę</a></li>
 </ul>
-<p>Ta strona jest częścią gpxfilm i&nbsp;ma licencję GPL-3.0-or-later. Nie używa ciasteczek, śledzenia ani skryptów. Mapy na zrzutach i&nbsp;w&nbsp;filmie: © autorzy OpenStreetMap (ODbL), Mapterhorn.</p>
+<p>Ta strona jest częścią gpxfilm i&nbsp;ma licencję GPL-3.0-or-later. Ta strona liczy odwiedziny i&nbsp;kliknięcia za pomocą własnego serwera Umami, bez ciasteczek. Mapy na zrzutach i&nbsp;w&nbsp;filmie: © autorzy OpenStreetMap (ODbL), Mapterhorn.</p>
 <p>gpxfilm powstał z&nbsp;pomocą AI.</p>
 </footer>
 </div>
+<script>
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-licz]");
+  if (el && window.umami) umami.track(el.dataset.licz);
+}, true);
+</script>
 </body>
 </html>
