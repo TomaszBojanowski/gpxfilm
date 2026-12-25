@@ -60,7 +60,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 </div>
 </header>
 
-<section class="shots" aria-label="Zrzuty ekranu">
+<section class="shots" aria-label="Zrzuty ekranu" data-sekcja="sekcja-zrzuty">
 <figure class="shot main-shot">
 <div class="zoomable">
 <picture>
@@ -156,7 +156,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 </ul>
 </nav>
 <main id="main">
-<section id="how" aria-labelledby="how-title">
+<section id="how" aria-labelledby="how-title" data-sekcja="sekcja-jak-dziala">
 <h2 id="how-title">Od trasy do filmu</h2>
 <p>Otwórz plik GPX z&nbsp;zegarka, telefonu albo serwisu. gpxfilm czyta trasę, pobiera mapę okolicy i&nbsp;od razu pokazuje gotowy film: suwakiem obejrzysz dowolną chwilę, możesz też go odtworzyć.</p>
 <p>Opcje są obok filmu, a&nbsp;każdą zmianę widać w&nbsp;podglądzie. Intro to dolot od mapy całego kraju do trasy, z&nbsp;nazwami miejscowości i&nbsp;najwyższych szczytów w&nbsp;okolicy.</p>
@@ -167,7 +167,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 </figure>
 </section>
 
-<section id="what" aria-labelledby="what-title">
+<section id="what" aria-labelledby="what-title" data-sekcja="sekcja-funkcje">
 <h2 id="what-title">Co może być na filmie</h2>
 <ul>
 <li>Schroniska, przełęcze, szczyty i&nbsp;wsie przy trasie, z&nbsp;wysokością i&nbsp;godziną. Możesz zmienić ich nazwy, pominąć niektóre albo dodać własne.</li>
@@ -180,7 +180,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 </ul>
 </section>
 
-<section id="maps" aria-labelledby="maps-title">
+<section id="maps" aria-labelledby="maps-title" data-sekcja="sekcja-prywatnosc">
 <h2 id="maps-title">Mapy i&nbsp;to, co o&nbsp;Tobie wiedzą</h2>
 <p>Plik GPX i&nbsp;Twoje zdjęcia nie są nigdzie wysyłane. gpxfilm pobiera mapy z&nbsp;publicznych serwerów, więc widzą one, o&nbsp;jaki obszar chodzi, a&nbsp;przy intrze także początek trasy. Pobrane dane zostają dla następnych filmów. W&nbsp;Preferencjach możesz podać własne serwery Nominatim i&nbsp;Overpass.</p>
 <div class="table">
@@ -198,7 +198,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <p>Podpis mapy jest w&nbsp;rogu filmu. Zostaw go widoczny, gdy publikujesz film: wymagają tego licencje map.</p>
 </section>
 
-<section id="install" aria-labelledby="install-title">
+<section id="install" aria-labelledby="install-title" data-sekcja="sekcja-instalacja">
 <h2 id="install-title">Instalacja</h2>
 <p>gpxfilm to Flatpak z&nbsp;repozytorium bojanowski.me, podpisanego i&nbsp;wspólnego z&nbsp;innymi aplikacjami autora. Przycisk „Zainstaluj” na górze pobiera plik, który otwiera się w&nbsp;Oprogramowaniu GNOME. Możesz też użyć terminala:</p>
 <pre data-licz="instalacja"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
@@ -222,7 +222,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <li><a href="https://flatpak.bojanowski.me/">Repozytorium Flatpak</a></li>
 <li><a href="https://buymeacoffee.com/sojer2005">Postaw mi kawę</a></li>
 </ul>
-<p>Ta strona jest częścią gpxfilm i&nbsp;ma licencję GPL-3.0-or-later. Ta strona liczy odwiedziny i&nbsp;kliknięcia za pomocą własnego serwera Umami, bez ciasteczek. Mapy na zrzutach i&nbsp;w&nbsp;filmie: © autorzy OpenStreetMap (ODbL), Mapterhorn.</p>
+<p>Ta strona jest częścią gpxfilm i&nbsp;ma licencję GPL-3.0-or-later. Ta strona liczy odwiedziny, kliknięcia i&nbsp;sekcje, do których ludzie docierają, za pomocą własnego Umami, bez ciasteczek. Mapy na zrzutach i&nbsp;w&nbsp;filmie: © autorzy OpenStreetMap (ODbL), Mapterhorn.</p>
 <p>gpxfilm powstał z&nbsp;pomocą AI.</p>
 </footer>
 </div>
@@ -231,6 +231,17 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-licz]");
   if (el && window.umami) umami.track(el.dataset.licz);
 }, true);
+const timers = new Map();
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    clearTimeout(timers.get(e.target));
+    if (e.isIntersecting) timers.set(e.target, setTimeout(() => {
+      io.unobserve(e.target);
+      if (window.umami) umami.track(e.target.dataset.sekcja);
+    }, 2000));
+  }
+}, { rootMargin: "-50% 0px -50% 0px" });
+document.querySelectorAll("[data-sekcja]").forEach((s) => io.observe(s));
 </script>
 </body>
 </html>

@@ -60,7 +60,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 </div>
 </header>
 
-<section class="shots" aria-label="Screenshots">
+<section class="shots" aria-label="Screenshots" data-sekcja="sekcja-zrzuty">
 <figure class="shot main-shot">
 <div class="zoomable">
 <picture>
@@ -156,7 +156,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 </ul>
 </nav>
 <main id="main">
-<section id="how" aria-labelledby="how-title">
+<section id="how" aria-labelledby="how-title" data-sekcja="sekcja-jak-dziala">
 <h2 id="how-title">From a track to a film</h2>
 <p>Open a GPX file from a watch, a phone or a website. gpxfilm reads the route, downloads the map of the area and shows you the finished film: move the slider to any moment, or play it.</p>
 <p>The options are next to the film, and the preview shows every change. The intro flies from the map of the whole country down to the route and names the towns and the highest peaks nearby.</p>
@@ -167,7 +167,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 </figure>
 </section>
 
-<section id="what" aria-labelledby="what-title">
+<section id="what" aria-labelledby="what-title" data-sekcja="sekcja-funkcje">
 <h2 id="what-title">What a film can show</h2>
 <ul>
 <li>Huts, passes, peaks and villages along the route, with their elevation and the time you were there. You can rename them, leave some out or add your own.</li>
@@ -180,7 +180,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 </ul>
 </section>
 
-<section id="maps" aria-labelledby="maps-title">
+<section id="maps" aria-labelledby="maps-title" data-sekcja="sekcja-prywatnosc">
 <h2 id="maps-title">Maps and privacy</h2>
 <p>Your GPX file and your photos are not sent anywhere. gpxfilm downloads maps from public servers, so they see which area is requested; with the intro, that includes the start of the track. Downloads are kept for later films. In Preferences you can set your own Nominatim and Overpass servers.</p>
 <div class="table">
@@ -198,7 +198,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <p>The map credit is in the corner of the film. Keep it visible when you publish the film: the map licenses require it.</p>
 </section>
 
-<section id="install" aria-labelledby="install-title">
+<section id="install" aria-labelledby="install-title" data-sekcja="sekcja-instalacja">
 <h2 id="install-title">Install</h2>
 <p>gpxfilm is a Flatpak from the bojanowski.me repository, which is signed and shared with the author’s other apps. The Install button at the top downloads a file that opens in GNOME Software. Or use a terminal:</p>
 <pre data-licz="instalacja"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
@@ -222,7 +222,7 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <li><a href="https://flatpak.bojanowski.me/">Flatpak repository</a></li>
 <li><a href="https://buymeacoffee.com/sojer2005">Buy me a coffee</a></li>
 </ul>
-<p>This website is part of gpxfilm and is licensed under GPL-3.0-or-later. This page counts visits and clicks with self-hosted Umami, without cookies. Maps in the screenshots and the film: © OpenStreetMap contributors (ODbL), Mapterhorn.</p>
+<p>This website is part of gpxfilm and is licensed under GPL-3.0-or-later. This page counts visits, clicks and the sections people reach with self-hosted Umami, without cookies. Maps in the screenshots and the film: © OpenStreetMap contributors (ODbL), Mapterhorn.</p>
 <p>gpxfilm was made with the help of AI.</p>
 </footer>
 </div>
@@ -231,6 +231,17 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-licz]");
   if (el && window.umami) umami.track(el.dataset.licz);
 }, true);
+const timers = new Map();
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    clearTimeout(timers.get(e.target));
+    if (e.isIntersecting) timers.set(e.target, setTimeout(() => {
+      io.unobserve(e.target);
+      if (window.umami) umami.track(e.target.dataset.sekcja);
+    }, 2000));
+  }
+}, { rootMargin: "-50% 0px -50% 0px" });
+document.querySelectorAll("[data-sekcja]").forEach((s) => io.observe(s));
 </script>
 </body>
 </html>
