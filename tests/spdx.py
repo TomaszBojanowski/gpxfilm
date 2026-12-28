@@ -15,7 +15,7 @@ import re
 import subprocess
 import sys
 
-WITHOUT = ["*.md", "*.png", "*.json", "*.webp", "*.mp4", "website/CNAME", "tests/fixtures/*", "crates/engine/data/*", "Cargo.lock", "LICENSE"]
+WITHOUT = ["*.md", "*.png", "*.ico", "*.json", "*.webp", "*.mp4", "website/CNAME", "tests/fixtures/*", "crates/engine/data/*", "Cargo.lock", "LICENSE"]
 LICENCE = "GPL-3.0-or-later"
 # Catalogs of software may use the texts of the metainfo freely.
 METAINFO = ("*.metainfo.xml.in", "CC0-1.0")
