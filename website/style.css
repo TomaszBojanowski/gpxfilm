@@ -267,10 +267,15 @@ h1 {
     border-radius: 999px;
 }
 
+.actions + .command {
+    margin-top: 22px;
+}
+
 .hint {
-    margin: 22px 0 8px;
+    margin: 10px 0 0;
     color: var(--muted);
     font-size: 0.865rem;
+    text-wrap: balance;
 }
 
 /* A command on one line: it scrolls sideways where it does not fit, and
