@@ -44,6 +44,8 @@ There are two programs: the app `gpxfilm` for GNOME, and the command
 
 ## Install
 
+### From the bojanowski.me repository (recommended)
+
 gpxfilm is available as a Flatpak from the bojanowski.me repository, which is
 signed and shared with the author's other apps:
 
@@ -55,8 +57,8 @@ Or add the repository once and install from it:
     flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
     flatpak install --user bojanowski me.bojanowski.Gpxfilm
 
-Updates come with `flatpak update`; the GNOME runtime and ffmpeg come from
-Flathub.
+Updates come with `flatpak update` or in GNOME Software; the GNOME runtime and
+ffmpeg come from Flathub.
 
 ### Version 0.2, in Python
 

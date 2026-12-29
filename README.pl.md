@@ -45,6 +45,8 @@ samym silnikiem i większą liczbą opcji.
 
 ## Instalacja
 
+### Z repozytorium bojanowski.me (zalecane)
+
 gpxfilm jest dostępny jako Flatpak w repozytorium bojanowski.me, podpisanym
 i wspólnym z innymi aplikacjami autora:
 
@@ -56,8 +58,8 @@ Można też raz dodać repozytorium i instalować z niego:
     flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
     flatpak install --user bojanowski me.bojanowski.Gpxfilm
 
-Aktualizacje przychodzą z `flatpak update`; środowisko GNOME i ffmpeg pochodzą
-z Flathuba.
+Aktualizacje przychodzą z `flatpak update` lub w GNOME Software; środowisko
+GNOME i ffmpeg pochodzą z Flathuba.
 
 ### Wersja 0.2 w Pythonie
 
