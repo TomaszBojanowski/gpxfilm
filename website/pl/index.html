@@ -55,7 +55,7 @@
 
 <section class="shots" aria-label="Zrzuty ekranu" data-sekcja="sekcja-zrzuty">
 <figure class="film main-shot">
-<video onplay="if (window.umami) { umami.track('film'); this.onplay = null; }" src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem."></video>
+<video onplay="if (window.umami) { umami.track('film'); this.onplay = null; }" onended="this.load()" src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem."></video>
 <figcaption>Film zrobiony w&nbsp;gpxfilm, z&nbsp;intrem i&nbsp;outrem. Trasa jest zmyślona.</figcaption>
 </figure>
 <figure class="shot window">
@@ -262,6 +262,17 @@ const io = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: "-50% 0px -50% 0px" });
 document.querySelectorAll("[data-sekcja]").forEach((s) => io.observe(s));
+
+// The film starts by itself, once, unless animations are turned off. Only
+// a start by hand counts: after the end, or when the browser refuses.
+const film = document.querySelector("video");
+if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const count = film.onplay;
+  const countStarts = () => { film.onplay = count; };
+  film.onplay = null;
+  film.addEventListener("ended", countStarts, { once: true });
+  film.play().catch(countStarts);
+}
 
 // Each command gets a button that copies it. A click counts as one on its command.
 if (navigator.clipboard) document.querySelectorAll("pre").forEach((command) => {
