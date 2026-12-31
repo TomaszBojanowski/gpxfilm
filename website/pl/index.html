@@ -10,10 +10,11 @@
 <meta property="og:url" content="https://gpxfilm.bojanowski.me/pl/">
 <meta property="og:title" content="gpxfilm: filmy z&nbsp;tras GPX">
 <meta property="og:description" content="Aplikacja GNOME dla Linuksa, która z&nbsp;trasy GPX robi film z&nbsp;wycieczki, przejażdżki albo biegu: trasa rysuje się na mapie, z&nbsp;miejscami, szczytami, zdjęciami i&nbsp;profilem wysokości, do 4K.">
-<meta property="og:image" content="https://gpxfilm.bojanowski.me/pl/card.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem.">
+<meta property="og:image" content="https://gpxfilm.bojanowski.me/pl/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ikona gpxfilm i ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="color-scheme" content="light dark">
@@ -44,25 +45,20 @@
 <p class="badge">Wersja 1.2.0</p>
 <h1>gpxfilm</h1>
 <p class="lead">gpxfilm zamienia trasę GPX z&nbsp;wycieczki, przejażdżki albo biegu w&nbsp;film: trasa rysuje się na mapie, z&nbsp;mijanymi miejscami i&nbsp;Twoimi zdjęciami.</p>
-<p class="lead-note">Dla GNOME na Linuksie, po&nbsp;polsku i&nbsp;po&nbsp;angielsku. Filmy do 4K i&nbsp;60 klatek na sekundę.</p>
 <div class="actions">
 <a class="button install" data-licz="instalacja" href="https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref">Zainstaluj z&nbsp;Flatpaka</a>
 <a class="button source" href="https://github.com/TomaszBojanowski/gpxfilm" data-licz="github">Kod na GitHubie</a>
 </div>
-<pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
-<p class="hint">Z&nbsp;<a href="https://flatpak.bojanowski.me/">repozytorium Flatpak</a> bojanowski.me. Aktualizacje przez <code>flatpak update</code> lub w&nbsp;aplikacji Oprogramowanie.</p>
-<details class="repository">
-<summary>Albo dodaj repozytorium</summary>
-<pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
-flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
-</details>
 </div>
 </div>
 </header>
 
 <section class="shots" aria-label="Zrzuty ekranu" data-sekcja="sekcja-zrzuty">
-<figure class="shot main-shot">
+<figure class="film main-shot">
+<video onplay="if (window.umami) { umami.track('film'); this.onplay = null; }" src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem."></video>
+<figcaption>Film zrobiony w&nbsp;gpxfilm, z&nbsp;intrem i&nbsp;outrem. Trasa jest zmyślona.</figcaption>
+</figure>
+<figure class="shot window">
 <div class="zoomable">
 <picture>
 <source srcset="../screenshots/film-dark-pl.webp" media="(prefers-color-scheme: dark)">
@@ -82,6 +78,17 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <p id="zoom-caption-film">Podgląd to sam film, a&nbsp;nie jego szkic</p>
 </dialog>
 </figure>
+<div class="start">
+<p class="lead-note">Dla GNOME na Linuksie, po&nbsp;polsku i&nbsp;po&nbsp;angielsku. Filmy do 4K i&nbsp;60 klatek na sekundę.</p>
+<pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
+<p class="hint">Z&nbsp;<a href="https://flatpak.bojanowski.me/">repozytorium Flatpak</a> bojanowski.me. Aktualizacje przez <code>flatpak update</code> lub w&nbsp;aplikacji Oprogramowanie.</p>
+<details class="repository">
+<summary>Albo dodaj repozytorium</summary>
+<pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
+flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
+</details>
+</div>
 <div class="shot-row">
 <figure class="shot">
 <div class="zoomable">
@@ -162,10 +169,6 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <p>Otwórz plik GPX z&nbsp;zegarka, telefonu albo serwisu. gpxfilm czyta trasę, pobiera mapę okolicy i&nbsp;od razu pokazuje gotowy film: suwakiem obejrzysz dowolną chwilę, możesz też go odtworzyć.</p>
 <p>Opcje są obok filmu, a&nbsp;każdą zmianę widać w&nbsp;podglądzie. Intro to dolot od mapy całego kraju do trasy, z&nbsp;nazwami miejscowości i&nbsp;najwyższych szczytów w&nbsp;okolicy.</p>
 <p>Potem wybierz rozmiar i&nbsp;format. Podczas eksportu okno pokazuje, ile czasu jeszcze zostało.</p>
-<figure class="film">
-<video onplay="if (window.umami) { umami.track('film'); this.onplay = null; }" src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem."></video>
-<figcaption>Film zrobiony w&nbsp;gpxfilm, z&nbsp;intrem i&nbsp;outrem. Trasa jest zmyślona.</figcaption>
-</figure>
 </section>
 
 <section id="what" aria-labelledby="what-title" data-sekcja="sekcja-funkcje">
@@ -213,6 +216,18 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <pre><code>flatpak run --command=gpxfilm-cli --filesystem="$PWD" me.bojanowski.Gpxfilm trasa.gpx -o&nbsp;film.mp4</code></pre>
 <h3>Na Macu</h3>
 <p>Starsza wersja 0.2 w&nbsp;Pythonie działa też na macOS. Nie dostaje nowych funkcji i&nbsp;jest na gałęzi <a href="https://github.com/TomaszBojanowski/gpxfilm/tree/python" data-licz="github">python</a>.</p>
+</section>
+
+<section class="more-apps" aria-labelledby="more-apps-title" data-sekcja="sekcja-inne-programy">
+<h2 id="more-apps-title">Inne programy</h2>
+<ul>
+<li><a href="https://openexpress.bojanowski.me/" hreflang="en" data-licz="program-openexpress"><img src="../apps/openexpress.webp" width="48" height="48" loading="lazy" alt=""><span><strong>openExpress</strong> Synchronizuje i aktualizuje zegarki i liczniki rowerowe Garmina.</span></a></li>
+<li><a href="https://vumi.bojanowski.me/" hreflang="en" data-licz="program-vumi"><img src="../apps/vumi.webp" width="48" height="48" loading="lazy" alt=""><span><strong>Vumi</strong> Odtwarza muzykę z Twojego serwera Navidrome lub Subsonic.</span></a></li>
+<li><a href="https://harvest.bojanowski.me/pl/" data-licz="program-harvest"><img src="../apps/harvest.webp" width="48" height="48" loading="lazy" alt=""><span><strong>Harvest</strong> Importuje zdjęcia z kart aparatu i sprawdza każdą kopię.</span></a></li>
+<li><a href="https://baseboard.bojanowski.me/pl/" data-licz="program-baseboard"><img src="../apps/baseboard.webp" width="48" height="48" loading="lazy" alt=""><span><strong>Baseboard</strong> Pokazuje czujniki i wentylatory płyt głównych MSI.</span></a></li>
+<li><a href="https://beam.bojanowski.me/pl/" data-licz="program-beam"><img src="../apps/beam.webp" width="48" height="48" loading="lazy" alt=""><span><strong>Beam</strong> Przesyła pliki między urządzeniami w tej samej sieci.</span></a></li>
+<li><a href="https://gpxcam.bojanowski.me/" hreflang="en" data-licz="program-gpxcam"><img src="../apps/gpxcam.webp" width="48" height="48" loading="lazy" alt=""><span><strong>gpxcam</strong> Oprogramowanie karty SenseCAP T1000-E, które daje aparatowi Panasonic LUMIX pozycję GPS.</span></a></li>
+</ul>
 </section>
 </main>
 

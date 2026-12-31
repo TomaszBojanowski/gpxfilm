@@ -10,10 +10,11 @@
 <meta property="og:url" content="https://gpxfilm.bojanowski.me/">
 <meta property="og:title" content="gpxfilm: make films from GPX tracks">
 <meta property="og:description" content="A GNOME app for Linux that turns the GPX track of a hike, a ride or a run into a film: the route draws itself on a map, with places, peaks, photos and an elevation profile, up to 4K.">
-<meta property="og:image" content="https://gpxfilm.bojanowski.me/card.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="The last frame of a film: a loop route around Tre Cime di Lavaredo on a shaded relief map, with the names of huts and peaks, the elevation profile and the distance, ascent and time.">
+<meta property="og:image" content="https://gpxfilm.bojanowski.me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The gpxfilm icon, and the last frame of a film: a loop route around Tre Cime di Lavaredo on a shaded relief map.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta name="color-scheme" content="light dark">
@@ -44,25 +45,20 @@
 <p class="badge">Version 1.2.0</p>
 <h1>gpxfilm</h1>
 <p class="lead">gpxfilm turns a GPX track into a film: the route draws itself on a map, with the places you passed and the photos you took.</p>
-<p class="lead-note">For GNOME on Linux, in English and Polish. Films up to 4K at 60 frames per second.</p>
 <div class="actions">
 <a class="button install" data-licz="instalacja" href="https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref">Install with Flatpak</a>
 <a class="button source" href="https://github.com/TomaszBojanowski/gpxfilm" data-licz="github">Source on GitHub</a>
 </div>
-<pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
-<p class="hint">From the bojanowski.me <a href="https://flatpak.bojanowski.me/">Flatpak repository</a>. Updates come with <code>flatpak update</code> or in GNOME Software.</p>
-<details class="repository">
-<summary>Or add the repository</summary>
-<pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
-flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
-</details>
 </div>
 </div>
 </header>
 
 <section class="shots" aria-label="Screenshots" data-sekcja="sekcja-zrzuty">
-<figure class="shot main-shot">
+<figure class="film main-shot">
+<video onplay="if (window.umami) { umami.track('film'); this.onplay = null; }" src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="The last frame of a film: a loop route around Tre Cime di Lavaredo on a shaded relief map, with the names of huts and peaks, the elevation profile and the distance, ascent and time."></video>
+<figcaption>A film made with gpxfilm, with the intro and the outro. The track is made up.</figcaption>
+</figure>
+<figure class="shot window">
 <div class="zoomable">
 <picture>
 <source srcset="screenshots/film-dark.webp" media="(prefers-color-scheme: dark)">
@@ -82,6 +78,17 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <p id="zoom-caption-film">The preview is the film itself, not a sketch of it</p>
 </dialog>
 </figure>
+<div class="start">
+<p class="lead-note">For GNOME on Linux, in English and Polish. Films up to 4K at 60 frames per second.</p>
+<pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
+<p class="hint">From the bojanowski.me <a href="https://flatpak.bojanowski.me/">Flatpak repository</a>. Updates come with <code>flatpak update</code> or in GNOME Software.</p>
+<details class="repository">
+<summary>Or add the repository</summary>
+<pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
+flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
+</details>
+</div>
 <div class="shot-row">
 <figure class="shot">
 <div class="zoomable">
@@ -162,10 +169,6 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <p>Open a GPX file from a watch, a phone or a website. gpxfilm reads the route, downloads the map of the area and shows you the finished film: move the slider to any moment, or play it.</p>
 <p>The options are next to the film, and the preview shows every change. The intro flies from the map of the whole country down to the route and names the towns and the highest peaks nearby.</p>
 <p>Then choose the size and the format. The window shows the progress of the export and how much time is left.</p>
-<figure class="film">
-<video onplay="if (window.umami) { umami.track('film'); this.onplay = null; }" src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="The last frame of a film: a loop route around Tre Cime di Lavaredo on a shaded relief map, with the names of huts and peaks, the elevation profile and the distance, ascent and time."></video>
-<figcaption>A film made with gpxfilm, with the intro and the outro. The track is made up.</figcaption>
-</figure>
 </section>
 
 <section id="what" aria-labelledby="what-title" data-sekcja="sekcja-funkcje">
@@ -213,6 +216,18 @@ flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <pre><code>flatpak run --command=gpxfilm-cli --filesystem="$PWD" me.bojanowski.Gpxfilm track.gpx -o film.mp4</code></pre>
 <h3>On a Mac</h3>
 <p>The older version 0.2, in Python, also runs on macOS. It gets no new features and lives on the <a href="https://github.com/TomaszBojanowski/gpxfilm/tree/python" data-licz="github">python</a> branch.</p>
+</section>
+
+<section class="more-apps" aria-labelledby="more-apps-title" data-sekcja="sekcja-inne-programy">
+<h2 id="more-apps-title">More apps</h2>
+<ul>
+<li><a href="https://openexpress.bojanowski.me/" data-licz="program-openexpress"><img src="apps/openexpress.webp" width="48" height="48" loading="lazy" alt=""><span><strong>openExpress</strong> Syncs and updates Garmin watches and bike computers.</span></a></li>
+<li><a href="https://vumi.bojanowski.me/" data-licz="program-vumi"><img src="apps/vumi.webp" width="48" height="48" loading="lazy" alt=""><span><strong>Vumi</strong> Plays music from your own Navidrome or Subsonic server.</span></a></li>
+<li><a href="https://harvest.bojanowski.me/" data-licz="program-harvest"><img src="apps/harvest.webp" width="48" height="48" loading="lazy" alt=""><span><strong>Harvest</strong> Imports photos from camera cards and verifies every copy.</span></a></li>
+<li><a href="https://baseboard.bojanowski.me/" data-licz="program-baseboard"><img src="apps/baseboard.webp" width="48" height="48" loading="lazy" alt=""><span><strong>Baseboard</strong> Shows the sensors and fans of MSI motherboards.</span></a></li>
+<li><a href="https://beam.bojanowski.me/" data-licz="program-beam"><img src="apps/beam.webp" width="48" height="48" loading="lazy" alt=""><span><strong>Beam</strong> Sends files between devices on the same network.</span></a></li>
+<li><a href="https://gpxcam.bojanowski.me/" data-licz="program-gpxcam"><img src="apps/gpxcam.webp" width="48" height="48" loading="lazy" alt=""><span><strong>gpxcam</strong> Firmware for the SenseCAP T1000-E card that gives a Panasonic LUMIX camera its GPS position.</span></a></li>
+</ul>
 </section>
 </main>
 
