@@ -55,8 +55,9 @@
 
 <section class="shots" aria-label="Zrzuty ekranu" data-sekcja="sekcja-zrzuty">
 <figure class="film main-shot">
-<video onplay="if (window.umami) { umami.track('film'); this.onplay = null; }" onended="this.load()" src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem."></video>
-<figcaption>Film zrobiony w&nbsp;gpxfilm, z&nbsp;intrem i&nbsp;outrem. Trasa jest zmyślona.</figcaption>
+<video src="film.mp4" poster="card.png" width="1280" height="720" controls muted playsinline preload="none" aria-label="Ostatnia klatka filmu: pętla wokół Tre Cime di Lavaredo na rzeźbie terenu, z&nbsp;nazwami schronisk i&nbsp;szczytów, profilem wysokości oraz dystansem, sumą podejść i&nbsp;czasem."></video>
+<button class="sound-on" data-licz="film" type="button" hidden>Włącz dźwięk</button>
+<figcaption>Film zrobiony w&nbsp;gpxfilm, z&nbsp;intrem i&nbsp;outrem. Trasa jest zmyślona.<br>Muzyka: „Patagonia”, <a href="https://www.scottbuckley.com.au/" hreflang="en">Scott Buckley</a>, na licencji <a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>.</figcaption>
 </figure>
 <figure class="shot window">
 <div class="zoomable">
@@ -263,15 +264,31 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: "-50% 0px -50% 0px" });
 document.querySelectorAll("[data-sekcja]").forEach((s) => io.observe(s));
 
-// The film starts by itself, once, unless animations are turned off. Only
-// a start by hand counts: after the end, or when the browser refuses.
+// The film starts by itself, once and without sound, unless animations are
+// turned off. A start by hand has sound and counts, once a visit. The sound
+// goes on before that start: an iPhone may stop a film unmuted while it plays.
 const film = document.querySelector("video");
+const soundOn = document.querySelector(".sound-on");
+const waitForHand = () => {
+  film.muted = false;
+  film.addEventListener("play", () => { if (window.umami) umami.track("film"); }, { once: true });
+};
+film.addEventListener("ended", () => film.load());
+film.addEventListener("volumechange", () => { soundOn.hidden ||= !film.muted; });
+soundOn.addEventListener("click", () => {
+  film.removeEventListener("ended", waitForHand);
+  film.muted = false;
+  film.currentTime = 0;
+  film.play();
+  film.focus({ preventScroll: true });
+});
 if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-  const count = film.onplay;
-  const countStarts = () => { film.onplay = count; };
-  film.onplay = null;
-  film.addEventListener("ended", countStarts, { once: true });
-  film.play().catch(countStarts);
+  film.play().then(() => {
+    soundOn.hidden = !film.muted;
+    film.addEventListener("ended", waitForHand, { once: true });
+  }, waitForHand);
+} else {
+  waitForHand();
 }
 
 // Each command gets a button that copies it. A click counts as one on its command.

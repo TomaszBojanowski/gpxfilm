@@ -68,6 +68,12 @@ draws the route and the names on them.
 | Japan | Geospatial Information Authority of Japan | free use with the source named, <https://maps.gsi.go.jp/development/ichiran.html> |
 | Argentina | Instituto Geográfico Nacional | free use, <https://www.ign.gob.ar> |
 
+## Music on the website
+
+| What | License |
+|---|---|
+| “Patagonia” by Scott Buckley, <https://www.scottbuckley.com.au/library/patagonia/>, in the film on the website: 34 seconds of it, faded in and out | CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/> |
+
 ## Programs that come with the system
 
 ffmpeg, GTK, libadwaita, GLib and OpenSSL are not part of gpxfilm; in the

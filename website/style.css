@@ -526,6 +526,33 @@ h3 {
     box-shadow: 0 8px 18px var(--shot-shadow);
 }
 
+/* Over a corner of the film while it plays without sound: white in the
+   light and in the dark, as the film is the same in both. */
+.sound-on {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    min-height: 40px;
+    padding: 6px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #222226;
+    box-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sound-on:hover {
+    background: #c2ecd3;
+}
+
+.sound-on:focus-visible {
+    border-radius: 999px;
+    outline-color: #57e389;
+}
 
 figcaption {
     margin-top: 6px;
