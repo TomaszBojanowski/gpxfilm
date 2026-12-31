@@ -80,7 +80,9 @@
 </figure>
 <div class="start">
 <p class="lead-note">Dla GNOME na Linuksie, po&nbsp;polsku i&nbsp;po&nbsp;angielsku. Filmy do 4K i&nbsp;60 klatek na sekundę.</p>
+<div class="command-row">
 <pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
+</div>
 <p class="hint">Z&nbsp;<a href="https://flatpak.bojanowski.me/">repozytorium Flatpak</a> bojanowski.me. Aktualizacje przez <code>flatpak update</code> lub w&nbsp;aplikacji Oprogramowanie.</p>
 <details class="repository">
 <summary>Albo dodaj repozytorium</summary>
@@ -213,7 +215,7 @@ flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.
 flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <h3 id="terminal">W&nbsp;terminalu</h3>
 <p>We Flatpaku jest też polecenie <code>gpxfilm-cli</code>, z&nbsp;tym samym silnikiem i&nbsp;większą liczbą opcji. Pozwól mu widzieć katalog z&nbsp;plikami:</p>
-<pre><code>flatpak run --command=gpxfilm-cli --filesystem="$PWD" me.bojanowski.Gpxfilm trasa.gpx -o&nbsp;film.mp4</code></pre>
+<pre data-licz="wiersz-polecen"><code>flatpak run --command=gpxfilm-cli --filesystem="$PWD" me.bojanowski.Gpxfilm trasa.gpx -o&nbsp;film.mp4</code></pre>
 <h3>Na Macu</h3>
 <p>Starsza wersja 0.2 w&nbsp;Pythonie działa też na macOS. Nie dostaje nowych funkcji i&nbsp;jest na gałęzi <a href="https://github.com/TomaszBojanowski/gpxfilm/tree/python" data-licz="github">python</a>.</p>
 </section>
@@ -259,6 +261,22 @@ const io = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: "-50% 0px -50% 0px" });
 document.querySelectorAll("[data-sekcja]").forEach((s) => io.observe(s));
+
+// Each command gets a button that copies it. A click counts as one on its command.
+if (navigator.clipboard) document.querySelectorAll("pre").forEach((command) => {
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.textContent = "Kopiuj";
+  copy.setAttribute("aria-label", "Kopiuj polecenie");
+  copy.dataset.licz = command.dataset.licz || "instalacja";
+  copy.addEventListener("click", () => {
+    navigator.clipboard.writeText(command.textContent).then(() => {
+      copy.textContent = "Skopiowano";
+      setTimeout(() => { copy.textContent = "Kopiuj"; }, 2000);
+    });
+  });
+  command.after(copy);
+});
 </script>
 </body>
 </html>

@@ -80,7 +80,9 @@
 </figure>
 <div class="start">
 <p class="lead-note">For GNOME on Linux, in English and Polish. Films up to 4K at 60 frames per second.</p>
+<div class="command-row">
 <pre class="command" data-licz="instalacja" tabindex="0"><code>flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref</code></pre>
+</div>
 <p class="hint">From the bojanowski.me <a href="https://flatpak.bojanowski.me/">Flatpak repository</a>. Updates come with <code>flatpak update</code> or in GNOME Software.</p>
 <details class="repository">
 <summary>Or add the repository</summary>
@@ -213,7 +215,7 @@ flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.
 flatpak install --user bojanowski me.bojanowski.Gpxfilm</code></pre>
 <h3 id="terminal">In the terminal</h3>
 <p>The Flatpak also includes the command <code>gpxfilm-cli</code>, with the same engine and more options. Give it access to the folder with your files:</p>
-<pre><code>flatpak run --command=gpxfilm-cli --filesystem="$PWD" me.bojanowski.Gpxfilm track.gpx -o film.mp4</code></pre>
+<pre data-licz="wiersz-polecen"><code>flatpak run --command=gpxfilm-cli --filesystem="$PWD" me.bojanowski.Gpxfilm track.gpx -o film.mp4</code></pre>
 <h3>On a Mac</h3>
 <p>The older version 0.2, in Python, also runs on macOS. It gets no new features and lives on the <a href="https://github.com/TomaszBojanowski/gpxfilm/tree/python" data-licz="github">python</a> branch.</p>
 </section>
@@ -259,6 +261,22 @@ const io = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: "-50% 0px -50% 0px" });
 document.querySelectorAll("[data-sekcja]").forEach((s) => io.observe(s));
+
+// Each command gets a button that copies it. A click counts as one on its command.
+if (navigator.clipboard) document.querySelectorAll("pre").forEach((command) => {
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.textContent = "Copy";
+  copy.setAttribute("aria-label", "Copy the command");
+  copy.dataset.licz = command.dataset.licz || "instalacja";
+  copy.addEventListener("click", () => {
+    navigator.clipboard.writeText(command.textContent).then(() => {
+      copy.textContent = "Copied";
+      setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+    });
+  });
+  command.after(copy);
+});
 </script>
 </body>
 </html>
